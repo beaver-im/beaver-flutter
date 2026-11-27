@@ -22,7 +22,7 @@
 /// 邀请链接解析（对齐 PC / 服务端 inviteUrl）
 ///
 /// 正式链接形如：
-/// - `{Domain}/beaver-social/api/circle/circle/v1/invite_code?code=xxx`
+/// - `{Domain}/beaver-social/api/social/circle/v1/invite_code?code=xxx`
 /// - `{Domain}/beaver/api/relation/group/v1/invite_code?code=xxx`
 
 enum InviteKind { circle, group }
@@ -82,7 +82,7 @@ InviteRef? parseInviteRef(String raw) {
   }
 
   final circle = RegExp(
-    r'/beaver-social/api/circle/circle/v1/invite_code\?[^#]*code=([^&#]+)',
+    r'/beaver-social/api/social/circle/v1/invite_code\?[^#]*code=([^&#]+)',
     caseSensitive: false,
   ).firstMatch(value);
   if (circle != null) {
