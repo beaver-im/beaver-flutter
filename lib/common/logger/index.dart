@@ -32,7 +32,7 @@ import 'package:beaver/common/config/env.dart';
 ///
 /// 对标 PC 端 Logger：控制台输出 + 本地文件持久化 + 云端上报。
 /// 云端公共参数与 PC 端完全一致（便于同一套后台聚合检索）：
-/// Level / message / module / source / user_id / device_id /
+/// level / message / module / source / user_id / device_id /
 /// platform / project_name / version / timestamp
 ///
 /// 约束：调用方传入的 [msg] 必须以中文 `text` 字段描述（不允许纯英文 text），
@@ -47,7 +47,7 @@ class Logger {
 
   // ---- 云端上报相关 ----
   // 独立实例：刻意不走 HttpClient 拦截器，避免日志请求再次触发 Logger 造成递归上报
-  static const String _cloudPath = '/beaver/api/platform/track_public/v1/track';
+  static const String _cloudPath = '/beaver-observability/api/observability/log_public/v1/report';
   static Dio? _cloudDio;
   static bool _cloudEnabled = false;
   static String? _userId; // 登录成功后由业务层注入
@@ -132,7 +132,7 @@ class Logger {
       // AppConfig 尚未初始化时静默降级，不阻断业务
     }
     return {
-      'Level': level,
+      'level': level,
       'message': jsonMessage,
       'module': moduleName,
       'source': 'flutter',
