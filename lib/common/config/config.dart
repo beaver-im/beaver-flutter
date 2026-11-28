@@ -24,11 +24,13 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'package:beaver/common/config/env.dart';
 import 'package:beaver/common/ua/ua.dart';
 
 /// 应用级配置 (Dart 规范化重构)
 class AppConfig {
-  static const String env = 'prod';
+  /// 运行环境：由 --dart-define=ENV=dev|test|prod 注入，默认 prod
+  static const String env = String.fromEnvironment('ENV', defaultValue: 'prod');
   static String version = '1.0.0';
   static late String deviceId;
   static String deviceArch = 'arm64';
@@ -45,6 +47,14 @@ class AppConfig {
   static String get userAgent => generateUserAgentIdentifier();
 
   static Future<void> init() async {
+    switch (env) {
+      case 'dev':
+        setCurrentEnv(Env.dev);
+      case 'test':
+        setCurrentEnv(Env.test);
+      default:
+        setCurrentEnv(Env.prod);
+    }
     await _initVersion();
     await _initDeviceId();
     await initDeviceProfile();

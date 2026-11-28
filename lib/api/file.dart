@@ -40,12 +40,12 @@ Future<BaseResponse<IFileUploadResult>> uploadFileApi(String filePath) async {
 
 /// 上传到本地 (对应 PC uploadToLocalApi)
 Future<BaseResponse<IFileUploadResult>> uploadLocalApi(String filePath) async {
-  return _uploadFileApiWithTarget(filePath, 'uploadLocal');
+  return _uploadFileApiWithTarget(filePath, 'upload_local');
 }
 
 /// 上传到七牛 (对应 PC uploadQiniuApi)
 Future<BaseResponse<IFileUploadResult>> uploadQiniuApi(String filePath) async {
-  return _uploadFileApiWithTarget(filePath, 'uploadQiniu');
+  return _uploadFileApiWithTarget(filePath, 'upload_qiniu');
 }
 
 /// 内部通用上传逻辑
@@ -53,13 +53,11 @@ Future<BaseResponse<IFileUploadResult>> _uploadFileApiWithTarget(
   String filePath,
   String endpoint,
 ) async {
-  final uploadUrl = '$baseUrl/api/file/v1/$endpoint';
+  final uploadUrl = '$baseUrl/beaver/api/asset/file/v1/$endpoint';
 
   _logger.info({
     'text': '开始上传文件',
-    'endpoint': endpoint,
-    'path': filePath,
-    'url': uploadUrl,
+    'data': {'endpoint': endpoint, 'path': filePath, 'url': uploadUrl},
   });
 
   try {
@@ -79,17 +77,16 @@ Future<BaseResponse<IFileUploadResult>> _uploadFileApiWithTarget(
 
     if (response.isSuccess) {
       final fileUrl = response.result?.fileUrl;
-      _logger.info({'text': '文件上传成功', 'fileUrl': fileUrl});
+      _logger.info({'text': '文件上传成功', 'data': {'fileUrl': fileUrl}});
     } else {
       _logger.error({
         'text': '文件上传服务返回错误',
-        'code': response.code,
-        'msg': response.msg,
+        'data': {'code': response.code, 'msg': response.msg},
       });
     }
     return response;
   } catch (e) {
-    _logger.error({'text': '文件上传异常', 'error': e.toString()});
+    _logger.error({'text': '文件上传异常', 'data': {'error': e.toString()}});
     return BaseResponse(code: 500, msg: '上传异常: $e');
   }
 }
