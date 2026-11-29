@@ -149,7 +149,8 @@ class FriendBusiness implements FriendRepositoryInterface {
    * @description 获取索引列表
    */
   List<String> getIndexList(Map<String, List<ContactModel>> groups) {
-    final letters = [''];
+    // 首位固定为回顶标识，索引栏与分组取字母时都从下标 1 开始。
+    final letters = ['↑'];
     letters.addAll(groups.keys.toList()..sort());
     return letters;
   }

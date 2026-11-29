@@ -19,39 +19,26 @@
  * beaver-flutter-header-v1
  */
 
-import 'package:equatable/equatable.dart';
+import 'package:beaver/features/notification/inbox/bloc/state.dart';
 
-abstract class GroupNotificationsEvent extends Equatable {
-  const GroupNotificationsEvent();
-
-  @override
-  List<Object?> get props => [];
+abstract class NotificationInboxEvent {
+  const NotificationInboxEvent();
 }
 
-class LoadGroupNotificationsEvent extends GroupNotificationsEvent {
-  const LoadGroupNotificationsEvent();
+class LoadNotificationInboxEvent extends NotificationInboxEvent {
+  const LoadNotificationInboxEvent();
 }
 
-class SwitchTabEvent extends GroupNotificationsEvent {
-  final String tab;
-  const SwitchTabEvent(this.tab);
-
-  @override
-  List<Object?> get props => [tab];
+class LoadMoreNotificationInboxEvent extends NotificationInboxEvent {
+  const LoadMoreNotificationInboxEvent();
 }
 
-class AcceptGroupRequestEvent extends GroupNotificationsEvent {
-  final int id;
-  const AcceptGroupRequestEvent(this.id);
+class HandleNotificationActionEvent extends NotificationInboxEvent {
+  final NotificationEntry entry;
+  final bool approve;
 
-  @override
-  List<Object?> get props => [id];
-}
-
-class RejectGroupRequestEvent extends GroupNotificationsEvent {
-  final int id;
-  const RejectGroupRequestEvent(this.id);
-
-  @override
-  List<Object?> get props => [id];
+  const HandleNotificationActionEvent({
+    required this.entry,
+    required this.approve,
+  });
 }

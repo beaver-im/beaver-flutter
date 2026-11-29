@@ -32,11 +32,6 @@ class ContactListState {
   final List<String> indexList;
   final String? errorMessage;
   final String currentIndex;
-  final int friendRequestCount;
-  final int groupNotificationCount;
-
-  /// 非人类账号数量（机器人 + 数字伙伴），用于「机器人」入口的计数。
-  final int nonHumanCount;
 
   const ContactListState({
     this.status = ContactListStatus.initial,
@@ -45,9 +40,6 @@ class ContactListState {
     this.indexList = const [],
     this.errorMessage,
     this.currentIndex = '',
-    this.friendRequestCount = 0,
-    this.groupNotificationCount = 0,
-    this.nonHumanCount = 0,
   });
 
   ContactListState copyWith({
@@ -57,9 +49,6 @@ class ContactListState {
     List<String>? indexList,
     String? errorMessage,
     String? currentIndex,
-    int? friendRequestCount,
-    int? groupNotificationCount,
-    int? nonHumanCount,
   }) {
     return ContactListState(
       status: status ?? this.status,
@@ -68,9 +57,6 @@ class ContactListState {
       indexList: indexList ?? this.indexList,
       errorMessage: errorMessage ?? this.errorMessage,
       currentIndex: currentIndex ?? this.currentIndex,
-      friendRequestCount: friendRequestCount ?? this.friendRequestCount,
-      groupNotificationCount: groupNotificationCount ?? this.groupNotificationCount,
-      nonHumanCount: nonHumanCount ?? this.nonHumanCount,
     );
   }
 }

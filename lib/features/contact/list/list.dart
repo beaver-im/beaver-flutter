@@ -22,7 +22,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:beaver/features/contact/list/bloc/bloc.dart';
 import 'package:beaver/features/contact/list/bloc/event.dart';
 import 'package:beaver/features/contact/list/bloc/state.dart';
@@ -31,6 +30,7 @@ import 'package:beaver/types/cache.dart';
 import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/router/routes.dart';
 import 'package:beaver/router/adaptive_nav.dart';
+import 'package:beaver/store/notification/notification.dart';
 
 class ContactListPage extends StatelessWidget {
   const ContactListPage({super.key});
@@ -90,8 +90,11 @@ class _ContactListViewState extends State<ContactListView> {
               // 内容区域
               Column(
                 children: [
-                  // 快捷操作区
-                  _buildQuickActions(state),
+                  // 快捷入口：横排四宫格，钉在顶部不参与滚动
+                  BlocBuilder<NotificationStore, NotificationStoreState>(
+                    builder: (context, notificationState) =>
+                        _buildQuickEntries(context, notificationState),
+                  ),
                   // 联系人列表
                   Expanded(
                     child: ListView.builder(
@@ -129,67 +132,80 @@ class _ContactListViewState extends State<ContactListView> {
     );
   }
 
-  Widget _buildQuickActions(ContactListState state) {
-    return Column(
-      children: [
-        _buildActionRow(
-          title: '新的朋友',
-          icon: 'assets/icons/friend/new-friend.svg',
-          route: AppRoutes.newFriends,
-          badgeCount: state.friendRequestCount,
+  Widget _buildQuickEntries(
+    BuildContext context,
+    NotificationStoreState notificationState,
+  ) {
+    // 与桌面一致：通知角标是 social + group 两类未读之和，点开通知页即清零。
+    final notificationUnread =
+        notificationState.categoryUnread('social') +
+        notificationState.categoryUnread('group');
+
+    return Material(
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
+        child: Row(
+          children: [
+            _buildQuickEntry(
+              title: '通知',
+              icon: 'assets/icons/common/message.svg',
+              badgeCount: notificationUnread,
+              onTap: () => AdaptiveNav.openContactRoute(
+                context,
+                AppRoutes.notificationInbox,
+              ),
+            ),
+            _buildQuickEntry(
+              title: '圈子',
+              icon: 'assets/icons/friend/circle.svg',
+              onTap: () =>
+                  AdaptiveNav.openContactRoute(context, AppRoutes.circleList),
+            ),
+            _buildQuickEntry(
+              title: '群聊',
+              icon: 'assets/icons/friend/group-chat.svg',
+              onTap: () =>
+                  AdaptiveNav.openContactRoute(context, AppRoutes.groupList),
+            ),
+            // 机器人与数字伙伴不混在下面的好友列表里，统一走这个入口。
+            // 图标用描边款 ai-icon：ai-assistant 自带白色底框，染色后会糊成实心块。
+            _buildQuickEntry(
+              title: '机器人',
+              icon: 'assets/icons/friend/ai-icon.svg',
+              onTap: () =>
+                  AdaptiveNav.openContactRoute(context, AppRoutes.robotList),
+            ),
+          ],
         ),
-        _buildActionRow(
-          title: '圈子',
-          icon: 'assets/icons/friend/circle.svg',
-          route: AppRoutes.circleList,
-        ),
-        _buildActionRow(
-          title: '群通知',
-          icon: 'assets/icons/common/message.svg',
-          route: AppRoutes.groupNotifications,
-          badgeCount: state.groupNotificationCount,
-        ),
-        _buildActionRow(
-          title: '群聊',
-          icon: 'assets/icons/friend/group-chat.svg',
-          route: AppRoutes.groupList,
-        ),
-        // 机器人与数字伙伴不混在下面的好友列表里，统一走这个入口。
-        _buildActionRow(
-          title: '机器人',
-          icon: 'assets/icons/friend/ai-assistant.svg',
-          route: AppRoutes.robotList,
-          trailingText: state.nonHumanCount > 0 ? '${state.nonHumanCount}' : null,
-          showDivider: false,
-        ),
-      ],
+      ),
     );
   }
 
-  Widget _buildActionRow({
+  Widget _buildQuickEntry({
     required String title,
     required String icon,
-    required String route,
+    required VoidCallback onTap,
     int badgeCount = 0,
-    String? trailingText,
-    bool showDivider = true,
   }) {
-    return Column(
-      children: [
-        Material(
-          color: Colors.white,
-          child: InkWell(
-            onTap: () => AdaptiveNav.openContactRoute(context, route),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Row(
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Stack(
+                clipBehavior: Clip.none,
                 children: [
                   Container(
-                    width: 40,
-                    height: 40,
+                    width: 42,
+                    height: 42,
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFF0E8),
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Center(
                       child: SvgPicture.asset(
@@ -203,69 +219,47 @@ class _ContactListViewState extends State<ContactListView> {
                       ),
                     ),
                   ),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFF2D3436),
-                      ),
-                    ),
-                  ),
                   if (badgeCount > 0)
-                    Container(
-                      margin: EdgeInsets.only(right: 8),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFF5252),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        badgeCount > 99 ? '99+' : badgeCount.toString(),
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
+                    Positioned(
+                      right: -6,
+                      top: -6,
+                      child: Container(
+                        constraints: const BoxConstraints(minWidth: 16),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 1,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFF5252),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: Colors.white, width: 1.5),
+                        ),
+                        child: Text(
+                          badgeCount > 99 ? '99+' : badgeCount.toString(),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
                     ),
-                  if (trailingText != null)
-                    Padding(
-                      padding: EdgeInsets.only(right: 8),
-                      child: Text(
-                        trailingText,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: const Color(0xFFB2BEC3),
-                        ),
-                      ),
-                    ),
-                  SvgPicture.asset(
-                    'assets/icons/common/arrow-right.svg',
-                    width: 16,
-                    height: 16,
-                    colorFilter: const ColorFilter.mode(
-                      Color(0xFFB2BEC3),
-                      BlendMode.srcIn,
-                    ),
-                  ),
                 ],
               ),
-            ),
+              const SizedBox(height: 6),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF2D3436),
+                ),
+              ),
+            ],
           ),
         ),
-        if (showDivider)
-          Divider(
-            height: 1,
-            indent: 68,
-            color: const Color(0xFFEBEEF5),
-          ),
-      ],
+      ),
     );
   }
 
@@ -358,8 +352,8 @@ class _ContactListViewState extends State<ContactListView> {
   Widget _buildIndexBar(List<String> indexList, String currentIndex) {
     return Positioned(
       right: 5,
-      top: 50,
-      // transform: Matrix4.translationValues(0, -indexList.length * 8, 0),
+      // 横排入口区约 86px，索引栏从它下面开始，避免压在入口上。
+      top: 96,
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 4),
         decoration: BoxDecoration(

@@ -178,17 +178,13 @@ class WorkbenchPadView extends StatelessWidget {
       ),
       child: RefreshIndicator(
         onRefresh: onRefresh,
+        // 主界面内容 100% 铺满窗口，不再用 maxWidth 居中留出两侧空白。
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 960),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: _buildSections(),
-                ),
-              ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: _buildSections(),
             ),
           ],
         ),

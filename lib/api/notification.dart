@@ -55,6 +55,19 @@ Future<BaseResponse<IGetNotificationInboxByIdsRes>> getNotificationInboxByIdsApi
   );
 }
 
+/// 拉取最近通知列表（服务端权威，点开通知入口时调用）
+Future<BaseResponse<IGetInboxListRes>> getInboxListApi(
+  IGetInboxListReq data,
+) {
+  return httpClient.post<IGetInboxListRes>(
+    '$baseUrl/beaver/api/notification/inbox/v1/get_inbox_list',
+    data: data.toJson(),
+    fromJsonT: (json) => IGetInboxListRes.fromJson(
+      Map<String, dynamic>.from(json as Map),
+    ),
+  );
+}
+
 /// 按分类拉取通知已读游标
 Future<BaseResponse<IGetNotificationReadCursorsRes>> getNotificationReadCursorsApi(
   IGetNotificationReadCursorsReq data,
@@ -68,6 +81,16 @@ Future<BaseResponse<IGetNotificationReadCursorsRes>> getNotificationReadCursorsA
               .toList() ??
           [],
     ),
+  );
+}
+
+/// 按事件ID标记单个通知已读
+Future<BaseResponse<void>> markReadByEventApi(
+  IMarkReadByEventReq data,
+) {
+  return httpClient.post<void>(
+    '$baseUrl/beaver/api/notification/read/v1/mark_read_by_event',
+    data: data.toJson(),
   );
 }
 

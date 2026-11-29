@@ -103,8 +103,10 @@ class NotificationStore extends Cubit<NotificationStoreState> {
     _logger.info({'text': '未读通知汇总加载完成', 'data': {'total': summary['total'] ?? 0}});
   }
 
-  Future<void> markCategoryAsViewed(String category) async {
-    if (state.categoryUnread(category) == 0) return;
+  /// [force] 为 true 时即使本地未读数还是 0 也向服务端标记一次，
+  /// 避免 store 尚未 init 完成时点开通知页漏掉已读。
+  Future<void> markCategoryAsViewed(String category, {bool force = false}) async {
+    if (!force && state.categoryUnread(category) == 0) return;
 
     final response = await markReadByCategoryApi(
       IMarkReadByCategoryReq(category: category),

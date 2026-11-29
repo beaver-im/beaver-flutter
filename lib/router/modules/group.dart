@@ -25,7 +25,6 @@ import 'package:beaver/features/group/list/list.dart';
 import 'package:beaver/features/group/create/create.dart';
 import 'package:beaver/features/group/config/config.dart';
 import 'package:beaver/features/group/member/member.dart';
-import 'package:beaver/features/group/notifications/page.dart';
 import 'package:beaver/router/routes.dart';
 
 List<GoRoute> groupRoutes() {
@@ -56,10 +55,6 @@ List<GoRoute> groupRoutes() {
           inviteCode: inviteCode,
         );
       },
-    ),
-    GoRoute(
-      path: AppRoutes.groupNotifications,
-      builder: (context, state) => const GroupNotificationsPage(),
     ),
   ];
 }

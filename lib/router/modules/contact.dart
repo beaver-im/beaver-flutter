@@ -22,8 +22,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:beaver/features/contact/list/list.dart';
 import 'package:beaver/features/contact/detail/detail.dart';
-import 'package:beaver/features/contact/new_friends/new_friends.dart';
 import 'package:beaver/features/contact/robots/robots.dart';
+import 'package:beaver/features/notification/inbox/inbox.dart';
 import 'package:beaver/features/contact/search/search.dart';
 import 'package:beaver/features/contact/add/add.dart';
 import 'package:beaver/router/routes.dart';
@@ -49,8 +49,8 @@ List<GoRoute> contactRoutes() {
       builder: (context, state) => const SearchContactPage(),
     ),
     GoRoute(
-      path: AppRoutes.newFriends,
-      builder: (context, state) => const NewFriendsPage(),
+      path: AppRoutes.notificationInbox,
+      builder: (context, state) => const NotificationInboxPage(),
     ),
     GoRoute(
       path: AppRoutes.robotList,

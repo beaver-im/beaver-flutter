@@ -139,6 +139,94 @@ class IGetNotificationInboxByIdsRes {
   IGetNotificationInboxByIdsRes({required this.inbox});
 }
 
+class IGetInboxListReq {
+  final List<String>? categories;
+  final int? limit;
+  final int? offset;
+
+  IGetInboxListReq({this.categories, this.limit, this.offset});
+
+  Map<String, dynamic> toJson() => {
+    if (categories != null) 'categories': categories,
+    if (limit != null) 'limit': limit,
+    if (offset != null) 'offset': offset,
+  };
+}
+
+/// 服务端权威的通知列表行：收件箱状态 + 事件明细合并
+class INotificationListItem {
+  final String eventId;
+  final String eventType;
+  final String category;
+  final int version;
+  final bool isRead;
+  final int readAt;
+  final int status;
+  final bool isDeleted;
+  final bool silent;
+  final String payload;
+  final String? fromUserId;
+  final String? targetId;
+  final String targetType;
+  final int createdAt;
+  final int updatedAt;
+
+  INotificationListItem({
+    required this.eventId,
+    required this.eventType,
+    required this.category,
+    required this.version,
+    required this.isRead,
+    required this.readAt,
+    required this.status,
+    required this.isDeleted,
+    required this.silent,
+    required this.payload,
+    this.fromUserId,
+    this.targetId,
+    required this.targetType,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory INotificationListItem.fromJson(Map<String, dynamic> json) =>
+      INotificationListItem(
+        eventId: json['eventId'] ?? '',
+        eventType: json['eventType'] ?? '',
+        category: json['category'] ?? '',
+        version: (json['version'] as num?)?.toInt() ?? 0,
+        isRead: json['isRead'] == true,
+        readAt: (json['readAt'] as num?)?.toInt() ?? 0,
+        status: (json['status'] as num?)?.toInt() ?? 0,
+        isDeleted: json['isDeleted'] == true,
+        silent: json['silent'] == true,
+        payload: json['payload'] ?? '',
+        fromUserId: json['fromUserId'],
+        targetId: json['targetId'],
+        targetType: json['targetType'] ?? '',
+        createdAt: (json['createdAt'] as num?)?.toInt() ?? 0,
+        updatedAt: (json['updatedAt'] as num?)?.toInt() ?? 0,
+      );
+}
+
+class IGetInboxListRes {
+  final List<INotificationListItem> items;
+  final bool hasMore;
+
+  IGetInboxListRes({required this.items, required this.hasMore});
+
+  factory IGetInboxListRes.fromJson(Map<String, dynamic> json) =>
+      IGetInboxListRes(
+        items: (json['items'] as List?)
+                ?.map((e) => INotificationListItem.fromJson(
+                      Map<String, dynamic>.from(e as Map),
+                    ))
+                .toList() ??
+            [],
+        hasMore: json['hasMore'] == true,
+      );
+}
+
 class IGetNotificationReadCursorsReq {
   final List<String>? categories;
 
@@ -172,6 +260,14 @@ class IGetNotificationReadCursorsRes {
   final List<INotificationReadCursorItem> cursors;
 
   IGetNotificationReadCursorsRes({required this.cursors});
+}
+
+class IMarkReadByEventReq {
+  final String eventId;
+
+  IMarkReadByEventReq({required this.eventId});
+
+  Map<String, dynamic> toJson() => {'eventId': eventId};
 }
 
 class IMarkReadByCategoryReq {

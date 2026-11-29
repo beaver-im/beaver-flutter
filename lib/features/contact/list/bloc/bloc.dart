@@ -26,10 +26,7 @@ import 'package:beaver/features/contact/list/bloc/event.dart';
 import 'package:beaver/features/contact/list/bloc/state.dart';
 import 'package:beaver/features/contact/list/data/repositories/repository.dart';
 import 'package:beaver/store/friend/friend.dart';
-import 'package:beaver/store/friend/friend_verify.dart';
 import 'package:beaver/core/business/friend/friend.dart';
-import 'package:beaver/core/business/group/group.dart';
-import 'package:beaver/store/user/user.dart';
 import 'package:beaver/common/logger/index.dart';
 
 final _logger = Logger('contact-list');
@@ -37,36 +34,23 @@ final _logger = Logger('contact-list');
 class ContactListBloc extends Bloc<ContactListEvent, ContactListState> {
   final ContactListRepository _contactListRepository;
   final FriendStore _friendStore;
-  final FriendVerifyStore _friendVerifyStore;
   StreamSubscription? _friendSubscription;
-  StreamSubscription? _verifySubscription;
 
   ContactListBloc({
     ContactListRepository? contactListRepository,
     FriendStore? friendStore,
-    FriendVerifyStore? friendVerifyStore,
   }) : _contactListRepository =
            contactListRepository ?? ContactListRepository(),
        _friendStore = friendStore ?? getIt<FriendStore>(),
-       _friendVerifyStore = friendVerifyStore ?? getIt<FriendVerifyStore>(),
        super(const ContactListState()) {
     on<LoadContactListEvent>(_onLoadContactList);
     on<UpdateCurrentIndexEvent>(_onUpdateCurrentIndex);
 
-    // --- 响应式联动 (Reactive Linkage) ---
-    // 1. 监听全局 FriendStore，好友列表变更
+    // 监听全局 FriendStore，好友列表变更
     _friendSubscription = _friendStore.stream
         .map((state) => state.friends)
         .distinct()
         .listen((friends) {
-          add(const LoadContactListEvent());
-        });
-
-    // 2. 监听全局 FriendVerifyStore，好友申请（红点）变更
-    _verifySubscription = _friendVerifyStore.stream
-        .map((state) => state.unreadCount)
-        .distinct()
-        .listen((count) {
           add(const LoadContactListEvent());
         });
   }
@@ -74,7 +58,6 @@ class ContactListBloc extends Bloc<ContactListEvent, ContactListState> {
   @override
   Future<void> close() {
     _friendSubscription?.cancel();
-    _verifySubscription?.cancel();
     return super.close();
   }
 
@@ -86,28 +69,14 @@ class ContactListBloc extends Bloc<ContactListEvent, ContactListState> {
     final allFriends = _friendStore.state.friends;
     // 「好友」列表只放人。机器人 / 数字伙伴归「机器人」入口，不混进字母分组。
     final contacts = getIt<FriendBusiness>().getHumanFriends(allFriends);
-    final nonHumanCount = allFriends.length - contacts.length;
     _logger.info({
       'text': '加载联系人列表',
-      'data': {'本地好友数': allFriends.length, '人数': contacts.length, '非人类': nonHumanCount},
+      'data': {'本地好友数': allFriends.length, '人数': contacts.length},
     });
-    final currentUserId = getIt<UserStore>().state.currentUserId;
-
     final groupedContacts = _contactListRepository.groupContactsByLetter(
       contacts,
     );
     final indexList = _contactListRepository.getIndexList(groupedContacts);
-
-    // 获取未读数
-    int friendCount = 0;
-    int groupCount = 0;
-    if (currentUserId.isNotEmpty) {
-      friendCount = await getIt<FriendBusiness>().getUnreadFriendRequestCount(
-        currentUserId,
-      );
-      groupCount = await getIt<GroupBusiness>()
-          .getUnreadGroupNotificationCount(currentUserId);
-    }
 
     emit(
       state.copyWith(
@@ -115,18 +84,11 @@ class ContactListBloc extends Bloc<ContactListEvent, ContactListState> {
         contacts: contacts,
         groupedContacts: groupedContacts,
         indexList: indexList,
-        friendRequestCount: friendCount,
-        groupNotificationCount: groupCount,
-        nonHumanCount: nonHumanCount,
       ),
     );
     _logger.info({
       'text': '联系人列表加载完成',
-      'data': {
-        '好友数': contacts.length,
-        '好友请求未读': friendCount,
-        '群通知未读': groupCount,
-      },
+      'data': {'好友数': contacts.length},
     });
   }
 

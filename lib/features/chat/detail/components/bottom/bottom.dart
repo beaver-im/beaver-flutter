@@ -111,7 +111,10 @@ class _ChatBottomState extends State<ChatBottom> {
   }
   Widget _buildPanelArea() {
     if (widget.activePanel == ComposerPanelType.none) return SizedBox(height: 4);
-    return Container(height: _keyboardHeight, decoration: BoxDecoration(color: const Color(0xFFF8FAFC), border: Border(top: BorderSide(color: const Color(0xFFE9EDF2), width: 1))), child: _resolvePanel());
+    // 面板高度不再直接复用键盘高度：部分机型键盘 350~400，会把相册/表情面板撑得过高。
+    // 保留“跟随键盘”的下限，同时封顶 280，保证一屏能看到更多消息。
+    final panelHeight = _keyboardHeight.clamp(220.0, 280.0);
+    return Container(height: panelHeight, decoration: BoxDecoration(color: const Color(0xFFF8FAFC), border: Border(top: BorderSide(color: const Color(0xFFE9EDF2), width: 1))), child: _resolvePanel());
   }
   Widget _resolvePanel() {
     switch (widget.activePanel) {
