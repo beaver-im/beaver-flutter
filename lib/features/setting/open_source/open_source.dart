@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -40,48 +40,103 @@ class _RepoItem {
 class OpenSourcePage extends StatelessWidget {
   const OpenSourcePage({super.key});
 
-  static const _serverRepoUrl = 'https://github.com/wsrh8888/beaver-server';
+  static const _serverRepoUrl = 'https://github.com/beaver-im/beaver-server';
   static const _licenseDocUrl =
-      'https://wsrh8888.github.io/beaver-docs/community/license.html';
+      'https://beaver-im.github.io/beaver-docs/community/license.html';
   static const _communityDocUrl =
-      'https://wsrh8888.github.io/beaver-docs/community/';
+      'https://beaver-im.github.io/beaver-docs/community/';
   static const _mailUrl = 'mailto:751135385@qq.com';
 
+  /// 对齐官方文档站仓库表（beaver-docs README）
   static const _repos = <_RepoItem>[
+    // 核心闭环
     _RepoItem(
       name: 'beaver-server',
-      desc: '服务端微服务',
-      url: 'https://github.com/wsrh8888/beaver-server',
-    ),
-    _RepoItem(
-      name: 'beaver-desktop',
-      desc: '桌面端 Electron',
-      url: 'https://github.com/wsrh8888/beaver-desktop',
+      desc: '后端微服务核心仓（完整 IM 闭环）',
+      url: 'https://github.com/beaver-im/beaver-server',
     ),
     _RepoItem(
       name: 'beaver-flutter',
       desc: '移动端 Flutter',
-      url: 'https://github.com/wsrh8888/beaver-flutter',
+      url: 'https://github.com/beaver-im/beaver-flutter',
     ),
     _RepoItem(
-      name: 'beaver-manager',
+      name: 'beaver-desktop',
+      desc: '桌面端 Electron',
+      url: 'https://github.com/beaver-im/beaver-desktop',
+    ),
+    // 门户 / SDK / 文档
+    _RepoItem(
+      name: 'beaver-web-manager',
       desc: '后台管理系统',
-      url: 'https://github.com/wsrh8888/beaver-manager',
+      url: 'https://github.com/beaver-im/beaver-web-manager',
     ),
     _RepoItem(
-      name: 'beaver-open',
-      desc: '开放平台',
-      url: 'https://github.com/wsrh8888/beaver-open',
+      name: 'beaver-web-open',
+      desc: '开放平台门户',
+      url: 'https://github.com/beaver-im/beaver-web-open',
     ),
     _RepoItem(
-      name: 'beaver-oauth',
+      name: 'beaver-web-oauth',
       desc: 'OAuth 授权登录',
-      url: 'https://github.com/wsrh8888/beaver-oauth',
+      url: 'https://github.com/beaver-im/beaver-web-oauth',
+    ),
+    _RepoItem(
+      name: 'beaver-sdk',
+      desc: 'JS SDK & OpenClaw 插件',
+      url: 'https://github.com/beaver-im/beaver-sdk',
     ),
     _RepoItem(
       name: 'beaver-docs',
       desc: '官方文档站',
-      url: 'https://github.com/wsrh8888/beaver-docs',
+      url: 'https://github.com/beaver-im/beaver-docs',
+    ),
+    // 可选服务端增值包
+    _RepoItem(
+      name: 'beaver-server-ai',
+      desc: '服务端增值包 · AI',
+      url: 'https://github.com/beaver-im/beaver-server-ai',
+    ),
+    _RepoItem(
+      name: 'beaver-server-backend',
+      desc: '服务端增值包 · Backend',
+      url: 'https://github.com/beaver-im/beaver-server-backend',
+    ),
+    _RepoItem(
+      name: 'beaver-server-call',
+      desc: '服务端增值包 · 音视频通话',
+      url: 'https://github.com/beaver-im/beaver-server-call',
+    ),
+    _RepoItem(
+      name: 'beaver-server-observability',
+      desc: '服务端增值包 · 可观测性',
+      url: 'https://github.com/beaver-im/beaver-server-observability',
+    ),
+    _RepoItem(
+      name: 'beaver-server-online',
+      desc: '服务端增值包 · 在线状态',
+      url: 'https://github.com/beaver-im/beaver-server-online',
+    ),
+    _RepoItem(
+      name: 'beaver-server-open',
+      desc: '服务端增值包 · 开放平台',
+      url: 'https://github.com/beaver-im/beaver-server-open',
+    ),
+    _RepoItem(
+      name: 'beaver-server-social',
+      desc: '服务端增值包 · 社交',
+      url: 'https://github.com/beaver-im/beaver-server-social',
+    ),
+    // 可选桌面增值包
+    _RepoItem(
+      name: 'beaver-desktop-ai',
+      desc: '桌面端增值包 · AI',
+      url: 'https://github.com/beaver-im/beaver-desktop-ai',
+    ),
+    _RepoItem(
+      name: 'beaver-desktop-online',
+      desc: '桌面端增值包 · 在线状态',
+      url: 'https://github.com/beaver-im/beaver-desktop-online',
     ),
   ];
 

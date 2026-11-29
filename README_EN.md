@@ -113,9 +113,9 @@ All repositories live under the GitHub `beaver-im` organization. Core clients an
 
 ## Documentation & Help
 
-- **Detailed Documentation**: [Beaver IM Docs](https://wsrh8888.github.io/beaver-docs/)
+- **Detailed Documentation**: [Beaver IM Docs](https://beaver-im.github.io/beaver-docs/)
 - **Video Tutorial**: [Bilibili Tutorial](https://www.bilibili.com/video/BV1HrrKYeEB4/)
-- **Experience Package Download**: [Beaver IM Android Experience Package](https://github.com/wsrh8888/beaver-docs/releases/download/lastest/latest.apk)
+- **Experience Package Download**: [Beaver IM Android Experience Package](https://github.com/beaver-im/beaver-docs/releases/download/lastest/latest.apk)
 - **QQ Groups**:
   - [1013328597](https://qm.qq.com/q/82rbf7QBzO) - Group 1
   - [1044762885](https://qm.qq.com/q/82rbf7QBzO) - Group 2
@@ -155,7 +155,7 @@ Summary:
 - Do not delete or alter `LICENSE`, whether paid or free
 
 Full disclaimer & attribution: [LEGAL.md](LEGAL.md)<br>
-Commercial product lines & pricing: [Copyright & Commercial Licensing](https://wsrh8888.github.io/beaver-docs/community/license.html)<br>
+Commercial product lines & pricing: [Copyright & Commercial Licensing](https://beaver-im.github.io/beaver-docs/community/license.html)<br>
 Contact: [751135385@qq.com](mailto:751135385@qq.com)
 
 ## Star History

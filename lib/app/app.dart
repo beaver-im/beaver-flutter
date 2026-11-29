@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -46,6 +46,7 @@ import 'package:beaver/store/app/app.dart';
 import 'package:beaver/store/workspace/workspace.dart';
 import 'package:beaver/features/setting/update/update_listener.dart';
 import 'package:beaver/shared/ui/adaptive/layout_spec.dart';
+import 'package:beaver/shared/ui/watermark/demo_watermark.dart';
 import 'package:beaver/di/injection.dart';
 
 import 'package:beaver/common/websocket/ws_connection_manager.dart';
@@ -127,7 +128,13 @@ class _BeaverAppState extends State<BeaverApp> with WidgetsBindingObserver {
         routerConfig: appRouter,
         builder: (context, child) => _OrientationGuard(
           child: UpdateListener(
-            child: child ?? const SizedBox.shrink(),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                child ?? const SizedBox.shrink(),
+                const DemoWatermark(),
+              ],
+            ),
           ),
         ),
         theme: ThemeData(
