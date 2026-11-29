@@ -1,7 +1,7 @@
 # Beaver IM Mobile (Flutter)
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.0.5-blue.svg)](VERSION)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-blue.svg)](https://flutter.dev/)
 [![Dart](https://img.shields.io/badge/Dart-3.x-blue.svg)](https://dart.dev/)
 [![QQ Groups](https://img.shields.io/badge/QQ_Groups-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
@@ -10,7 +10,7 @@ Mobile instant messaging application for Beaver IM built with Flutter and Dart f
 
 Core Closed Loop: `beaver-flutter` paired with [beaver-server](https://github.com/beaver-im/beaver-server) forms a complete IM closed loop. `beaver-server-package/` and `beaver-desktop-package/` are independent, optional value-added services and capability packs—core IM works normally without them.
 
-**Current Version: [3.0.4](VERSION)** (see [`VERSION`](VERSION) at repository root, synced with `pubspec.yaml`)
+**Current Version: [3.0.5](VERSION)** (see [`VERSION`](VERSION) at repository root, synced with `pubspec.yaml`)
 
 [English](README_EN.md) | [中文](README.md)
 
