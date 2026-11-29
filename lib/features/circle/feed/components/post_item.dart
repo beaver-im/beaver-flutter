@@ -20,7 +20,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:beaver/shared/ui/avatar/index.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
@@ -63,11 +62,11 @@ class CirclePostItem extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.only(bottom: 12.w),
-        padding: EdgeInsets.all(16.w),
+        margin: EdgeInsets.only(bottom: 12),
+        padding: EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(8.w),
+          borderRadius: BorderRadius.circular(8),
           border: Border.all(color: const Color(0xFFEBEEF5)),
         ),
         child: Column(
@@ -76,7 +75,7 @@ class CirclePostItem extends StatelessWidget {
             Row(
               children: [
                 BeaverAvatar(avatar: post.avatar, size: 36),
-                SizedBox(width: 10.w),
+                SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,16 +83,16 @@ class CirclePostItem extends StatelessWidget {
                       Text(
                         post.userName,
                         style: TextStyle(
-                          fontSize: 14.sp,
+                          fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: const Color(0xFF2D3436),
                         ),
                       ),
-                      SizedBox(height: 2.w),
+                      SizedBox(height: 2),
                       Text(
                         _formatTime(post.createdAt),
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           color: const Color(0xFF636E72),
                         ),
                       ),
@@ -103,52 +102,52 @@ class CirclePostItem extends StatelessWidget {
               ],
             ),
             if (post.title.isNotEmpty) ...[
-              SizedBox(height: 12.w),
+              SizedBox(height: 12),
               Text(
                 post.title,
                 style: TextStyle(
-                  fontSize: 15.sp,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: const Color(0xFF2D3436),
                 ),
               ),
             ],
             if (post.content.isNotEmpty) ...[
-              SizedBox(height: 8.w),
+              SizedBox(height: 8),
               Text(
                 post.content,
                 style: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   height: 1.6,
                   color: const Color(0xFF2D3436),
                 ),
               ),
             ],
             if (post.files.any((f) => f.type == 2)) ...[
-              SizedBox(height: 10.w),
+              SizedBox(height: 10),
               _buildImagesGrid(post.files),
             ],
             if (post.comments.isNotEmpty) ...[
-              SizedBox(height: 10.w),
+              SizedBox(height: 10),
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.w),
+                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF8F9FA),
-                  borderRadius: BorderRadius.circular(8.w),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: post.comments.take(3).map((comment) {
                     return Padding(
-                      padding: EdgeInsets.only(bottom: 4.w),
+                      padding: EdgeInsets.only(bottom: 4),
                       child: Text.rich(
                         TextSpan(
                           children: [
                             TextSpan(
                               text: comment.userName,
                               style: TextStyle(
-                                fontSize: 12.sp,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w500,
                                 color: const Color(0xFF576B95),
                               ),
@@ -156,7 +155,7 @@ class CirclePostItem extends StatelessWidget {
                             TextSpan(
                               text: '：${comment.content}',
                               style: TextStyle(
-                                fontSize: 12.sp,
+                                fontSize: 12,
                                 color: const Color(0xFF333333),
                               ),
                             ),
@@ -170,9 +169,9 @@ class CirclePostItem extends StatelessWidget {
                 ),
               ),
             ],
-            SizedBox(height: 12.w),
-            Divider(height: 1.w, color: const Color(0xFFEBEEF5)),
-            SizedBox(height: 10.w),
+            SizedBox(height: 12),
+            Divider(height: 1, color: const Color(0xFFEBEEF5)),
+            SizedBox(height: 10),
             Row(
               children: [
                 GestureDetector(
@@ -184,8 +183,8 @@ class CirclePostItem extends StatelessWidget {
                         post.isLiked
                             ? 'assets/images/moment/like.svg'
                             : 'assets/images/moment/like-unliked.svg',
-                        width: 16.w,
-                        height: 16.w,
+                        width: 16,
+                        height: 16,
                         colorFilter: post.isLiked
                             ? const ColorFilter.mode(
                                 Color(0xFFFF7D45),
@@ -196,11 +195,11 @@ class CirclePostItem extends StatelessWidget {
                                 BlendMode.srcIn,
                               ),
                       ),
-                      SizedBox(width: 6.w),
+                      SizedBox(width: 6),
                       Text(
                         '${post.likeCount}',
                         style: TextStyle(
-                          fontSize: 13.sp,
+                          fontSize: 13,
                           color: post.isLiked
                               ? const Color(0xFFFF7D45)
                               : const Color(0xFF636E72),
@@ -209,7 +208,7 @@ class CirclePostItem extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(width: 20.w),
+                SizedBox(width: 20),
                 GestureDetector(
                   onTap: onComment ?? onTap,
                   behavior: HitTestBehavior.opaque,
@@ -217,14 +216,14 @@ class CirclePostItem extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.chat_bubble_outline,
-                        size: 16.w,
+                        size: 16,
                         color: const Color(0xFF636E72),
                       ),
-                      SizedBox(width: 6.w),
+                      SizedBox(width: 6),
                       Text(
                         '${post.commentCount}',
                         style: TextStyle(
-                          fontSize: 13.sp,
+                          fontSize: 13,
                           color: const Color(0xFF636E72),
                         ),
                       ),
@@ -249,7 +248,7 @@ class CirclePostItem extends StatelessWidget {
         final crossAxisCount = images.length == 1
             ? 1
             : (images.length == 2 || images.length == 4 ? 2 : 3);
-        final spacing = 2.w;
+        final spacing = 2.0;
         final itemWidth =
             (constraints.maxWidth - spacing * (crossAxisCount - 1)) /
                 crossAxisCount;
@@ -262,7 +261,7 @@ class CirclePostItem extends StatelessWidget {
             final file = entry.value;
             final isLast = idx == 8 && images.length > 9;
             return ClipRRect(
-              borderRadius: BorderRadius.circular(4.w),
+              borderRadius: BorderRadius.circular(4),
               child: SizedBox(
                 width: images.length == 1
                     ? constraints.maxWidth * 0.7
@@ -286,7 +285,7 @@ class CirclePostItem extends StatelessWidget {
                           '+${images.length - 9}',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

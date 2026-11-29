@@ -20,7 +20,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -40,6 +39,7 @@ class BeaverHeader extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onRightClick;
   final Widget? leftSlot;
   final Widget? rightSlot;
+  final bool includeStatusBar;
 
   const BeaverHeader({
     super.key,
@@ -57,6 +57,7 @@ class BeaverHeader extends StatelessWidget implements PreferredSizeWidget {
     this.onRightClick,
     this.leftSlot,
     this.rightSlot,
+    this.includeStatusBar = true,
   });
 
   @override
@@ -67,12 +68,12 @@ class BeaverHeader extends StatelessWidget implements PreferredSizeWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // 状态栏
-          SizedBox(height: MediaQuery.of(context).padding.top),
+          if (includeStatusBar)
+            SizedBox(height: MediaQuery.paddingOf(context).top),
           // Header 内容 (44px)
           Container(
-            height: 44.w,
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            height: 44,
+            padding: EdgeInsets.symmetric(horizontal: 15),
             child: Stack(
               children: [
                 // 1. 标题层 (居中，且不响应点击，防止遮挡按钮)
@@ -86,7 +87,7 @@ class BeaverHeader extends StatelessWidget implements PreferredSizeWidget {
                       child: Text(
                         title!,
                         style: TextStyle(
-                          fontSize: 18.w,
+                          fontSize: 18,
                           fontWeight: FontWeight.bold,
                           color: titleColor ?? const Color(0xFF333333),
                         ),
@@ -114,8 +115,8 @@ class BeaverHeader extends StatelessWidget implements PreferredSizeWidget {
         onTap: onBack ?? () => context.pop(),
         child: SvgPicture.asset(
           leftIcon,
-          width: 20.w, // Match 40rpx / 2 = 20px
-          height: 20.w,
+          width: 20, // Match 40rpx / 2 = 20px
+          height: 20,
           fit: BoxFit.contain,
           colorFilter: ColorFilter.mode(
             backButtonColor ?? const Color(0xFF333333),
@@ -124,7 +125,7 @@ class BeaverHeader extends StatelessWidget implements PreferredSizeWidget {
         ),
       );
     }
-    return SizedBox(width: 44.w, height: 44.w); // Match uniapp placeholder
+    return SizedBox(width: 44, height: 44); // Match uniapp placeholder
   }
 
   Widget _buildRight(BuildContext context) {
@@ -134,18 +135,17 @@ class BeaverHeader extends StatelessWidget implements PreferredSizeWidget {
         onTap: onRightClick,
         child: SvgPicture.asset(
           rightIcon!,
-          width: 20.w,
-          height: 20.w,
+          width: 20,
+          height: 20,
           fit: BoxFit.contain,
         ),
       );
     }
-    return SizedBox(width: 44.w, height: 44.w);
+    return SizedBox(width: 44, height: 44);
   }
 
   @override
-  Size get preferredSize =>
-      Size.fromHeight(44.w + ScreenUtil().statusBarHeight);
+  Size get preferredSize => const Size.fromHeight(44);
 }
 
 // Micro-animation component matching uniapp &:active
@@ -172,8 +172,8 @@ class _HeaderButtonState extends State<_HeaderButton> {
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 100),
-        width: 44.w, // Sufficient hit area
-        height: 44.w,
+        width: 44, // Sufficient hit area
+        height: 44,
         alignment: Alignment.center,
         transform: _isPressed
             ? (Matrix4.identity()..scale(0.95))

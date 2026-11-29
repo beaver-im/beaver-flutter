@@ -23,7 +23,6 @@ import 'package:beaver/theme/colors.dart';
 import 'package:beaver/router/routes.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ForwardMessage extends StatelessWidget {
@@ -55,20 +54,20 @@ class ForwardMessage extends StatelessWidget {
           Text(
             msg.title,
             style: TextStyle(
-              fontSize: 14.sp,
+              fontSize: 14,
               fontWeight: FontWeight.w500,
               color: textColor,
             ),
           ),
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           Text(
             "${msg.count} 条消息",
-            style: TextStyle(fontSize: 12.sp, color: subColor),
+            style: TextStyle(fontSize: 12, color: subColor),
           ),
           Divider(color: Colors.black.withOpacity(0.05)),
           Text(
             "聊天记录",
-            style: TextStyle(fontSize: 11.sp, color: footerColor),
+            style: TextStyle(fontSize: 11, color: footerColor),
           ),
         ],
       ),

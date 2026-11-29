@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/user/profile/bloc/bloc.dart';
 import 'package:beaver/features/user/profile/bloc/event.dart';
 import 'package:beaver/features/user/profile/bloc/state.dart';
@@ -93,21 +92,21 @@ class _EmailDialogState extends State<EmailDialog> {
                 hint: '请输入新邮箱',
                 keyboardType: TextInputType.emailAddress,
               ),
-              SizedBox(height: 12.w),
+              SizedBox(height: 12),
               
               // 验证码输入
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.w),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF9FAFB),
-                  borderRadius: BorderRadius.circular(12.w),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   children: [
                     Expanded(
                       child: TextField(
                         controller: _codeController,
-                        style: TextStyle(fontSize: 14.sp, color: const Color(0xFF2D3436)),
+                        style: TextStyle(fontSize: 14, color: const Color(0xFF2D3436)),
                         keyboardType: TextInputType.number,
                         maxLength: 6,
                         decoration: const InputDecoration(
@@ -124,7 +123,7 @@ class _EmailDialogState extends State<EmailDialog> {
                       child: Text(
                         state.isCodeSending ? '发送中...' : (state.countdown > 0 ? '${state.countdown}s' : '获取验证码'),
                         style: TextStyle(
-                          fontSize: 13.sp,
+                          fontSize: 13,
                           color: state.countdown > 0 || state.isCodeSending 
                               ? const Color(0xFFB2BEC3) 
                               : const Color(0xFFFF7D45),
@@ -135,7 +134,7 @@ class _EmailDialogState extends State<EmailDialog> {
                   ],
                 ),
               ),
-              SizedBox(height: 12.w),
+              SizedBox(height: 12),
             ],
           ),
         );
@@ -149,14 +148,14 @@ class _EmailDialogState extends State<EmailDialog> {
     TextInputType? keyboardType,
   }) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: const Color(0xFFF9FAFB),
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: TextField(
         controller: controller,
-        style: TextStyle(fontSize: 14.sp, color: const Color(0xFF2D3436)),
+        style: TextStyle(fontSize: 14, color: const Color(0xFF2D3436)),
         keyboardType: keyboardType,
         decoration: InputDecoration(
           hintText: hint,

@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/features/contact/list/bloc/bloc.dart';
@@ -31,6 +30,7 @@ import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/types/cache.dart';
 import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/router/routes.dart';
+import 'package:beaver/router/adaptive_nav.dart';
 
 class ContactListPage extends StatelessWidget {
   const ContactListPage({super.key});
@@ -69,7 +69,7 @@ class _ContactListViewState extends State<ContactListView> {
   }
 
   void _handleContactTap(String userId) {
-    context.push('/contact/detail/userId'.replaceAll('userId', userId));
+    AdaptiveNav.openContactDetail(context, userId);
   }
 
   @override
@@ -179,23 +179,23 @@ class _ContactListViewState extends State<ContactListView> {
         Material(
           color: Colors.white,
           child: InkWell(
-            onTap: () => context.push(route),
+            onTap: () => AdaptiveNav.openContactRoute(context, route),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [
                   Container(
-                    width: 40.w,
-                    height: 40.w,
+                    width: 40,
+                    height: 40,
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFF0E8),
-                      borderRadius: BorderRadius.circular(8.w),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     child: Center(
                       child: SvgPicture.asset(
                         icon,
-                        width: 22.w,
-                        height: 22.w,
+                        width: 22,
+                        height: 22,
                         colorFilter: const ColorFilter.mode(
                           Color(0xFFFF7D45),
                           BlendMode.srcIn,
@@ -203,12 +203,12 @@ class _ContactListViewState extends State<ContactListView> {
                       ),
                     ),
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       title,
                       style: TextStyle(
-                        fontSize: 16.sp,
+                        fontSize: 16,
                         fontWeight: FontWeight.w500,
                         color: const Color(0xFF2D3436),
                       ),
@@ -216,39 +216,39 @@ class _ContactListViewState extends State<ContactListView> {
                   ),
                   if (badgeCount > 0)
                     Container(
-                      margin: EdgeInsets.only(right: 8.w),
+                      margin: EdgeInsets.only(right: 8),
                       padding: EdgeInsets.symmetric(
-                        horizontal: 6.w,
-                        vertical: 2.w,
+                        horizontal: 6,
+                        vertical: 2,
                       ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFFF5252),
-                        borderRadius: BorderRadius.circular(10.w),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
                         badgeCount > 99 ? '99+' : badgeCount.toString(),
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 11.sp,
+                          fontSize: 11,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
                   if (trailingText != null)
                     Padding(
-                      padding: EdgeInsets.only(right: 8.w),
+                      padding: EdgeInsets.only(right: 8),
                       child: Text(
                         trailingText,
                         style: TextStyle(
-                          fontSize: 13.sp,
+                          fontSize: 13,
                           color: const Color(0xFFB2BEC3),
                         ),
                       ),
                     ),
                   SvgPicture.asset(
                     'assets/icons/common/arrow-right.svg',
-                    width: 16.w,
-                    height: 16.w,
+                    width: 16,
+                    height: 16,
                     colorFilter: const ColorFilter.mode(
                       Color(0xFFB2BEC3),
                       BlendMode.srcIn,
@@ -261,8 +261,8 @@ class _ContactListViewState extends State<ContactListView> {
         ),
         if (showDivider)
           Divider(
-            height: 1.w,
-            indent: 68.w,
+            height: 1,
+            indent: 68,
             color: const Color(0xFFEBEEF5),
           ),
       ],
@@ -275,13 +275,13 @@ class _ContactListViewState extends State<ContactListView> {
       children: [
         // 分组标题
         Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.w),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
             color: Colors.white,
             border: Border(
               top: BorderSide(
                 color: Colors.grey.withValues(alpha: 0.1),
-                width: 0.5.w,
+                width: 0.5,
               ),
             ),
           ),
@@ -291,7 +291,7 @@ class _ContactListViewState extends State<ContactListView> {
               Text(
                 letter,
                 style: TextStyle(
-                  fontSize: 14.w,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: const Color(0xFF636E72),
                 ),
@@ -299,7 +299,7 @@ class _ContactListViewState extends State<ContactListView> {
               Text(
                 '${contacts.length}',
                 style: TextStyle(
-                  fontSize: 12.w,
+                  fontSize: 12,
                   color: const Color(0xFFB2BEC3),
                 ),
               ),
@@ -312,12 +312,12 @@ class _ContactListViewState extends State<ContactListView> {
             return GestureDetector(
               onTap: () => _handleContactTap(contact.userId),
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.w),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
                   border: Border(
                     bottom: BorderSide(
                       color: const Color(0xFFEBEEF5),
-                      width: 0.5.w,
+                      width: 0.5,
                     ),
                   ),
                 ),
@@ -326,18 +326,18 @@ class _ContactListViewState extends State<ContactListView> {
                     BeaverCachedImage(
                       fileUrl: contact.avatar,
                       type: CacheType.avatar,
-                      width: 48.w,
-                      height: 48.w,
-                      borderRadius: 24.w,
+                      width: 48,
+                      height: 48,
+                      borderRadius: 24,
                     ),
-                    SizedBox(width: 16.w),
+                    SizedBox(width: 16),
                     Expanded(
                       child: Text(
                         contact.notice?.isNotEmpty == true
                             ? contact.notice!
                             : contact.nickname,
                         style: TextStyle(
-                          fontSize: 16.w,
+                          fontSize: 16,
                           fontWeight: FontWeight.w500,
                           color: const Color(0xFF2D3436),
                         ),
@@ -357,14 +357,14 @@ class _ContactListViewState extends State<ContactListView> {
 
   Widget _buildIndexBar(List<String> indexList, String currentIndex) {
     return Positioned(
-      right: 5.w,
-      top: 50.w,
-      // transform: Matrix4.translationValues(0, -indexList.length * 8.w, 0),
+      right: 5,
+      top: 50,
+      // transform: Matrix4.translationValues(0, -indexList.length * 8, 0),
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 4.w),
+        padding: EdgeInsets.symmetric(vertical: 4),
         decoration: BoxDecoration(
           color: Colors.black.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(8.w),
+          borderRadius: BorderRadius.circular(8),
         ),
         child: Column(
           children: indexList.map((letter) {
@@ -378,13 +378,13 @@ class _ContactListViewState extends State<ContactListView> {
                 }
               },
               child: Container(
-                width: 16.w,
-                height: 16.w,
+                width: 16,
+                height: 16,
                 alignment: Alignment.center,
                 child: Text(
                   letter,
                   style: TextStyle(
-                    fontSize: 10.w,
+                    fontSize: 10,
                     fontWeight: currentIndex == letter
                         ? FontWeight.w600
                         : FontWeight.w500,
@@ -408,22 +408,22 @@ class _ContactListViewState extends State<ContactListView> {
         children: [
           SvgPicture.asset(
             'assets/icons/add-friend-icon.svg',
-            width: 60.w,
-            height: 60.w,
+            width: 60,
+            height: 60,
             colorFilter: const ColorFilter.mode(
               Color(0xFFB2BEC3),
               BlendMode.srcIn,
             ),
           ),
-          SizedBox(height: 12.w),
+          SizedBox(height: 12),
           Text(
             '暂无好友',
-            style: TextStyle(fontSize: 16.w, color: const Color(0xFF636E72)),
+            style: TextStyle(fontSize: 16, color: const Color(0xFF636E72)),
           ),
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           Text(
             '点击右上角添加好友',
-            style: TextStyle(fontSize: 12.w, color: const Color(0xFFB2BEC3)),
+            style: TextStyle(fontSize: 12, color: const Color(0xFFB2BEC3)),
           ),
         ],
       ),

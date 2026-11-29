@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/types/cache.dart';
@@ -74,14 +73,14 @@ class _GroupMemberPageState extends State<GroupMemberPage> {
       leading: BeaverCachedImage(
         fileUrl: member.avatar,
         type: CacheType.avatar,
-        width: 40.w,
-        height: 40.w,
-        borderRadius: 20.w,
+        width: 40,
+        height: 40,
+        borderRadius: 20,
       ),
       title: Text(member.nickname),
       trailing: Text(
         member.role == 'owner' ? '群主' : '成员',
-        style: TextStyle(fontSize: 12.w, color: Colors.grey),
+        style: TextStyle(fontSize: 12, color: Colors.grey),
       ),
     );
   }

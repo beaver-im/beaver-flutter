@@ -20,7 +20,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/shared/ui/dialog/index.dart';
 
 class BioDialog extends StatefulWidget {
@@ -67,11 +66,11 @@ class _BioDialogState extends State<BioDialog> {
       child: Column(
         children: [
           Container(
-            height: 120.w, // 240rpx
-            padding: EdgeInsets.all(12.w), // 24rpx
+            height: 120, // 240rpx
+            padding: EdgeInsets.all(12), // 24rpx
             decoration: BoxDecoration(
               color: const Color(0xFFF9FAFB),
-              borderRadius: BorderRadius.circular(12.w), // 24rpx
+              borderRadius: BorderRadius.circular(12), // 24rpx
             ),
             child: TextField(
               controller: _controller,
@@ -79,7 +78,7 @@ class _BioDialogState extends State<BioDialog> {
               maxLength: 100,
               autofocus: true,
               style: TextStyle(
-                fontSize: 14.sp, // 28rpx
+                fontSize: 14, // 28rpx
                 color: const Color(0xFF2D3436),
                 height: 1.5,
               ),
@@ -94,13 +93,13 @@ class _BioDialogState extends State<BioDialog> {
               onChanged: (_) => setState(() {}),
             ),
           ),
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           Align(
             alignment: Alignment.centerRight,
             child: Text(
               '${_controller.text.length}/100',
               style: TextStyle(
-                fontSize: 11.sp, // 22rpx
+                fontSize: 11, // 22rpx
                 color: const Color(0xFFB2BEC3),
               ),
             ),

@@ -22,7 +22,6 @@
 import 'package:beaver/common/config/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:beaver/features/user/qrcode/bloc/bloc.dart';
@@ -168,7 +167,7 @@ class _QrcodePageState extends State<QrcodePage> {
                   child: ClipPath(
                     clipper: BottomDecorationClipper(),
                     child: Container(
-                      height: 100.w,
+                      height: 100,
                       color: Colors.black.withOpacity(0.1),
                     ),
                   ),
@@ -176,8 +175,8 @@ class _QrcodePageState extends State<QrcodePage> {
                 Center(
                   child: SingleChildScrollView(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 16.w,
+                      horizontal: 16,
+                      vertical: 16,
                     ),
                     child: Column(
                       children: [
@@ -185,24 +184,24 @@ class _QrcodePageState extends State<QrcodePage> {
                           width: double.infinity,
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(24.w),
+                            borderRadius: BorderRadius.circular(24),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withOpacity(0.15),
-                                offset: Offset(0, 20.w),
-                                blurRadius: 40.w,
+                                offset: Offset(0, 20),
+                                blurRadius: 40,
                               ),
                             ],
                           ),
                           child: Column(
                             children: [
                               Container(
-                                padding: EdgeInsets.all(24.w),
+                                padding: EdgeInsets.all(24),
                                 decoration: BoxDecoration(
                                   border: Border(
                                     bottom: BorderSide(
                                       color: Colors.black.withOpacity(0.03),
-                                      width: 0.5.w,
+                                      width: 0.5,
                                     ),
                                   ),
                                 ),
@@ -211,11 +210,11 @@ class _QrcodePageState extends State<QrcodePage> {
                                     BeaverCachedImage(
                                       fileUrl: state.qrCodeData?.fileName,
                                       type: CacheType.avatar,
-                                      width: 48.w,
-                                      height: 48.w,
-                                      borderRadius: 16.w,
+                                      width: 48,
+                                      height: 48,
+                                      borderRadius: 16,
                                     ),
-                                    SizedBox(width: 16.w),
+                                    SizedBox(width: 16),
                                     Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -224,16 +223,16 @@ class _QrcodePageState extends State<QrcodePage> {
                                           state.qrCodeData?.nickname ??
                                               'beaver',
                                           style: TextStyle(
-                                            fontSize: 18.sp,
+                                            fontSize: 18,
                                             fontWeight: FontWeight.w600,
                                             color: const Color(0xFF2D3436),
                                           ),
                                         ),
-                                        SizedBox(height: 4.w),
+                                        SizedBox(height: 4),
                                         Text(
                                           'ID: ${state.qrCodeData?.userId ?? '未设置'}',
                                           style: TextStyle(
-                                            fontSize: 10.sp,
+                                            fontSize: 10,
                                             color: const Color(0xFF636E72),
                                           ),
                                         ),
@@ -244,24 +243,24 @@ class _QrcodePageState extends State<QrcodePage> {
                               ),
                               Container(
                                 padding: EdgeInsets.symmetric(
-                                  vertical: 16.w,
-                                  horizontal: 27.w,
+                                  vertical: 16,
+                                  horizontal: 27,
                                 ),
                                 color: const Color(0xFFFAFAFA),
                                 child: RepaintBoundary(
                                   key: _qrCodeKey,
                                   child: Container(
-                                    padding: EdgeInsets.all(16.w),
+                                    padding: EdgeInsets.all(16),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius:
-                                          BorderRadius.circular(16.w),
+                                          BorderRadius.circular(16),
                                       boxShadow: [
                                         BoxShadow(
                                           color:
                                               Colors.black.withOpacity(0.08),
-                                          offset: Offset(0, 8.w),
-                                          blurRadius: 24.w,
+                                          offset: Offset(0, 8),
+                                          blurRadius: 24,
                                         ),
                                       ],
                                     ),
@@ -273,7 +272,7 @@ class _QrcodePageState extends State<QrcodePage> {
                                             state.qrCodeData?.userId,
                                           ),
                                           version: QrVersions.auto,
-                                          size: 168.w,
+                                          size: 168,
                                           gapless: false,
                                           errorCorrectionLevel:
                                               QrErrorCorrectLevel.M,
@@ -283,20 +282,20 @@ class _QrcodePageState extends State<QrcodePage> {
                                             state.qrCodeData!.fileName
                                                 .isNotEmpty)
                                           Container(
-                                            width: 30.w,
-                                            height: 30.w,
+                                            width: 30,
+                                            height: 30,
                                             decoration: BoxDecoration(
                                               color: Colors.white,
                                               borderRadius:
-                                                  BorderRadius.circular(6.w),
+                                                  BorderRadius.circular(6),
                                               border: Border.all(
                                                 color: Colors.white,
-                                                width: 2.w,
+                                                width: 2,
                                               ),
                                             ),
                                             child: ClipRRect(
                                               borderRadius:
-                                                  BorderRadius.circular(6.w),
+                                                  BorderRadius.circular(6),
                                               child: BeaverCachedImage(
                                                 fileUrl: state
                                                     .qrCodeData!.fileName,
@@ -311,19 +310,19 @@ class _QrcodePageState extends State<QrcodePage> {
                                 ),
                               ),
                               Container(
-                                padding: EdgeInsets.all(20.w),
+                                padding: EdgeInsets.all(20),
                                 decoration: BoxDecoration(
                                   border: Border(
                                     top: BorderSide(
                                       color: Colors.black.withOpacity(0.03),
-                                      width: 0.5.w,
+                                      width: 0.5,
                                     ),
                                   ),
                                 ),
                                 child: Text(
                                   '扫一扫上面的二维码，添加我为好友',
                                   style: TextStyle(
-                                    fontSize: 14.sp,
+                                    fontSize: 14,
                                     color: const Color(0xFF636E72),
                                   ),
                                   textAlign: TextAlign.center,
@@ -332,14 +331,14 @@ class _QrcodePageState extends State<QrcodePage> {
                             ],
                           ),
                         ),
-                        SizedBox(height: 30.w),
+                        SizedBox(height: 30),
                         GestureDetector(
                           onTap: _isSaving ? null : _handleSaveQrcode,
                           child: Container(
-                            width: 300.w,
-                            height: 44.w,
+                            width: 300,
+                            height: 44,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(24.w),
+                              borderRadius: BorderRadius.circular(24),
                               color: Colors.white.withOpacity(0.25),
                             ),
                             alignment: Alignment.center,
@@ -348,18 +347,18 @@ class _QrcodePageState extends State<QrcodePage> {
                               children: [
                                 SvgPicture.asset(
                                   'assets/images/common/download.svg',
-                                  width: 16.w,
-                                  height: 16.w,
+                                  width: 16,
+                                  height: 16,
                                   colorFilter: const ColorFilter.mode(
                                     Colors.white,
                                     BlendMode.srcIn,
                                   ),
                                 ),
-                                SizedBox(width: 8.w),
+                                SizedBox(width: 8),
                                 Text(
                                   _isSaving ? '保存中...' : '保存到相册',
                                   style: TextStyle(
-                                    fontSize: 14.sp,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.w500,
                                     color: Colors.white,
                                   ),
@@ -368,7 +367,7 @@ class _QrcodePageState extends State<QrcodePage> {
                             ),
                           ),
                         ),
-                        SizedBox(height: 32.w),
+                        SizedBox(height: 32),
                       ],
                     ),
                   ),

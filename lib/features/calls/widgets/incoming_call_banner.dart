@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/router/routes.dart';
 import 'package:beaver/store/call/call_list.dart';
@@ -73,8 +72,8 @@ class IncomingCallBanner extends StatelessWidget {
                     child: Container(
                       width: double.infinity,
                       padding: EdgeInsets.symmetric(
-                        horizontal: 12.w,
-                        vertical: 10.w,
+                        horizontal: 12,
+                        vertical: 10,
                       ),
                       decoration: const BoxDecoration(
                         border: Border(
@@ -85,7 +84,7 @@ class IncomingCallBanner extends StatelessWidget {
                         '${_displayName(call, chatState.conversations)} 正在通话中',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 13.sp,
+                          fontSize: 13,
                           color: const Color(0xFF2E7D32),
                           fontWeight: FontWeight.w500,
                         ),

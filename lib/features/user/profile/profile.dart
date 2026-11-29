@@ -22,7 +22,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/user/profile/bloc/bloc.dart';
 import 'package:beaver/features/user/profile/bloc/event.dart';
 import 'package:beaver/features/user/profile/bloc/state.dart';
@@ -137,7 +136,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 showBackground: false,
                 isScrollable: true,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.w),
+                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 32),
                   child: Column(
                     children: [
                       // 头像上传区域
@@ -145,36 +144,36 @@ class _ProfilePageState extends State<ProfilePage> {
                         child: GestureDetector(
                           onTap: _chooseAvatar,
                           child: Container(
-                            width: 80.w, // uniapp 80px
-                            height: 80.w,
-                            margin: EdgeInsets.only(bottom: 24.w),
+                            width: 80, // uniapp 80px
+                            height: 80,
+                            margin: EdgeInsets.only(bottom: 24),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20.w), // uniapp 20px
+                              borderRadius: BorderRadius.circular(20), // uniapp 20px
                               color: const Color(0xFFF0F2F5),
                             ),
                             clipBehavior: Clip.antiAlias,
                             child: Stack(
                               children: [
                                 BeaverCachedImage(
-                                  width: 80.w,
-                                  height: 80.w,
+                                  width: 80,
+                                  height: 80,
                                   fileUrl: userInfo?.avatar,
                                   type: CacheType.avatar,
-                                  borderRadius: 20.w,
+                                  borderRadius: 20,
                                 ),
                                 Positioned(
                                   bottom: 0,
                                   left: 0,
                                   right: 0,
                                   child: Container(
-                                    height: 24.w,
+                                    height: 24,
                                     color: Colors.black.withOpacity(0.4),
                                     alignment: Alignment.center,
                                     child: Text(
                                       '更换',
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 10.sp, // uniapp 20rpx
+                                        fontSize: 10, // uniapp 20rpx
                                         fontWeight: FontWeight.w400,
                                       ),
                                     ),
@@ -190,7 +189,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       Container(
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(10.w), // 20px
+                          borderRadius: BorderRadius.circular(10), // 20px
                         ),
                         child: Column(
                           children: [
@@ -222,7 +221,7 @@ class _ProfilePageState extends State<ProfilePage> {
                         ),
                       ),
                       
-                      SizedBox(height: 48.w),
+                      SizedBox(height: 48),
                     ],
                   ),
                 ),
@@ -275,14 +274,14 @@ class _ProfilePageState extends State<ProfilePage> {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        height: 56.w, // uniapp 112rpx? actually uniapp doesn't specify height but padding
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        height: 56, // uniapp 112rpx? actually uniapp doesn't specify height but padding
+        padding: EdgeInsets.symmetric(horizontal: 16),
         child: Row(
           children: [
             Text(
               label,
               style: TextStyle(
-                fontSize: 15.sp, // uniapp 15px
+                fontSize: 15, // uniapp 15px
                 color: const Color(0xFF333333),
                 fontWeight: FontWeight.w400,
               ),
@@ -291,14 +290,14 @@ class _ProfilePageState extends State<ProfilePage> {
             Text(
               value,
               style: TextStyle(
-                fontSize: 14.sp, // uniapp 14px
+                fontSize: 14, // uniapp 14px
                 color: const Color(0xFF999999),
               ),
             ),
-            SizedBox(width: 8.w),
+            SizedBox(width: 8),
             Icon(
               Icons.arrow_forward_ios,
-              size: 14.w,
+              size: 14,
               color: const Color(0xFFCCCCCC),
             ),
           ],
@@ -312,7 +311,7 @@ class _ProfilePageState extends State<ProfilePage> {
     required VoidCallback onTap,
   }) {
     return Container(
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -322,7 +321,7 @@ class _ProfilePageState extends State<ProfilePage> {
               Text(
                 '个人简介',
                 style: TextStyle(
-                  fontSize: 15.sp,
+                  fontSize: 15,
                   color: const Color(0xFF333333),
                   fontWeight: FontWeight.w400,
                 ),
@@ -334,14 +333,14 @@ class _ProfilePageState extends State<ProfilePage> {
                     Text(
                       '编辑',
                       style: TextStyle(
-                        fontSize: 13.sp, // uniapp 13px
+                        fontSize: 13, // uniapp 13px
                         color: const Color(0xFFFE7B07),
                       ),
                     ),
-                    SizedBox(width: 4.w),
+                    SizedBox(width: 4),
                     Icon(
                       Icons.edit,
-                      size: 14.w,
+                      size: 14,
                       color: const Color(0xFFFE7B07),
                     ),
                   ],
@@ -349,11 +348,11 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ],
           ),
-          SizedBox(height: 12.w),
+          SizedBox(height: 12),
           Text(
             (value == null || value.isEmpty) ? '介绍一下自己，让更多人了解你' : value,
             style: TextStyle(
-              fontSize: 14.sp,
+              fontSize: 14,
               color: (value == null || value.isEmpty) 
                   ? const Color(0xFFCCCCCC)
                   : const Color(0xFF666666),
@@ -367,8 +366,8 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Widget _buildDivider() {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 16.w),
-      height: 0.5.w, // uniapp 1rpx
+      margin: EdgeInsets.symmetric(horizontal: 16),
+      height: 0.5, // uniapp 1rpx
       color: const Color(0xFFEEEEEE),
     );
   }

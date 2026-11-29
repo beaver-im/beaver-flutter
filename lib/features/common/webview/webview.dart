@@ -27,7 +27,6 @@ import 'package:beaver/features/common/webview/bloc/event.dart';
 import 'package:beaver/features/common/webview/bloc/state.dart';
 import 'package:beaver/features/common/webview/bridge/beaver_bridge.dart';
 import 'package:beaver/shared/ui/layout/layout.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class WebViewPage extends StatefulWidget {
@@ -134,7 +133,7 @@ class _WebViewPageState extends State<WebViewPage> {
                       value: state.progress / 100,
                       backgroundColor: Colors.transparent,
                       color: const Color(0xFFFF7D45),
-                      minHeight: 2.w,
+                      minHeight: 2,
                     ),
                   ),
                 if (state.status == WebViewStatus.error)
@@ -143,9 +142,9 @@ class _WebViewPageState extends State<WebViewPage> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         const Icon(Icons.error_outline, size: 48, color: Colors.grey),
-                        SizedBox(height: 16.w),
+                        SizedBox(height: 16),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 24.w),
+                          padding: EdgeInsets.symmetric(horizontal: 24),
                           child: Text(
                             state.errorMessage ?? '加载失败',
                             textAlign: TextAlign.center,

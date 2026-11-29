@@ -32,7 +32,6 @@ import 'package:beaver/types/cache.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -148,12 +147,12 @@ class _EntitySharePageState extends State<EntitySharePage> {
       child: Column(
         children: [
           Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 8.w, 16.w, 0),
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: _buildTabs(),
           ),
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(16.w, 20.w, 16.w, 16.w),
+              padding: EdgeInsets.fromLTRB(16, 20, 16, 16),
               child: switch (_tab) {
                 _ShareTab.card => _buildCardPanel(),
                 _ShareTab.link => _buildLinkPanel(),
@@ -175,10 +174,10 @@ class _EntitySharePageState extends State<EntitySharePage> {
     ];
 
     return Container(
-      padding: EdgeInsets.all(4.w),
+      padding: EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: const Color(0xFFF5F6FA),
-        borderRadius: BorderRadius.circular(10.w),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
@@ -188,16 +187,16 @@ class _EntitySharePageState extends State<EntitySharePage> {
                 onTap: () => setState(() => _tab = item.$1),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
-                  height: 34.w,
+                  height: 34,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: _tab == item.$1 ? Colors.white : Colors.transparent,
-                    borderRadius: BorderRadius.circular(8.w),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     item.$2,
                     style: TextStyle(
-                      fontSize: 13.sp,
+                      fontSize: 13,
                       fontWeight: FontWeight.w500,
                       color: _tab == item.$1
                           ? const Color(0xFFFF7D45)
@@ -217,7 +216,7 @@ class _EntitySharePageState extends State<EntitySharePage> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14.w),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Colors.black.withValues(alpha: 0.06)),
       ),
       clipBehavior: Clip.antiAlias,
@@ -225,49 +224,49 @@ class _EntitySharePageState extends State<EntitySharePage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 18.w, 16.w, 14.w),
+            padding: EdgeInsets.fromLTRB(16, 18, 16, 14),
             child: Row(
               children: [
                 _buildAvatar(),
-                SizedBox(width: 14.w),
+                SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 2.w,
+                          horizontal: 8,
+                          vertical: 2,
                         ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFFF7D45).withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(5.w),
+                          borderRadius: BorderRadius.circular(5),
                         ),
                         child: Text(
                           args.cardTabLabel,
                           style: TextStyle(
-                            fontSize: 11.sp,
+                            fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: const Color(0xFFE86835),
                           ),
                         ),
                       ),
-                      SizedBox(height: 6.w),
+                      SizedBox(height: 6),
                       Text(
                         name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 17.sp,
+                          fontSize: 17,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF2D3436),
                         ),
                       ),
-                      SizedBox(height: 6.w),
+                      SizedBox(height: 6),
                       Text(
                         args.cardHint,
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           color: const Color(0xFF95A5A6),
                           height: 1.4,
                         ),
@@ -279,12 +278,12 @@ class _EntitySharePageState extends State<EntitySharePage> {
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.w),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             color: const Color(0xFFFAFBFC),
             child: Text(
               '预览效果 · 发送到会话',
               style: TextStyle(
-                fontSize: 11.sp,
+                fontSize: 11,
                 color: const Color(0xFFB2BEC3),
               ),
             ),
@@ -300,19 +299,19 @@ class _EntitySharePageState extends State<EntitySharePage> {
       return BeaverCachedImage(
         fileUrl: avatar,
         type: CacheType.avatar,
-        width: 60.w,
-        height: 60.w,
-        borderRadius: 14.w,
+        width: 60,
+        height: 60,
+        borderRadius: 14,
       );
     }
     final text = args.name.isNotEmpty ? args.name.characters.first : '?';
     return Container(
-      width: 60.w,
-      height: 60.w,
+      width: 60,
+      height: 60,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: const Color(0xFFFFF1EB),
-        borderRadius: BorderRadius.circular(14.w),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: const Color(0xFFFF7D45).withValues(alpha: 0.12),
         ),
@@ -320,7 +319,7 @@ class _EntitySharePageState extends State<EntitySharePage> {
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 24.sp,
+          fontSize: 24,
           fontWeight: FontWeight.w600,
           color: const Color(0xFFFF7D45),
         ),
@@ -331,10 +330,10 @@ class _EntitySharePageState extends State<EntitySharePage> {
   Widget _buildLinkPanel() {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: const Color(0xFFF9FAFB),
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: const Color(0xFFEBEEF5)),
       ),
       child: Column(
@@ -342,13 +341,13 @@ class _EntitySharePageState extends State<EntitySharePage> {
         children: [
           Text(
             '邀请链接',
-            style: TextStyle(fontSize: 12.sp, color: const Color(0xFF95A5A6)),
+            style: TextStyle(fontSize: 12, color: const Color(0xFF95A5A6)),
           ),
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           SelectableText(
             args.inviteUrl,
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 13,
               color: const Color(0xFF2D3436),
               height: 1.5,
             ),
@@ -364,25 +363,25 @@ class _EntitySharePageState extends State<EntitySharePage> {
         RepaintBoundary(
           key: _qrKey,
           child: Container(
-            padding: EdgeInsets.all(12.w),
+            padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12.w),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: const Color(0xFFEBEEF5)),
             ),
             child: QrImageView(
               data: args.inviteUrl,
-              size: 180.w,
+              size: 180,
               backgroundColor: Colors.white,
               errorCorrectionLevel: QrErrorCorrectLevel.M,
             ),
           ),
         ),
-        SizedBox(height: 12.w),
+        SizedBox(height: 12),
         Text(
           '扫码即可加入「${args.name}」',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 12.sp, color: const Color(0xFF636E72)),
+          style: TextStyle(fontSize: 12, color: const Color(0xFF636E72)),
         ),
       ],
     );
@@ -392,7 +391,7 @@ class _EntitySharePageState extends State<EntitySharePage> {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(16.w, 8.w, 16.w, 12.w),
+        padding: EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: switch (_tab) {
           _ShareTab.card => _primaryButton('分享', _shareCard),
           _ShareTab.link => _primaryButton('复制', _copyLink),
@@ -404,7 +403,7 @@ class _EntitySharePageState extends State<EntitySharePage> {
                     _saving ? null : _saveQr,
                   ),
                 ),
-                SizedBox(width: 8.w),
+                SizedBox(width: 8),
                 Expanded(
                   child: _primaryButton('分享链接', _shareLink),
                 ),
@@ -417,17 +416,17 @@ class _EntitySharePageState extends State<EntitySharePage> {
 
   Widget _outlineButton(String text, VoidCallback? onTap) {
     return SizedBox(
-      height: 44.w,
+      height: 44,
       child: OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
           foregroundColor: const Color(0xFF2D3436),
           side: const BorderSide(color: Color(0xFFEBEEF5)),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.w),
+            borderRadius: BorderRadius.circular(10),
           ),
         ),
-        child: Text(text, style: TextStyle(fontSize: 15.sp)),
+        child: Text(text, style: TextStyle(fontSize: 15)),
       ),
     );
   }
@@ -435,7 +434,7 @@ class _EntitySharePageState extends State<EntitySharePage> {
   Widget _primaryButton(String text, VoidCallback onTap) {
     return SizedBox(
       width: double.infinity,
-      height: 44.w,
+      height: 44,
       child: ElevatedButton(
         onPressed: onTap,
         style: ElevatedButton.styleFrom(
@@ -443,12 +442,12 @@ class _EntitySharePageState extends State<EntitySharePage> {
           foregroundColor: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10.w),
+            borderRadius: BorderRadius.circular(10),
           ),
         ),
         child: Text(
           text,
-          style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
+          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
       ),
     );

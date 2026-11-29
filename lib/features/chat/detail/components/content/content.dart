@@ -43,7 +43,6 @@ import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChatContent extends StatelessWidget {
   const ChatContent({
@@ -70,7 +69,7 @@ class ChatContent extends StatelessWidget {
           color: AppColors.chatBackground,
           child: ListView.builder(
           reverse: true,
-          padding: EdgeInsets.symmetric(vertical: 12.w, horizontal: 12.w),
+          padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
           itemCount: messages.length + 1,
           itemBuilder: (context, index) {
             if (index == messages.length) {
@@ -81,7 +80,7 @@ class ChatContent extends StatelessWidget {
                 });
                 return _buildLoader();
               }
-              return SizedBox(height: 20.w);
+              return SizedBox(height: 20);
             }
             final message = messages[index];
             final isSelf = message.isSent;
@@ -116,7 +115,7 @@ class ChatContent extends StatelessWidget {
     bool isMultiSelect,
   ) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 20.w),
+      padding: EdgeInsets.only(bottom: 20),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: isSelf
@@ -124,9 +123,9 @@ class ChatContent extends StatelessWidget {
             : MainAxisAlignment.start,
         children: [
           if (isMultiSelect) _buildCheckbox(context, message.id, isSelected),
-          if (!isSelf) ...[_buildAvatar(message.avatar), SizedBox(width: 8.w)],
+          if (!isSelf) ...[_buildAvatar(message.avatar), SizedBox(width: 8)],
           _buildBubble(context, message, isSelf),
-          if (isSelf) ...[SizedBox(width: 8.w), _buildAvatar(message.avatar)],
+          if (isSelf) ...[SizedBox(width: 8), _buildAvatar(message.avatar)],
         ],
       ),
     );
@@ -135,9 +134,9 @@ class ChatContent extends StatelessWidget {
   Widget _buildAvatar(String? avatar) => BeaverCachedImage(
     fileUrl: avatar,
     type: CacheType.avatar,
-    width: 36.w,
-    height: 36.w,
-    borderRadius: 8.w, // Match AI 4.2 spec
+    width: 36,
+    height: 36,
+    borderRadius: 8, // Match AI 4.2 spec
     fit: BoxFit.cover,
   );
 
@@ -146,21 +145,21 @@ class ChatContent extends StatelessWidget {
       onTap: () =>
           context.read<ChatBloc>().add(ToggleMessageSelectionEvent(id)),
       child: Container(
-        margin: EdgeInsets.only(right: 12.w, top: 8.w),
-        width: 22.w,
-        height: 22.w,
+        margin: EdgeInsets.only(right: 12, top: 8),
+        width: 22,
+        height: 22,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
             color: isSelected
                 ? const Color(0xFFFF7D45)
                 : const Color(0xFFB2BEC3),
-            width: 2.w,
+            width: 2,
           ),
           color: isSelected ? const Color(0xFFFF7D45) : Colors.transparent,
         ),
         child: isSelected
-            ? Icon(Icons.check, size: 14.w, color: Colors.white)
+            ? Icon(Icons.check, size: 14, color: Colors.white)
             : null,
       ),
     );
@@ -174,8 +173,10 @@ class ChatContent extends StatelessWidget {
       child: Container(
         padding: isEmoji
             ? EdgeInsets.zero
-            : EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.w),
-        constraints: BoxConstraints(maxWidth: 0.7.sw),
+            : EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.7,
+        ),
         decoration: isEmoji
             ? null
             : BoxDecoration(
@@ -183,14 +184,14 @@ class ChatContent extends StatelessWidget {
                     ? AppColors.chatBubbleSelf
                     : AppColors.chatBubbleOther,
                 borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(4.w),
-                  topRight: Radius.circular(4.w),
+                  topLeft: Radius.circular(4),
+                  topRight: Radius.circular(4),
                   bottomLeft: isSelf
-                      ? Radius.circular(4.w)
-                      : Radius.circular(2.w),
+                      ? Radius.circular(4)
+                      : Radius.circular(2),
                   bottomRight: isSelf
-                      ? Radius.circular(2.w)
-                      : Radius.circular(4.w),
+                      ? Radius.circular(2)
+                      : Radius.circular(4),
                 ),
               ),
         child: DefaultTextStyle.merge(
@@ -206,7 +207,7 @@ class ChatContent extends StatelessWidget {
               _resolveMessageWidget(message, isSelf),
               if (isSelf && message.status == MessageStatus.failed)
                 Padding(
-                  padding: EdgeInsets.only(top: 6.w),
+                  padding: EdgeInsets.only(top: 6),
                   child: GestureDetector(
                     onTap: () => context.read<ChatBloc>().add(
                       RetrySendMessageEvent(message.id),
@@ -216,16 +217,16 @@ class ChatContent extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.error_outline,
-                          size: 14.w,
+                          size: 14,
                           color: isSelf
                               ? AppColors.chatBubbleSelfText.withValues(alpha: 0.9)
                               : const Color(0xFFFF5252),
                         ),
-                        SizedBox(width: 4.w),
+                        SizedBox(width: 4),
                         Text(
                           '发送失败，点击重试',
                           style: TextStyle(
-                            fontSize: 11.sp,
+                            fontSize: 11,
                             color: isSelf
                                 ? AppColors.chatBubbleSelfText.withValues(alpha: 0.9)
                                 : const Color(0xFFFF5252),
@@ -237,11 +238,11 @@ class ChatContent extends StatelessWidget {
                 ),
               if (message.isEdited && !isEmoji)
                 Padding(
-                  padding: EdgeInsets.only(top: 4.w),
+                  padding: EdgeInsets.only(top: 4),
                   child: Text(
                     '已编辑',
                     style: TextStyle(
-                      fontSize: 11.sp,
+                      fontSize: 11,
                       color: isSelf
                           ? AppColors.chatBubbleSelfText.withValues(alpha: 0.7)
                           : const Color(0xFF909399),
@@ -300,11 +301,11 @@ class ChatContent extends StatelessWidget {
   }
 
   Widget _buildLoader() => Container(
-    padding: EdgeInsets.symmetric(vertical: 16.w),
+    padding: EdgeInsets.symmetric(vertical: 16),
     alignment: Alignment.center,
     child: SizedBox(
-      width: 24.w,
-      height: 24.w,
+      width: 24,
+      height: 24,
       child: const CircularProgressIndicator(
         strokeWidth: 2,
         color: Color(0xFFB2BEC3),

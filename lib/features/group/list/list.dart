@@ -28,7 +28,6 @@ import 'package:beaver/types/business/group.dart';
 import 'package:beaver/types/cache.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -70,7 +69,7 @@ class GroupListPage extends StatelessWidget {
             }
 
             return ListView.builder(
-              padding: EdgeInsets.all(16.w),
+              padding: EdgeInsets.all(16),
               itemCount: groups.length,
               itemBuilder: (context, index) {
                 return _buildGroupItem(context, groups[index]);
@@ -88,24 +87,24 @@ class GroupListPage extends StatelessWidget {
         '${AppRoutes.chatDetail}?id=${group.conversationId}&type=group',
       ),
       child: Container(
-        margin: EdgeInsets.only(bottom: 12.w),
-        padding: EdgeInsets.all(16.w),
+        margin: EdgeInsets.only(bottom: 12),
+        padding: EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16.w),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: Colors.black.withValues(alpha: 0.04)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.06),
-              offset: Offset(0, 2.w),
-              blurRadius: 8.w,
+              offset: Offset(0, 2),
+              blurRadius: 8,
             ),
           ],
         ),
         child: Row(
           children: [
             _buildGroupAvatar(group.fileName),
-            SizedBox(width: 16.w),
+            SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +112,7 @@ class GroupListPage extends StatelessWidget {
                   Text(
                     group.title,
                     style: TextStyle(
-                      fontSize: 16.sp,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: const Color(0xFF2D3436),
                       height: 1.3,
@@ -121,34 +120,34 @@ class GroupListPage extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: 6.w),
+                  SizedBox(height: 6),
                   Text(
                     group.lastMessage.isNotEmpty ? group.lastMessage : '暂无消息',
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: 14,
                       color: const Color(0xFF636E72),
                       height: 1.4,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: 6.w),
+                  SizedBox(height: 6),
                   Row(
                     children: [
                       SvgPicture.asset(
                         'assets/icons/group/member.svg',
-                        width: 14.w,
-                        height: 14.w,
+                        width: 14,
+                        height: 14,
                         colorFilter: const ColorFilter.mode(
                           Color(0xFFB2BEC3),
                           BlendMode.srcIn,
                         ),
                       ),
-                      SizedBox(width: 6.w),
+                      SizedBox(width: 6),
                       Text(
                         '${group.memberCount}人',
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           color: const Color(0xFFB2BEC3),
                         ),
                       ),
@@ -165,10 +164,10 @@ class GroupListPage extends StatelessWidget {
 
   Widget _buildGroupAvatar(String fileKey) {
     return Container(
-      width: 48.w,
-      height: 48.w,
+      width: 48,
+      height: 48,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -177,18 +176,18 @@ class GroupListPage extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: const Color(0xFFFF7D45).withValues(alpha: 0.2),
-            offset: Offset(0, 4.w),
-            blurRadius: 12.w,
+            offset: Offset(0, 4),
+            blurRadius: 12,
           ),
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
         child: BeaverCachedImage(
           fileUrl: fileKey,
           type: CacheType.avatar,
-          width: 48.w,
-          height: 48.w,
+          width: 48,
+          height: 48,
         ),
       ),
     );
@@ -196,13 +195,13 @@ class GroupListPage extends StatelessWidget {
 
   Widget _buildFab(BuildContext context) {
     return Positioned(
-      bottom: 20.w,
-      right: 20.w,
+      bottom: 20,
+      right: 20,
       child: GestureDetector(
         onTap: () => context.push(AppRoutes.groupCreate),
         child: Container(
-          width: 48.w,
-          height: 48.w,
+          width: 48,
+          height: 48,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: const LinearGradient(
@@ -213,16 +212,16 @@ class GroupListPage extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                 color: const Color(0xFFE86835).withValues(alpha: 0.4),
-                offset: Offset(0, 4.w),
-                blurRadius: 12.w,
+                offset: Offset(0, 4),
+                blurRadius: 12,
               ),
             ],
           ),
           child: Center(
             child: SvgPicture.asset(
               'assets/icons/group/add.svg',
-              width: 20.w,
-              height: 20.w,
+              width: 20,
+              height: 20,
             ),
           ),
         ),
@@ -237,17 +236,17 @@ class GroupListPage extends StatelessWidget {
         children: [
           SvgPicture.asset(
             'assets/icons/group.svg',
-            width: 80.w,
-            height: 80.w,
+            width: 80,
+            height: 80,
             colorFilter: const ColorFilter.mode(
               Color(0xFFB2BEC3),
               BlendMode.srcIn,
             ),
           ),
-          SizedBox(height: 16.w),
+          SizedBox(height: 16),
           Text(
             '暂无群聊',
-            style: TextStyle(fontSize: 16.sp, color: const Color(0xFF636E72)),
+            style: TextStyle(fontSize: 16, color: const Color(0xFF636E72)),
           ),
         ],
       ),

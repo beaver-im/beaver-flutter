@@ -28,7 +28,6 @@ import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -54,7 +53,7 @@ class ChatBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final bloc = context.read<ChatBloc>();
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.w),
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -72,7 +71,7 @@ class ChatBar extends StatelessWidget {
             }
             bloc.add(const ToggleVoiceModeEvent());
           }),
-          SizedBox(width: 8.w),
+          SizedBox(width: 8),
           Expanded(
             child: isVoiceMode
                 ? ChatRecorder(conversationId: conversationId)
@@ -101,7 +100,7 @@ class ChatBar extends StatelessWidget {
                     },
                   ),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 8),
           _buildIcon(
             context,
             'chat',
@@ -123,7 +122,7 @@ class ChatBar extends StatelessWidget {
                 child: hasText
                     ? Padding(
                         key: const ValueKey('send_btn'),
-                        padding: EdgeInsets.only(left: 8.w),
+                        padding: EdgeInsets.only(left: 8),
                         child: GestureDetector(
                           onTap: () {
                             final trimmed = value.text.trim();
@@ -141,18 +140,18 @@ class ChatBar extends StatelessWidget {
                           },
                           child: Container(
                             padding: EdgeInsets.symmetric(
-                              horizontal: 14.w,
-                              vertical: 7.w,
+                              horizontal: 14,
+                              vertical: 7,
                             ),
                             decoration: BoxDecoration(
                               color: const Color(0xFF07C160),
-                              borderRadius: BorderRadius.circular(4.w),
+                              borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
                               '发送',
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 13.sp,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -163,7 +162,7 @@ class ChatBar extends StatelessWidget {
                         key: const ValueKey('add_btn'),
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          SizedBox(width: 8.w),
+                          SizedBox(width: 8),
                           _buildIcon(context, 'common', 'add', () {
                             if (activePanel != ComposerPanelType.package)
                               focusNode.unfocus();
@@ -193,11 +192,11 @@ class ChatBar extends StatelessWidget {
   ) => GestureDetector(
     onTap: onTap,
     child: Container(
-      padding: EdgeInsets.all(6.w),
+      padding: EdgeInsets.all(6),
       child: SvgPicture.asset(
         'assets/images/$dir/$icon.svg',
-        width: 26.w,
-        height: 26.w,
+        width: 26,
+        height: 26,
       ),
     ),
   );

@@ -25,22 +25,24 @@ import 'package:beaver/features/chat/detail/bloc/state.dart';
 import 'package:beaver/theme/colors.dart';
 import 'package:beaver/features/chat/detail/components/bottom/bottom.dart';
 import 'package:beaver/features/chat/detail/components/content/content.dart';
-import 'package:beaver/router/routes.dart';
+import 'package:beaver/router/adaptive_nav.dart';
 import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:beaver/store/chat/chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:beaver/common/logger/index.dart';
 
 final _logger = Logger('chat-detail-page');
 
 class ChatDetailPage extends StatefulWidget {
   final String? conversationId;
-  const ChatDetailPage({super.key, this.conversationId});
+
+  const ChatDetailPage({
+    super.key,
+    this.conversationId,
+  });
   @override
   State<ChatDetailPage> createState() => _ChatDetailPageState();
 }
@@ -144,21 +146,17 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
           return;
         }
         
-        // 根据会话类型跳转不同路由
-        final route = conversationId.startsWith('group_') 
-            ? AppRoutes.groupChatSetting 
-            : AppRoutes.privateChatSetting;
-            
-        context.push('$route?id=$conversationId');
+        // 单栏入栈路由，宽屏在右侧 inspector 打开
+        AdaptiveNav.openChatSetting(context, conversationId);
       },
       child: Container(
-        width: 36.w,
-        height: 36.w,
+        width: 36,
+        height: 36,
         alignment: Alignment.center,
         child: SvgPicture.asset(
           'assets/images/chat/more.svg',
-          width: 22.w,
-          height: 22.w,
+          width: 22,
+          height: 22,
         ),
       ),
     );
@@ -172,7 +170,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
         '取消',
         style: TextStyle(
           color: const Color(0xFFFF7D45),
-          fontSize: 14.sp,
+          fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
       ),

@@ -21,7 +21,6 @@
 
 import 'package:beaver/theme/colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChatEditor extends StatelessWidget {
   final TextEditingController controller;
@@ -38,11 +37,11 @@ class ChatEditor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(minHeight: 40.w, maxHeight: 120.w),
-      padding: EdgeInsets.symmetric(horizontal: 12.w),
+      constraints: BoxConstraints(minHeight: 40, maxHeight: 120),
+      padding: EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(6.w),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: TextField(
         focusNode: focusNode,
@@ -53,14 +52,14 @@ class ChatEditor extends StatelessWidget {
         },
         textInputAction: TextInputAction.send,
         maxLines: null,
-        style: TextStyle(fontSize: 15.sp, color: AppColors.chatBubbleOtherText),
+        style: TextStyle(fontSize: 15, color: AppColors.chatBubbleOtherText),
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
           border: InputBorder.none,
           hintText: '发送消息',
-          hintStyle: TextStyle(fontSize: 15.sp, color: AppColors.textPlaceholder),
+          hintStyle: TextStyle(fontSize: 15, color: AppColors.textPlaceholder),
           isDense: true,
-          contentPadding: EdgeInsets.symmetric(vertical: 10.w),
+          contentPadding: EdgeInsets.symmetric(vertical: 10),
         ),
       ),
     );

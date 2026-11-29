@@ -26,7 +26,6 @@ import 'package:beaver/features/chat/detail/components/content/handler/forward.d
 import 'package:beaver/shared/ui/dialog/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MultiSelectAction extends StatelessWidget {
   const MultiSelectAction({super.key});
@@ -39,12 +38,12 @@ class MultiSelectAction extends StatelessWidget {
         final hasSelection = selectedCount > 0;
 
         return Container(
-          height: 64.w + MediaQuery.of(context).padding.bottom,
+          height: 64 + MediaQuery.of(context).padding.bottom,
           padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           decoration: BoxDecoration(
             color: Colors.white,
             border: Border(
-              top: BorderSide(color: const Color(0xFFE9EDF2), width: 1.w),
+              top: BorderSide(color: const Color(0xFFE9EDF2), width: 1),
             ),
           ),
           child: Row(
@@ -123,9 +122,9 @@ class MultiSelectAction extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 22.w, color: color),
-          SizedBox(height: 4.w),
-          Text(label, style: TextStyle(fontSize: 10.sp, color: color)),
+          Icon(icon, size: 22, color: color),
+          SizedBox(height: 4),
+          Text(label, style: TextStyle(fontSize: 10, color: color)),
         ],
       ),
     );

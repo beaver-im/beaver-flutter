@@ -30,7 +30,6 @@ import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:beaver/shared/utils/qrcode/index.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class ScanPage extends StatefulWidget {
@@ -119,7 +118,7 @@ class _ScanPageState extends State<ScanPage> with SingleTickerProviderStateMixin
         ),
         _buildScannerOverlay(),
         Positioned(
-          bottom: 40.w,
+          bottom: 40,
           left: 0,
           right: 0,
           child: Row(
@@ -129,7 +128,7 @@ class _ScanPageState extends State<ScanPage> with SingleTickerProviderStateMixin
                 icon: Icons.photo_library, // 相册
                 onPressed: _pickImageFromGallery,
               ),
-              SizedBox(width: 40.w),
+              SizedBox(width: 40),
               _buildActionButton(
                 icon: state.isTorchOn ? Icons.flash_on : Icons.flash_off,
                 onPressed: () {
@@ -174,7 +173,7 @@ class _ScanPageState extends State<ScanPage> with SingleTickerProviderStateMixin
   Widget _buildScannerOverlay() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final scanSize = 260.w;
+        final scanSize = 260.0;
         final scanLeft = (constraints.maxWidth - scanSize) / 2;
         final scanTop = constraints.maxHeight * 0.38 - scanSize / 2;
         final maskColor = Colors.black.withValues(alpha: 0.5);
@@ -218,9 +217,9 @@ class _ScanPageState extends State<ScanPage> with SingleTickerProviderStateMixin
                 decoration: BoxDecoration(
                   border: Border.all(
                     color: Colors.white.withValues(alpha: 0.3),
-                    width: 1.w,
+                    width: 1,
                   ),
-                  borderRadius: BorderRadius.circular(12.w),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Stack(
                   children: [
@@ -232,11 +231,11 @@ class _ScanPageState extends State<ScanPage> with SingleTickerProviderStateMixin
                       animation: _animation,
                       builder: (context, child) {
                         return Positioned(
-                          top: 10.w + (240.w * _animation.value),
-                          left: 10.w,
-                          right: 10.w,
+                          top: 10 + (240 * _animation.value),
+                          left: 10,
+                          right: 10,
                           child: Container(
-                            height: 2.w,
+                            height: 2,
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 colors: [
@@ -255,7 +254,7 @@ class _ScanPageState extends State<ScanPage> with SingleTickerProviderStateMixin
               ),
             ),
             Positioned(
-              top: scanTop + scanSize + 20.w,
+              top: scanTop + scanSize + 20,
               left: 0,
               right: 0,
               child: const Center(
@@ -280,21 +279,21 @@ class _ScanPageState extends State<ScanPage> with SingleTickerProviderStateMixin
     return Align(
       alignment: alignment,
       child: Container(
-        width: cornerSize.w,
-        height: cornerSize.w,
+        width: cornerSize,
+        height: cornerSize,
         decoration: BoxDecoration(
           border: Border(
             top: (alignment == Alignment.topLeft || alignment == Alignment.topRight)
-                ? BorderSide(color: const Color(0xFFFF7D45), width: cornerWidth.w)
+                ? BorderSide(color: const Color(0xFFFF7D45), width: cornerWidth)
                 : BorderSide.none,
             bottom: (alignment == Alignment.bottomLeft || alignment == Alignment.bottomRight)
-                ? BorderSide(color: const Color(0xFFFF7D45), width: cornerWidth.w)
+                ? BorderSide(color: const Color(0xFFFF7D45), width: cornerWidth)
                 : BorderSide.none,
             left: (alignment == Alignment.topLeft || alignment == Alignment.bottomLeft)
-                ? BorderSide(color: const Color(0xFFFF7D45), width: cornerWidth.w)
+                ? BorderSide(color: const Color(0xFFFF7D45), width: cornerWidth)
                 : BorderSide.none,
             right: (alignment == Alignment.topRight || alignment == Alignment.bottomRight)
-                ? BorderSide(color: const Color(0xFFFF7D45), width: cornerWidth.w)
+                ? BorderSide(color: const Color(0xFFFF7D45), width: cornerWidth)
                 : BorderSide.none,
           ),
         ),
@@ -306,12 +305,12 @@ class _ScanPageState extends State<ScanPage> with SingleTickerProviderStateMixin
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        padding: EdgeInsets.all(12.w),
+        padding: EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.2),
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: Colors.white, size: 28.w),
+        child: Icon(icon, color: Colors.white, size: 28),
       ),
     );
   }
@@ -322,9 +321,9 @@ class _ScanPageState extends State<ScanPage> with SingleTickerProviderStateMixin
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Icon(Icons.no_photography, size: 64, color: Colors.grey),
-          SizedBox(height: 16.w),
+          SizedBox(height: 16),
           const Text('需要相机权限才能使用扫码功能'),
-          SizedBox(height: 16.w),
+          SizedBox(height: 16),
           ElevatedButton(
             onPressed: () => openAppSettings(),
             child: const Text('去开启权限'),

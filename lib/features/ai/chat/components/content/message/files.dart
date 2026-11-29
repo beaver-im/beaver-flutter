@@ -22,7 +22,6 @@
 import 'package:beaver/features/ai/utils/toolEvent.dart';
 import 'package:beaver/features/ai/types/chat.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AiFileCards extends StatelessWidget {
   final List<AiToolStep> tools;
@@ -35,12 +34,12 @@ class AiFileCards extends StatelessWidget {
     final files = collectFileCards(tools);
     if (files.isEmpty) return const SizedBox.shrink();
     return Wrap(
-      spacing: 8.w,
-      runSpacing: 8.h,
+      spacing: 8,
+      runSpacing: 8,
       children: files.map((file) {
         return Material(
           color: const Color(0xFFF9FAFB),
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(8),
           child: InkWell(
             onTap: onOpenArtifact == null
                 ? null
@@ -54,18 +53,18 @@ class AiFileCards extends StatelessWidget {
                       path: file.path,
                     ));
                   },
-            borderRadius: BorderRadius.circular(8.r),
+            borderRadius: BorderRadius.circular(8),
             child: Container(
-              width: 160.w,
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+              width: 160,
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8.r),
+                borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: const Color(0xFFEBEEF5)),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.insert_drive_file_outlined, size: 20.sp, color: const Color(0xFF636E72)),
-                  SizedBox(width: 8.w),
+                  Icon(Icons.insert_drive_file_outlined, size: 20, color: const Color(0xFF636E72)),
+                  SizedBox(width: 8),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,9 +73,9 @@ class AiFileCards extends StatelessWidget {
                           file.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w500),
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
                         ),
-                        Text(file.label, style: TextStyle(fontSize: 11.sp, color: const Color(0xFF636E72))),
+                        Text(file.label, style: TextStyle(fontSize: 11, color: const Color(0xFF636E72))),
                       ],
                     ),
                   ),

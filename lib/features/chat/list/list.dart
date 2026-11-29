@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:go_router/go_router.dart';
@@ -38,6 +37,7 @@ import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/types/business/chat.dart';
 import 'package:beaver/features/calls/widgets/incoming_call_banner.dart';
+import 'package:beaver/router/adaptive_nav.dart';
 
 class ChatListPage extends StatelessWidget {
   const ChatListPage({super.key});
@@ -66,17 +66,17 @@ class _ChatListViewState extends State<ChatListView> {
       rightSlot: GestureDetector(
         onTap: () => _showTopMenu(context),
         child: Container(
-          width: 24.w,
-          height: 24.w,
+          width: 24,
+          height: 24,
           decoration: BoxDecoration(
             color: const Color(0xFFFF7D45),
-            borderRadius: BorderRadius.circular(12.w),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Center(
             child: SvgPicture.asset(
               'assets/icons/plus-icon.svg',
-              width: 12.w,
-              height: 12.w,
+              width: 12,
+              height: 12,
               colorFilter: const ColorFilter.mode(
                 Colors.white,
                 BlendMode.srcIn,
@@ -110,11 +110,11 @@ class _ChatListViewState extends State<ChatListView> {
   Widget _buildSectionHeader(String title) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(16.w, 12.w, 16.w, 6.w),
+        padding: EdgeInsets.fromLTRB(16, 12, 16, 6),
         child: Text(
           title,
           style: TextStyle(
-            fontSize: 14.w,
+            fontSize: 14,
             fontWeight: FontWeight.w600,
             color: const Color(0xFF636E72),
           ),
@@ -126,27 +126,27 @@ class _ChatListViewState extends State<ChatListView> {
   Widget _buildPinnedList(List<ChatModel> pinnedChats) {
     return SliverToBoxAdapter(
       child: SizedBox(
-        height: 60.w,
+        height: 60,
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          padding: EdgeInsets.symmetric(horizontal: 16),
           itemCount: pinnedChats.length,
           itemBuilder: (context, index) {
             final chat = pinnedChats[index];
             return GestureDetector(
               onTap: () => _handleChatClick(chat),
               child: Container(
-                width: 200.w,
-                margin: EdgeInsets.only(right: 10.w),
-                padding: EdgeInsets.all(8.w),
+                width: 200,
+                margin: EdgeInsets.only(right: 10),
+                padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF9FAFB),
-                  borderRadius: BorderRadius.circular(10.w),
+                  borderRadius: BorderRadius.circular(10),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.03),
-                      offset: Offset(0, 1.w),
-                      blurRadius: 3.w,
+                      offset: Offset(0, 1),
+                      blurRadius: 3,
                     ),
                   ],
                 ),
@@ -160,12 +160,12 @@ class _ChatListViewState extends State<ChatListView> {
                       child: BeaverCachedImage(
                         fileUrl: chat.avatar,
                         type: CacheType.avatar,
-                        width: 32.w,
-                        height: 32.w,
-                        borderRadius: 16.w,
+                        width: 32,
+                        height: 32,
+                        borderRadius: 16,
                       ),
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: 8),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -177,7 +177,7 @@ class _ChatListViewState extends State<ChatListView> {
                                 child: Text(
                                   chat.nickname,
                                   style: TextStyle(
-                                    fontSize: 12.w,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: const Color(0xFF2D3436),
                                   ),
@@ -186,16 +186,16 @@ class _ChatListViewState extends State<ChatListView> {
                                 ),
                               ),
                               if (isCircleConversation(chat.conversationId)) ...[
-                                SizedBox(width: 6.w),
+                                SizedBox(width: 6),
                                 const CircleBadge(),
                               ],
                             ],
                           ),
-                          SizedBox(height: 2.w),
+                          SizedBox(height: 2),
                           Text(
                             chat.msgPreview,
                             style: TextStyle(
-                              fontSize: 10.w,
+                              fontSize: 10,
                               color: const Color(0xFF636E72),
                             ),
                             maxLines: 1,
@@ -249,12 +249,12 @@ class _ChatListViewState extends State<ChatListView> {
           child: GestureDetector(
             onTap: () => _handleChatClick(chat),
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
                     color: const Color(0xFFEBEEF5),
-                    width: 0.5.w,
+                    width: 0.5,
                   ),
                 ),
               ),
@@ -268,12 +268,12 @@ class _ChatListViewState extends State<ChatListView> {
                     child: BeaverCachedImage(
                       fileUrl: chat.avatar,
                       type: CacheType.avatar,
-                      width: 48.w,
-                      height: 48.w,
-                      borderRadius: 24.w,
+                      width: 48,
+                      height: 48,
+                      borderRadius: 24,
                     ),
                   ),
-                  SizedBox(width: 16.w),
+                  SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -288,7 +288,7 @@ class _ChatListViewState extends State<ChatListView> {
                                     child: Text(
                                       chat.nickname,
                                       style: TextStyle(
-                                        fontSize: 16.w,
+                                        fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         color: const Color(0xFF2D3436),
                                       ),
@@ -299,7 +299,7 @@ class _ChatListViewState extends State<ChatListView> {
                                   if (isCircleConversation(
                                     chat.conversationId,
                                   )) ...[
-                                    SizedBox(width: 6.w),
+                                    SizedBox(width: 6),
                                     const CircleBadge(),
                                   ],
                                 ],
@@ -308,17 +308,17 @@ class _ChatListViewState extends State<ChatListView> {
                             Text(
                               chat.updatedAtStr,
                               style: TextStyle(
-                                fontSize: 12.w,
+                                fontSize: 12,
                                 color: const Color(0xFFB2BEC3),
                               ),
                             ),
                           ],
                         ),
-                        SizedBox(height: 4.w),
+                        SizedBox(height: 4),
                         Text(
                           chat.msgPreview,
                           style: TextStyle(
-                            fontSize: 14.w,
+                            fontSize: 14,
                             color: const Color(0xFF636E72),
                           ),
                           maxLines: 1,
@@ -345,11 +345,11 @@ class _ChatListViewState extends State<ChatListView> {
     final RelativeRect position = RelativeRect.fromRect(
       Rect.fromPoints(
         button.localToGlobal(
-          Offset(ScreenUtil().screenWidth - 10.w, 0),
+          Offset(MediaQuery.sizeOf(context).width - 10, 0),
           ancestor: overlay,
         ),
         button.localToGlobal(
-          Offset(ScreenUtil().screenWidth, 0),
+          Offset(MediaQuery.sizeOf(context).width, 0),
           ancestor: overlay,
         ),
       ),
@@ -363,28 +363,28 @@ class _ChatListViewState extends State<ChatListView> {
       surfaceTintColor: Colors.transparent, // Fix for M3 surface tint bug
       elevation: 8,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.w)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       items: _homeMenus.map((menu) {
         return PopupMenuItem<int>(
-          height: 48.w,
+          height: 48,
           value: menu['id'] as int,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               SvgPicture.asset(
                 menu['icon'] as String,
-                width: 20.w,
-                height: 20.w,
+                width: 20,
+                height: 20,
                 colorFilter: const ColorFilter.mode(
                   Colors.white,
                   BlendMode.srcIn,
                 ),
               ),
-              SizedBox(width: 12.w),
+              SizedBox(width: 12),
               Text(
                 menu['title'] as String,
                 style: TextStyle(
-                  fontSize: 15.w,
+                  fontSize: 15,
                   fontWeight: FontWeight.w500,
                   color: Colors.white,
                 ),
@@ -445,29 +445,24 @@ class _ChatListViewState extends State<ChatListView> {
       final circleId = chat.conversationId.substring('circle_'.length);
       final circle = getIt<CircleStore>().getCircle(chat.conversationId);
       if (!mounted) return;
-      final uri = Uri(
-        path: AppRoutes.circleFeed,
-        queryParameters: {
-          'circleId': circleId,
-          'name': circle?.name.isNotEmpty == true
-              ? circle!.name
-              : (chat.nickname.isNotEmpty ? chat.nickname : '圈子'),
-          'memberCount': '${circle?.memberCount ?? 0}',
-          'role': '${circle?.role ?? 1}',
-          if (circle?.avatar.isNotEmpty == true)
-            'avatar': circle!.avatar
-          else if (chat.avatar != null && chat.avatar!.isNotEmpty)
-            'avatar': chat.avatar!,
-          if (circle?.description.isNotEmpty == true)
-            'desc': circle!.description,
-        },
+      AdaptiveNav.openCircleFeed(
+        context,
+        circleId: circleId,
+        circleName: circle?.name.isNotEmpty == true
+            ? circle!.name
+            : (chat.nickname.isNotEmpty ? chat.nickname : '圈子'),
+        memberCount: circle?.memberCount ?? 0,
+        role: circle?.role ?? 1,
+        avatar: circle?.avatar.isNotEmpty == true
+            ? circle!.avatar
+            : chat.avatar,
+        desc: circle?.description,
       );
-      context.push(uri.toString());
       return;
     }
 
     if (mounted) {
-      context.push('/chat/detail?id=${chat.conversationId}');
+      AdaptiveNav.openChat(context, chat.conversationId);
     }
   }
 

@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/guide/main/bloc/bloc.dart';
 import 'package:beaver/features/guide/main/bloc/event.dart';
 import 'package:beaver/features/guide/main/bloc/state.dart';
@@ -68,9 +67,9 @@ class _GuideMainPageState extends State<GuideMainPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                    const Text('Welcome to Beaver', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-                   SizedBox(height: 40.h),
+                   SizedBox(height: 40),
                    ElevatedButton(onPressed: () {}, child: const Text('Login')),
-                   SizedBox(height: 16.h),
+                   SizedBox(height: 16),
                    OutlinedButton(onPressed: () {}, child: const Text('Register')),
                 ],
               ),

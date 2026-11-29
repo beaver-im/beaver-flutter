@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/setting/feedback/bloc/bloc.dart';
 import 'package:beaver/features/setting/feedback/bloc/event.dart';
 import 'package:beaver/features/setting/feedback/bloc/state.dart';
@@ -110,29 +109,29 @@ class _FeedbackPageState extends State<FeedbackPage> {
             showBackground: false,
             isScrollable: true,
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              padding: EdgeInsets.symmetric(horizontal: 16),
               child: Column(
                 children: [
-                  SizedBox(height: 2.5.w), // 5rpx margin-top
+                  SizedBox(height: 2.5), // 5rpx margin-top
                   // 主卡片
                   Container(
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(16.w), // 32rpx
+                      borderRadius: BorderRadius.circular(16), // 32rpx
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.08),
-                          offset: Offset(0, 4.w), // 8rpx
-                          blurRadius: 16.w, // 32rpx
+                          offset: Offset(0, 4), // 8rpx
+                          blurRadius: 16, // 32rpx
                         ),
                       ],
                       border: Border.all(
                         color: Colors.black.withOpacity(0.04),
-                        width: 0.5.w, // 1rpx
+                        width: 0.5, // 1rpx
                       ),
                     ),
-                    padding: EdgeInsets.all(20.w), // 40rpx
+                    padding: EdgeInsets.all(20), // 40rpx
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -140,19 +139,19 @@ class _FeedbackPageState extends State<FeedbackPage> {
                         Text(
                           '反馈类型',
                           style: TextStyle(
-                            fontSize: 16.sp, // 32rpx
+                            fontSize: 16, // 32rpx
                             fontWeight: FontWeight.w600,
                             color: const Color(0xFF2D3436),
                           ),
                         ),
-                        SizedBox(height: 12.w), // 24rpx
+                        SizedBox(height: 12), // 24rpx
                         GridView.count(
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           crossAxisCount: 2,
                           childAspectRatio: 154 / 44, // based on gap and rpx
-                          mainAxisSpacing: 10.w, // 20rpx
-                          crossAxisSpacing: 10.w, // 20rpx
+                          mainAxisSpacing: 10, // 20rpx
+                          crossAxisSpacing: 10, // 20rpx
                           children: feedbackTypes.map((type) {
                             final isSelected = state.selectedType == type.value;
                             return GestureDetector(
@@ -163,16 +162,16 @@ class _FeedbackPageState extends State<FeedbackPage> {
                                   color: isSelected 
                                       ? const Color(0xFFFF7D45).withOpacity(0.1) 
                                       : const Color(0xFFF8F9FA),
-                                  borderRadius: BorderRadius.circular(10.w), // 20rpx
+                                  borderRadius: BorderRadius.circular(10), // 20rpx
                                   border: Border.all(
                                     color: isSelected ? const Color(0xFFFF7D45) : Colors.transparent,
-                                    width: 1.w, // 2rpx
+                                    width: 1, // 2rpx
                                   ),
                                 ),
                                 child: Text(
                                   type.label,
                                   style: TextStyle(
-                                    fontSize: 14.sp, // 28rpx
+                                    fontSize: 14, // 28rpx
                                     color: isSelected ? const Color(0xFFFF7D45) : const Color(0xFF6C757D),
                                     fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                                   ),
@@ -181,26 +180,26 @@ class _FeedbackPageState extends State<FeedbackPage> {
                             );
                           }).toList(),
                         ),
-                        SizedBox(height: 24.w), // 48rpx
+                        SizedBox(height: 24), // 48rpx
 
                         // 问题描述
                         Text(
                           '问题描述',
                           style: TextStyle(
-                            fontSize: 14.sp, // Vue has font-size: 14px for label
+                            fontSize: 14, // Vue has font-size: 14px for label
                             fontWeight: FontWeight.w500,
                             color: const Color(0xFF2D3436),
                           ),
                         ),
-                        SizedBox(height: 4.w), // Vue has margin-bottom: 8px
+                        SizedBox(height: 4), // Vue has margin-bottom: 8px
                         Container(
-                          height: 140.w, // 280rpx
+                          height: 140, // 280rpx
                           decoration: BoxDecoration(
                             color: const Color(0xFFF8F9FA),
-                            borderRadius: BorderRadius.circular(10.w), // 20rpx
+                            borderRadius: BorderRadius.circular(10), // 20rpx
                             border: Border.all(
                               color: const Color(0xFFE9ECEF),
-                              width: 1.w, // 2rpx
+                              width: 1, // 2rpx
                             ),
                           ),
                           child: TextField(
@@ -209,14 +208,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
                             expands: true,
                             maxLength: 500,
                             style: TextStyle(
-                              fontSize: 14.sp, // 28rpx
+                              fontSize: 14, // 28rpx
                               color: const Color(0xFF333333),
                             ),
                             decoration: InputDecoration(
                               hintText: '请详细描述您遇到的问题或建议...',
                               hintStyle: const TextStyle(color: Color(0xFFB2BEC3)),
                               border: InputBorder.none,
-                              contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.w), // 32rpx 28rpx
+                              contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14), // 32rpx 28rpx
                               counterText: '',
                             ),
                           ),
@@ -224,17 +223,17 @@ class _FeedbackPageState extends State<FeedbackPage> {
                         Align(
                           alignment: Alignment.centerRight,
                           child: Padding(
-                            padding: EdgeInsets.only(top: 8.w), // 16rpx
+                            padding: EdgeInsets.only(top: 8), // 16rpx
                             child: Text(
                               '${state.content.length}/500',
                               style: TextStyle(
-                                fontSize: 12.sp, // 24rpx
+                                fontSize: 12, // 24rpx
                                 color: const Color(0xFFB2BEC3),
                               ),
                             ),
                           ),
                         ),
-                        SizedBox(height: 24.w), // upload-section gap
+                        SizedBox(height: 24), // upload-section gap
 
                         // 添加截图
                         Row(
@@ -243,7 +242,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                             Text(
                               '添加截图',
                               style: TextStyle(
-                                fontSize: 16.sp, // 32rpx
+                                fontSize: 16, // 32rpx
                                 fontWeight: FontWeight.w600,
                                 color: const Color(0xFF2D3436),
                               ),
@@ -251,52 +250,52 @@ class _FeedbackPageState extends State<FeedbackPage> {
                             Text(
                               '选填，最多3张',
                               style: TextStyle(
-                                fontSize: 12.sp, // 24rpx
+                                fontSize: 12, // 24rpx
                                 color: const Color(0xFFB2BEC3),
                               ),
                             ),
                           ],
                         ),
-                        SizedBox(height: 12.w), // 24rpx
+                        SizedBox(height: 12), // 24rpx
                         Wrap(
-                          spacing: 12.w, // 24rpx
-                          runSpacing: 12.w,
+                          spacing: 12, // 24rpx
+                          runSpacing: 12,
                           children: [
                             ...state.uploadedImages.asMap().entries.map((entry) {
                               final index = entry.key;
                               final image = entry.value;
                               return Container(
-                                width: 90.w, // 180rpx
-                                height: 90.w,
+                                width: 90, // 180rpx
+                                height: 90,
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10.w), // 20rpx
+                                  borderRadius: BorderRadius.circular(10), // 20rpx
                                   boxShadow: [
                                     BoxShadow(
                                       color: Colors.black.withOpacity(0.12),
-                                      offset: Offset(0, 3.w), // 6rpx
-                                      blurRadius: 10.w, // 20rpx
+                                      offset: Offset(0, 3), // 6rpx
+                                      blurRadius: 10, // 20rpx
                                     ),
                                   ],
                                 ),
                                 child: Stack(
                                   children: [
                                     ClipRRect(
-                                      borderRadius: BorderRadius.circular(10.w),
+                                      borderRadius: BorderRadius.circular(10),
                                       child: Image.network(
                                         image.fileName,
-                                        width: 90.w,
-                                        height: 90.w,
+                                        width: 90,
+                                        height: 90,
                                         fit: BoxFit.cover,
                                       ),
                                     ),
                                     Positioned(
-                                      top: 6.w, // 12rpx
-                                      right: 6.w,
+                                      top: 6, // 12rpx
+                                      right: 6,
                                       child: GestureDetector(
                                         onTap: () => _removeImage(index),
                                         child: Container(
-                                          width: 22.w, // 44rpx
-                                          height: 22.w,
+                                          width: 22, // 44rpx
+                                          height: 22,
                                           decoration: BoxDecoration(
                                             color: Colors.black.withOpacity(0.7),
                                             shape: BoxShape.circle,
@@ -304,7 +303,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                                           alignment: Alignment.center,
                                           child: Icon(
                                             Icons.close,
-                                            size: 14.w, // 28rpx font size equivalent
+                                            size: 14, // 28rpx font size equivalent
                                             color: Colors.white,
                                           ),
                                         ),
@@ -318,40 +317,40 @@ class _FeedbackPageState extends State<FeedbackPage> {
                               GestureDetector(
                                 onTap: _chooseImage,
                                 child: Container(
-                                  width: 90.w, // 180rpx
-                                  height: 90.w,
+                                  width: 90, // 180rpx
+                                  height: 90,
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFF8F9FA),
-                                    borderRadius: BorderRadius.circular(10.w),
+                                    borderRadius: BorderRadius.circular(10),
                                     border: Border.all(
                                       color: const Color(0xFFDEE2E6),
-                                      width: 1.w,
+                                      width: 1,
                                       style: BorderStyle.none, // actually vue says dashed
                                     ),
                                   ),
                                   child: CustomPaint(
                                     painter: _DashedRectPainter(
                                       color: const Color(0xFFDEE2E6),
-                                      strokeWidth: 1.w,
-                                      borderRadius: 10.w,
+                                      strokeWidth: 1,
+                                      borderRadius: 10,
                                     ),
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         SvgPicture.asset(
                                           'assets/images/feedback/upload.svg',
-                                          width: 24.w, // 48rpx
-                                          height: 24.w,
+                                          width: 24, // 48rpx
+                                          height: 24,
                                           colorFilter: ColorFilter.mode(
                                             const Color(0xFF2D3436).withOpacity(0.6),
                                             BlendMode.srcIn,
                                           ),
                                         ),
-                                        SizedBox(height: 6.w), // 12rpx
+                                        SizedBox(height: 6), // 12rpx
                                         Text(
                                           '上传图片',
                                           style: TextStyle(
-                                            fontSize: 12.sp, // 24rpx
+                                            fontSize: 12, // 24rpx
                                             color: const Color(0xFFB2BEC3),
                                           ),
                                         ),
@@ -366,14 +365,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
                     ),
                   ),
 
-                  SizedBox(height: 32.h), // spacing before button
+                  SizedBox(height: 32), // spacing before button
 
                   // 提交按钮
                   GestureDetector(
                     onTap: canSubmit ? _submitFeedback : null,
                     child: Container(
                       width: double.infinity,
-                      height: 48.w, // 96rpx
+                      height: 48, // 96rpx
                       decoration: BoxDecoration(
                         gradient: canSubmit 
                             ? const LinearGradient(
@@ -383,13 +382,13 @@ class _FeedbackPageState extends State<FeedbackPage> {
                               )
                             : null,
                         color: canSubmit ? null : const Color(0xFFCCCCCC),
-                        borderRadius: BorderRadius.circular(24.w), // 48rpx
+                        borderRadius: BorderRadius.circular(24), // 48rpx
                         boxShadow: canSubmit 
                             ? [
                                 BoxShadow(
                                   color: const Color(0xFFFF7D45).withOpacity(0.3),
-                                  offset: Offset(0, 6.w), // 12rpx
-                                  blurRadius: 12.w, // 24rpx
+                                  offset: Offset(0, 6), // 12rpx
+                                  blurRadius: 12, // 24rpx
                                 ),
                               ]
                             : null,
@@ -398,14 +397,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
                       child: Text(
                         '提交反馈',
                         style: TextStyle(
-                          fontSize: 16.sp, // 32rpx
+                          fontSize: 16, // 32rpx
                           fontWeight: FontWeight.w600,
                           color: canSubmit ? Colors.white : Colors.white.withOpacity(0.5),
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(height: 32.h),
+                  SizedBox(height: 32),
                 ],
               ),
             ),

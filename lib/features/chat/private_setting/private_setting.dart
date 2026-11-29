@@ -28,7 +28,6 @@ import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class PrivateSettingPage extends StatelessWidget {
@@ -143,13 +142,13 @@ class _PrivateSettingView extends StatelessWidget {
   Widget _buildBody(BuildContext context, PrivateSettingState state) {
     if (state.status == PrivateSettingStatus.loading) {
       return SizedBox(
-        height: 400.w,
+        height: 400,
         child: const Center(child: CircularProgressIndicator()),
       );
     }
     if (state.status == PrivateSettingStatus.error) {
       return SizedBox(
-        height: 400.w,
+        height: 400,
         child: Center(child: Text(state.errorMessage ?? '加载失败')),
       );
     }
@@ -158,7 +157,7 @@ class _PrivateSettingView extends StatelessWidget {
     }
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(12.w, 8.w, 12.w, 24.w),
+      padding: EdgeInsets.fromLTRB(12, 8, 12, 24),
       child: _buildPanel(context, state),
     );
   }

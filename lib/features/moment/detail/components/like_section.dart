@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/types/api/moment.dart';
 import 'package:beaver/types/cache.dart';
@@ -36,11 +35,11 @@ class MomentLikeSection extends StatelessWidget {
   Widget build(BuildContext context) {
     if (likes.isEmpty) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: 40.w),
+        padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(
           child: Text(
             '暂无点赞',
-            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF999999)),
+            style: TextStyle(fontSize: 14, color: const Color(0xFF999999)),
           ),
         ),
       );
@@ -49,10 +48,10 @@ class MomentLikeSection extends StatelessWidget {
     final contactStore = context.read<ContactStore>();
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 16.w),
+      padding: EdgeInsets.symmetric(vertical: 16),
       child: Wrap(
-        spacing: 16.w,
-        runSpacing: 16.w,
+        spacing: 16,
+        runSpacing: 16,
         children: likes.map((like) {
           final info = contactStore.getContact(like.userId);
           final name = info?.nickname.isNotEmpty == true
@@ -61,14 +60,14 @@ class MomentLikeSection extends StatelessWidget {
           final avatar = info?.avatar ?? like.avatar;
 
           return SizedBox(
-            width: 60.w,
+            width: 60,
             child: Column(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(25.w),
+                  borderRadius: BorderRadius.circular(25),
                   child: SizedBox(
-                    width: 50.w,
-                    height: 50.w,
+                    width: 50,
+                    height: 50,
                     child: BeaverCachedImage(
                       fileUrl: avatar,
                       type: CacheType.avatar,
@@ -76,14 +75,14 @@ class MomentLikeSection extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 6.w),
+                SizedBox(height: 6),
                 Text(
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 12.sp,
+                    fontSize: 12,
                     color: const Color(0xFF333333),
                   ),
                 ),

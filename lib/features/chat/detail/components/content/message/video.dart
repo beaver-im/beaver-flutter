@@ -27,7 +27,6 @@ import 'package:beaver/shared/ui/cache/video.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:beaver/types/cache.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class VideoMessage extends StatelessWidget {
   final VideoMsg msg;
@@ -47,7 +46,7 @@ class VideoMessage extends StatelessWidget {
       thumbnailUrl: msg.thumbnailUrl,
       width: size.width,
       height: size.height,
-      borderRadius: 8.w,
+      borderRadius: 8,
       fit: BoxFit.cover,
       duration: msg.duration,
       onTap: () async {
@@ -73,8 +72,8 @@ class VideoMessage extends StatelessWidget {
   }
 
   Size _calculateDisplaySize(double originalWidth, double originalHeight) {
-    final double maxWidth = 200.w;
-    final double maxHeight = 300.w;
+    final double maxWidth = 200;
+    final double maxHeight = 300;
 
     if (originalWidth <= maxWidth && originalHeight <= maxHeight) {
       return Size(originalWidth, originalHeight);

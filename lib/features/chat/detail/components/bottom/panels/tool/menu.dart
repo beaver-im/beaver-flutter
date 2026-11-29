@@ -30,7 +30,6 @@ import 'package:beaver/types/api/file.dart';
 import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -236,11 +235,11 @@ class ToolMenu extends StatelessWidget {
     ];
 
     return GridView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.w),
+      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 4,
-        mainAxisSpacing: 20.w,
-        crossAxisSpacing: 20.w,
+        mainAxisSpacing: 20,
+        crossAxisSpacing: 20,
         childAspectRatio: 0.7,
       ),
       itemCount: items.length,

@@ -20,7 +20,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/api/group.dart';
 import 'package:beaver/core/datasync/group/group.dart';
@@ -299,7 +298,7 @@ class _GroupJoinPageState extends State<GroupJoinPage> {
     if (_error != null) {
       return Center(
         child: Padding(
-          padding: EdgeInsets.all(24.w),
+          padding: EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -307,11 +306,11 @@ class _GroupJoinPageState extends State<GroupJoinPage> {
                 _error!,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   color: const Color(0xFF636E72),
                 ),
               ),
-              SizedBox(height: 16.w),
+              SizedBox(height: 16),
               TextButton(
                 onPressed: _bootstrap,
                 child: const Text('重试'),
@@ -332,26 +331,26 @@ class _GroupJoinPageState extends State<GroupJoinPage> {
     }
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(24.w, 32.w, 24.w, 24.w),
+      padding: EdgeInsets.fromLTRB(24, 32, 24, 24),
       child: Column(
         children: [
           BeaverAvatar(avatar: _avatar, size: 88),
-          SizedBox(height: 16.w),
+          SizedBox(height: 16),
           Text(
             _title.isNotEmpty ? _title : '群聊',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 20.sp,
+              fontSize: 20,
               fontWeight: FontWeight.w600,
               color: const Color(0xFF2D3436),
             ),
           ),
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           Text(
             _desc.isNotEmpty ? _desc : '邀请你加入群聊',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 14.sp,
+              fontSize: 14,
               color: const Color(0xFF636E72),
               height: 1.4,
             ),
@@ -359,14 +358,14 @@ class _GroupJoinPageState extends State<GroupJoinPage> {
           const Spacer(),
           SizedBox(
             width: double.infinity,
-            height: 44.w,
+            height: 44,
             child: ElevatedButton(
               onPressed: _joining ? null : _join,
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFFF7D45),
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.w),
+                  borderRadius: BorderRadius.circular(10),
                 ),
               ),
               child: Text(_joining ? '加入中...' : '加入群聊'),

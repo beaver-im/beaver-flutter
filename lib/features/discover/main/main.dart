@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/features/discover/main/bloc/bloc.dart';
@@ -92,9 +91,9 @@ class _DiscoverMainPageState extends State<DiscoverMainPage> {
     return BlocBuilder<NotificationStore, NotificationStoreState>(
       builder: (context, notificationState) {
         return ListView.separated(
-          padding: EdgeInsets.symmetric(vertical: 12.w, horizontal: 16.w),
+          padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
           itemCount: state.discoverItems.length,
-          separatorBuilder: (_, __) => SizedBox(height: 8.w),
+          separatorBuilder: (_, __) => SizedBox(height: 8),
           itemBuilder: (context, index) {
             final item = state.discoverItems[index];
             final badgeCount =
@@ -109,30 +108,30 @@ class _DiscoverMainPageState extends State<DiscoverMainPage> {
   Widget _buildDiscoverTile(DiscoverItem item, int badgeCount) {
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(8.w),
+      borderRadius: BorderRadius.circular(8),
       child: InkWell(
         onTap: () => _onItemTap(item),
-        borderRadius: BorderRadius.circular(8.w),
+        borderRadius: BorderRadius.circular(8),
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.w),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.w),
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(color: const Color(0xFFEBEEF5)),
           ),
           child: Row(
             children: [
               Container(
-                width: 40.w,
-                height: 40.w,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFF0E8),
-                  borderRadius: BorderRadius.circular(8.w),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Center(
                   child: SvgPicture.asset(
                     item.iconPath,
-                    width: 22.w,
-                    height: 22.w,
+                    width: 22,
+                    height: 22,
                     colorFilter: const ColorFilter.mode(
                       Color(0xFFFF7D45),
                       BlendMode.srcIn,
@@ -140,7 +139,7 @@ class _DiscoverMainPageState extends State<DiscoverMainPage> {
                   ),
                 ),
               ),
-              SizedBox(width: 12.w),
+              SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,16 +147,16 @@ class _DiscoverMainPageState extends State<DiscoverMainPage> {
                     Text(
                       item.title,
                       style: TextStyle(
-                        fontSize: 15.sp,
+                        fontSize: 15,
                         fontWeight: FontWeight.w500,
                         color: const Color(0xFF2D3436),
                       ),
                     ),
-                    SizedBox(height: 2.w),
+                    SizedBox(height: 2),
                     Text(
                       item.description,
                       style: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: 12,
                         color: const Color(0xFF636E72),
                       ),
                     ),
@@ -166,21 +165,21 @@ class _DiscoverMainPageState extends State<DiscoverMainPage> {
               ),
               if (badgeCount > 0)
                 Container(
-                  margin: EdgeInsets.only(right: 8.w),
-                  padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.w),
+                  margin: EdgeInsets.only(right: 8),
+                  padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFF7D45),
-                    borderRadius: BorderRadius.circular(10.w),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     badgeCount > 99 ? '99+' : badgeCount.toString(),
-                    style: TextStyle(fontSize: 11.sp, color: Colors.white),
+                    style: TextStyle(fontSize: 11, color: Colors.white),
                   ),
                 ),
               SvgPicture.asset(
                 'assets/icons/common/arrow-right.svg',
-                width: 16.w,
-                height: 16.w,
+                width: 16,
+                height: 16,
                 colorFilter: const ColorFilter.mode(
                   Color(0xFFB2BEC3),
                   BlendMode.srcIn,

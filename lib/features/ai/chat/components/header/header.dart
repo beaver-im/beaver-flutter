@@ -20,7 +20,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AiChatHeader extends StatelessWidget {
   final String title;
@@ -41,7 +40,7 @@ class AiChatHeader extends StatelessWidget {
     return Material(
       color: Colors.white,
       child: SizedBox(
-        height: 48.h,
+        height: 48,
         child: Row(
           children: [
             IconButton(
@@ -53,7 +52,7 @@ class AiChatHeader extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436)),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436)),
               ),
             ),
             if (showArtifact && onArtifact != null)

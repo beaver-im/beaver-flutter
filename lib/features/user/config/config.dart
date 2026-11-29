@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/user/config/bloc/bloc.dart';
 import 'package:beaver/features/user/config/bloc/event.dart';
 import 'package:beaver/features/user/config/bloc/state.dart';
@@ -105,22 +104,22 @@ class _UserConfigPageState extends State<UserConfigPage> {
                 showBackground: false,
                 isScrollable: true,
                 child: Container(
-                  padding: EdgeInsets.all(24.w),
+                  padding: EdgeInsets.all(24),
                   child: Column(
                     children: [
                       // 用户信息卡片
                       if (friendInfo != null)
                         Container(
-                          margin: EdgeInsets.only(bottom: 24.w),
-                          padding: EdgeInsets.all(24.w),
+                          margin: EdgeInsets.only(bottom: 24),
+                          padding: EdgeInsets.all(24),
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(16.w),
+                            borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withOpacity(0.08),
-                                offset: Offset(0, 4.w),
-                                blurRadius: 12.w,
+                                offset: Offset(0, 4),
+                                blurRadius: 12,
                               ),
                             ],
                           ),
@@ -131,30 +130,30 @@ class _UserConfigPageState extends State<UserConfigPage> {
                                   BeaverCachedImage(
                                     fileUrl: friendInfo.fileName,
                                     type: CacheType.avatar,
-                                    width: 64.w,
-                                    height: 64.w,
-                                    borderRadius: 32.w,
+                                    width: 64,
+                                    height: 64,
+                                    borderRadius: 32,
                                   ),
                                   if (friendInfo.isOnline)
                                     Positioned(
                                       bottom: 0,
                                       right: 0,
                                       child: Container(
-                                        width: 16.w,
-                                        height: 16.w,
+                                        width: 16,
+                                        height: 16,
                                         decoration: BoxDecoration(
                                           color: const Color(0xFF4CAF50),
-                                          borderRadius: BorderRadius.circular(8.w),
+                                          borderRadius: BorderRadius.circular(8),
                                           border: Border.all(
                                             color: Colors.white,
-                                            width: 2.w,
+                                            width: 2,
                                           ),
                                         ),
                                       ),
                                     ),
                                 ],
                               ),
-                              SizedBox(width: 16.w),
+                              SizedBox(width: 16),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,16 +161,16 @@ class _UserConfigPageState extends State<UserConfigPage> {
                                     Text(
                                       friendInfo.nickname,
                                       style: TextStyle(
-                                        fontSize: 18.w,
+                                        fontSize: 18,
                                         fontWeight: FontWeight.w600,
                                         color: const Color(0xFF2D3436),
                                       ),
                                     ),
-                                    SizedBox(height: 4.w),
+                                    SizedBox(height: 4),
                                     Text(
                                       'ID: ${friendInfo.userId}',
                                       style: TextStyle(
-                                        fontSize: 14.w,
+                                        fontSize: 14,
                                         color: const Color(0xFFB2BEC3),
                                       ),
                                     ),
@@ -183,15 +182,15 @@ class _UserConfigPageState extends State<UserConfigPage> {
                         ),
                       // 聊天设置
                       Container(
-                        margin: EdgeInsets.only(bottom: 24.w),
+                        margin: EdgeInsets.only(bottom: 24),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(16.w),
+                          borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.08),
-                              offset: Offset(0, 4.w),
-                              blurRadius: 12.w,
+                              offset: Offset(0, 4),
+                              blurRadius: 12,
                             ),
                           ],
                         ),
@@ -200,11 +199,11 @@ class _UserConfigPageState extends State<UserConfigPage> {
                           children: [
                             // 标题
                             Container(
-                              padding: EdgeInsets.all(20.w),
+                              padding: EdgeInsets.all(20),
                               child: Text(
                                 '聊天设置',
                                 style: TextStyle(
-                                  fontSize: 16.w,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: const Color(0xFF2D3436),
                                 ),
@@ -215,8 +214,8 @@ class _UserConfigPageState extends State<UserConfigPage> {
                               onTap: _toggleTopChat,
                               child: Container(
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: 20.w,
-                                  vertical: 16.w,
+                                  horizontal: 20,
+                                  vertical: 16,
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -224,24 +223,24 @@ class _UserConfigPageState extends State<UserConfigPage> {
                                     Row(
                                       children: [
                                         Container(
-                                          width: 40.w,
-                                          height: 40.w,
-                                          margin: EdgeInsets.only(right: 12.w),
+                                          width: 40,
+                                          height: 40,
+                                          margin: EdgeInsets.only(right: 12),
                                           decoration: BoxDecoration(
                                             color: const Color(0xFFFFE6D9),
-                                            borderRadius: BorderRadius.circular(10.w),
+                                            borderRadius: BorderRadius.circular(10),
                                           ),
                                           alignment: Alignment.center,
                                           child: Icon(
                                             Icons.push_pin,
-                                            size: 20.w,
+                                            size: 20,
                                             color: const Color(0xFFFF7D45),
                                           ),
                                         ),
                                         Text(
                                           '置顶聊天',
                                           style: TextStyle(
-                                            fontSize: 16.w,
+                                            fontSize: 16,
                                             color: const Color(0xFF2D3436),
                                           ),
                                         ),
@@ -251,13 +250,13 @@ class _UserConfigPageState extends State<UserConfigPage> {
                                     GestureDetector(
                                       onTap: _toggleTopChat,
                                       child: Container(
-                                        width: 48.w,
-                                        height: 28.w,
+                                        width: 48,
+                                        height: 28,
                                         decoration: BoxDecoration(
                                           color: state.isTopChat
                                               ? const Color(0xFFFF7D45)
                                               : const Color(0xFFE0E0E0),
-                                          borderRadius: BorderRadius.circular(14.w),
+                                          borderRadius: BorderRadius.circular(14),
                                         ),
                                         child: AnimatedAlign(
                                           duration: const Duration(milliseconds: 200),
@@ -265,12 +264,12 @@ class _UserConfigPageState extends State<UserConfigPage> {
                                               ? Alignment.centerRight
                                               : Alignment.centerLeft,
                                           child: Container(
-                                            width: 24.w,
-                                            height: 24.w,
-                                            margin: EdgeInsets.symmetric(horizontal: 2.w),
+                                            width: 24,
+                                            height: 24,
+                                            margin: EdgeInsets.symmetric(horizontal: 2),
                                             decoration: BoxDecoration(
                                               color: Colors.white,
-                                              borderRadius: BorderRadius.circular(12.w),
+                                              borderRadius: BorderRadius.circular(12),
                                             ),
                                           ),
                                         ),
@@ -287,12 +286,12 @@ class _UserConfigPageState extends State<UserConfigPage> {
                       Container(
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(16.w),
+                          borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.08),
-                              offset: Offset(0, 4.w),
-                              blurRadius: 12.w,
+                              offset: Offset(0, 4),
+                              blurRadius: 12,
                             ),
                           ],
                         ),
@@ -300,30 +299,30 @@ class _UserConfigPageState extends State<UserConfigPage> {
                           onTap: _showDeleteModal,
                           child: Container(
                             padding: EdgeInsets.symmetric(
-                              horizontal: 20.w,
-                              vertical: 16.w,
+                              horizontal: 20,
+                              vertical: 16,
                             ),
                             child: Row(
                               children: [
                                 Container(
-                                  width: 40.w,
-                                  height: 40.w,
-                                  margin: EdgeInsets.only(right: 12.w),
+                                  width: 40,
+                                  height: 40,
+                                  margin: EdgeInsets.only(right: 12),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFFFE6E6),
-                                    borderRadius: BorderRadius.circular(10.w),
+                                    borderRadius: BorderRadius.circular(10),
                                   ),
                                   alignment: Alignment.center,
                                   child: Icon(
                                     Icons.delete_outline,
-                                    size: 20.w,
+                                    size: 20,
                                     color: const Color(0xFFF44336),
                                   ),
                                 ),
                                 Text(
                                   '删除好友',
                                   style: TextStyle(
-                                    fontSize: 16.w,
+                                    fontSize: 16,
                                     color: const Color(0xFFF44336),
                                   ),
                                 ),
@@ -342,21 +341,21 @@ class _UserConfigPageState extends State<UserConfigPage> {
                   color: Colors.black.withOpacity(0.5),
                   alignment: Alignment.center,
                   child: Container(
-                    margin: EdgeInsets.symmetric(horizontal: 40.w),
-                    padding: EdgeInsets.all(24.w),
+                    margin: EdgeInsets.symmetric(horizontal: 40),
+                    padding: EdgeInsets.all(24),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(16.w),
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         // 图标
                         Container(
-                          margin: EdgeInsets.only(bottom: 16.w),
+                          margin: EdgeInsets.only(bottom: 16),
                           child: Icon(
                             Icons.warning_amber_rounded,
-                            size: 48.w,
+                            size: 48,
                             color: const Color(0xFFFF7D45),
                           ),
                         ),
@@ -364,31 +363,31 @@ class _UserConfigPageState extends State<UserConfigPage> {
                         Text(
                           '删除好友',
                           style: TextStyle(
-                            fontSize: 18.w,
+                            fontSize: 18,
                             fontWeight: FontWeight.w600,
                             color: const Color(0xFF2D3436),
                           ),
                         ),
-                        SizedBox(height: 16.w),
+                        SizedBox(height: 16),
                         // 内容
                         Text(
                           '确定要删除好友"${friendInfo?.nickname ?? '未知用户'}" 吗？',
                           style: TextStyle(
-                            fontSize: 14.w,
+                            fontSize: 14,
                             color: const Color(0xFF2D3436),
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        SizedBox(height: 8.w),
+                        SizedBox(height: 8),
                         Text(
                           '删除后将无法恢复，聊天记录也会被清空',
                           style: TextStyle(
-                            fontSize: 12.w,
+                            fontSize: 12,
                             color: const Color(0xFFB2BEC3),
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        SizedBox(height: 24.w),
+                        SizedBox(height: 24),
                         // 按钮
                         Row(
                           children: [
@@ -396,17 +395,17 @@ class _UserConfigPageState extends State<UserConfigPage> {
                               child: GestureDetector(
                                 onTap: _hideDeleteModal,
                                 child: Container(
-                                  height: 48.w,
-                                  margin: EdgeInsets.only(right: 12.w),
+                                  height: 48,
+                                  margin: EdgeInsets.only(right: 12),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFF0F2F5),
-                                    borderRadius: BorderRadius.circular(24.w),
+                                    borderRadius: BorderRadius.circular(24),
                                   ),
                                   alignment: Alignment.center,
                                   child: Text(
                                     '取消',
                                     style: TextStyle(
-                                      fontSize: 16.w,
+                                      fontSize: 16,
                                       color: const Color(0xFF636E72),
                                     ),
                                   ),
@@ -417,17 +416,17 @@ class _UserConfigPageState extends State<UserConfigPage> {
                               child: GestureDetector(
                                 onTap: _confirmDelete,
                                 child: Container(
-                                  height: 48.w,
-                                  margin: EdgeInsets.only(left: 12.w),
+                                  height: 48,
+                                  margin: EdgeInsets.only(left: 12),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFF44336),
-                                    borderRadius: BorderRadius.circular(24.w),
+                                    borderRadius: BorderRadius.circular(24),
                                   ),
                                   alignment: Alignment.center,
                                   child: Text(
                                     '删除',
                                     style: TextStyle(
-                                      fontSize: 16.w,
+                                      fontSize: 16,
                                       color: Colors.white,
                                       fontWeight: FontWeight.w600,
                                     ),

@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/group/create/bloc/bloc.dart';
 import 'package:beaver/features/group/create/bloc/event.dart';
 import 'package:beaver/features/group/create/bloc/state.dart';
@@ -105,25 +104,25 @@ class _CreateGroupPageState extends State<CreateGroupPage> {
   Widget _buildSearchBar() {
     return Container(
       color: Colors.white,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Container(
-        height: 40.w,
+        height: 40,
         decoration: BoxDecoration(
           color: const Color(0xFFF1F2F6),
-          borderRadius: BorderRadius.circular(6.w),
+          borderRadius: BorderRadius.circular(6),
         ),
-        padding: EdgeInsets.symmetric(horizontal: 12.w),
+        padding: EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: [
-            Icon(Icons.search, color: const Color(0xFFB2BEC3), size: 20.w),
-            SizedBox(width: 8.w),
+            Icon(Icons.search, color: const Color(0xFFB2BEC3), size: 20),
+            SizedBox(width: 8),
             Expanded(
               child: TextField(
                 controller: _searchController,
-                style: TextStyle(fontSize: 15.sp, color: const Color(0xFF2D3436)),
+                style: TextStyle(fontSize: 15, color: const Color(0xFF2D3436)),
                 decoration: InputDecoration(
                   hintText: '搜索联系人',
-                  hintStyle: TextStyle(fontSize: 15.sp, color: const Color(0xFFB2BEC3)),
+                  hintStyle: TextStyle(fontSize: 15, color: const Color(0xFFB2BEC3)),
                   border: InputBorder.none,
                   isDense: true,
                   contentPadding: EdgeInsets.zero,
@@ -135,7 +134,7 @@ class _CreateGroupPageState extends State<CreateGroupPage> {
                 onTap: () {
                   _searchController.clear();
                 },
-                child: Icon(Icons.cancel, color: const Color(0xFFB2BEC3), size: 18.w),
+                child: Icon(Icons.cancel, color: const Color(0xFFB2BEC3), size: 18),
               ),
           ],
         ),
@@ -149,14 +148,14 @@ class _CreateGroupPageState extends State<CreateGroupPage> {
         return Center(
           child: Text(
             '未搜索到联系人',
-            style: TextStyle(fontSize: 14.sp, color: const Color(0xFFB2BEC3)),
+            style: TextStyle(fontSize: 14, color: const Color(0xFFB2BEC3)),
           ),
         );
       }
       return Center(
         child: Text(
           '无联系人',
-          style: TextStyle(fontSize: 14.sp, color: const Color(0xFFB2BEC3)),
+          style: TextStyle(fontSize: 14, color: const Color(0xFFB2BEC3)),
         ),
       );
     }
@@ -164,8 +163,8 @@ class _CreateGroupPageState extends State<CreateGroupPage> {
     return ListView.separated(
       itemCount: contacts.length,
       separatorBuilder: (context, index) => Padding(
-        padding: EdgeInsets.only(left: 72.w),
-        child: Divider(height: 1.w, color: const Color(0xFFEBEEF5)),
+        padding: EdgeInsets.only(left: 72),
+        child: Divider(height: 1, color: const Color(0xFFEBEEF5)),
       ),
       itemBuilder: (context, index) {
         final contact = contacts[index];
@@ -176,38 +175,38 @@ class _CreateGroupPageState extends State<CreateGroupPage> {
           behavior: HitTestBehavior.opaque,
           onTap: () => _createGroupBloc.add(SelectContactEvent(contact)),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               children: [
                 Container(
-                  width: 24.w,
-                  height: 24.w,
+                  width: 24,
+                  height: 24,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: isSelected ? const Color(0xFFFF7D45) : Colors.transparent,
                     border: Border.all(
                       color: isSelected ? const Color(0xFFFF7D45) : const Color(0xFFDFE6E9),
-                      width: 1.5.w,
+                      width: 1.5,
                     ),
                   ),
                   child: isSelected
-                      ? Icon(Icons.check, size: 16.w, color: Colors.white)
+                      ? Icon(Icons.check, size: 16, color: Colors.white)
                       : null,
                 ),
-                SizedBox(width: 16.w),
+                SizedBox(width: 16),
                 BeaverCachedImage(
                   fileUrl: contact.avatar ?? contact.fileName ?? '',
                   type: CacheType.avatar,
-                  width: 44.w,
-                  height: 44.w,
-                  borderRadius: 8.w,
+                  width: 44,
+                  height: 44,
+                  borderRadius: 8,
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     displayName,
                     style: TextStyle(
-                      fontSize: 16.sp,
+                      fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: const Color(0xFF2D3436),
                     ),
@@ -228,10 +227,10 @@ class _CreateGroupPageState extends State<CreateGroupPage> {
     final hasSelection = count > 0;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: const Color(0xFFF9FAFB),
-        border: Border(top: BorderSide(color: const Color(0xFFEBEEF5), width: 1.w)),
+        border: Border(top: BorderSide(color: const Color(0xFFEBEEF5), width: 1)),
       ),
       child: SafeArea(
         top: false,
@@ -241,7 +240,7 @@ class _CreateGroupPageState extends State<CreateGroupPage> {
             Text(
               hasSelection ? '已选择 $count 人' : '请选择联系人',
               style: TextStyle(
-                fontSize: 15.sp,
+                fontSize: 15,
                 fontWeight: hasSelection ? FontWeight.w600 : FontWeight.w400,
                 color: hasSelection ? const Color(0xFF2D3436) : const Color(0xFFB2BEC3),
               ),
@@ -249,16 +248,16 @@ class _CreateGroupPageState extends State<CreateGroupPage> {
             GestureDetector(
               onTap: hasSelection ? () => _createGroupBloc.add(const CreateGroupSubmitEvent()) : null,
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.w),
+                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 10),
                 decoration: BoxDecoration(
                   color: hasSelection ? const Color(0xFFFF7D45) : const Color(0xFFFFD1BD),
-                  borderRadius: BorderRadius.circular(6.w),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   '完成${hasSelection ? ' ($count)' : ''}',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 15.sp,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

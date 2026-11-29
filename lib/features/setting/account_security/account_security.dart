@@ -26,7 +26,6 @@ import 'package:beaver/store/contact/contact.dart';
 import 'package:beaver/store/user/user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -73,7 +72,7 @@ class AccountSecurityPage extends StatelessWidget {
           backgroundType: 'gradient',
           backgroundHeight: 60,
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(16.w, 16.w, 16.w, 40.w),
+            padding: EdgeInsets.fromLTRB(16, 16, 16, 40),
             child: Column(
               children: [
                 _buildCard([
@@ -90,7 +89,7 @@ class AccountSecurityPage extends StatelessWidget {
                     showBorder: false,
                   ),
                 ]),
-                SizedBox(height: 24.w),
+                SizedBox(height: 24),
                 _buildCard([
                   _buildItem(
                     title: '修改密码',
@@ -117,12 +116,12 @@ class AccountSecurityPage extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20.w),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
-            offset: Offset(0, 4.w),
-            blurRadius: 12.w,
+            offset: Offset(0, 4),
+            blurRadius: 12,
           ),
         ],
       ),
@@ -141,13 +140,13 @@ class AccountSecurityPage extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.w),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           border: showBorder
               ? Border(
                   bottom: BorderSide(
                     color: const Color(0xFFEBEEF5),
-                    width: 1.w,
+                    width: 1,
                   ),
                 )
               : null,
@@ -161,16 +160,16 @@ class AccountSecurityPage extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: 14,
                       color: const Color(0xFF2D3436),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  SizedBox(height: 4.w),
+                  SizedBox(height: 4),
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       color: const Color(0xFFB2BEC3),
                     ),
                   ),
@@ -179,8 +178,8 @@ class AccountSecurityPage extends StatelessWidget {
             ),
             SvgPicture.asset(
               'assets/images/setting/arrow-right.svg',
-              width: 16.w,
-              height: 16.w,
+              width: 16,
+              height: 16,
               colorFilter: const ColorFilter.mode(
                 Color(0xFFB2BEC3),
                 BlendMode.srcIn,

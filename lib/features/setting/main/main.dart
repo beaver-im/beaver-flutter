@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/setting/main/bloc/bloc.dart';
 import 'package:beaver/features/setting/main/bloc/event.dart';
 import 'package:beaver/features/setting/main/bloc/state.dart';
@@ -79,7 +78,7 @@ class _SettingMainPageState extends State<SettingMainPage> {
             backgroundHeight: 60,
             overlay: _buildOverlay(context),
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(16.w, 16.w, 16.w, 40.w),
+              padding: EdgeInsets.fromLTRB(16, 16, 16, 40),
               child: Column(
                 children: [
                   // 1. 账号与安全
@@ -90,7 +89,7 @@ class _SettingMainPageState extends State<SettingMainPage> {
                       showBorder: false,
                     ),
                   ]),
-                  SizedBox(height: 24.w),
+                  SizedBox(height: 24),
 
                   // 2. 存储
                   _buildSettingsCard([
@@ -100,7 +99,7 @@ class _SettingMainPageState extends State<SettingMainPage> {
                       showBorder: false,
                     ),
                   ]),
-                  SizedBox(height: 24.w),
+                  SizedBox(height: 24),
 
                   // 3. 隐私与其支持
                   _buildSettingsCard([
@@ -125,7 +124,7 @@ class _SettingMainPageState extends State<SettingMainPage> {
                       showBorder: false,
                     ),
                   ]),
-                  SizedBox(height: 40.w),
+                  SizedBox(height: 40),
 
                   // 4. 退出登录按钮
                   _buildLogoutButton(),
@@ -142,12 +141,12 @@ class _SettingMainPageState extends State<SettingMainPage> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20.w), // Following uniapp 20px
+        borderRadius: BorderRadius.circular(20), // Following uniapp 20px
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
-            offset: Offset(0, 4.w),
-            blurRadius: 12.w,
+            offset: Offset(0, 4),
+            blurRadius: 12,
           ),
         ],
       ),
@@ -165,14 +164,14 @@ class _SettingMainPageState extends State<SettingMainPage> {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Container(
-        height: 56.w,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        height: 56,
+        padding: EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           border: showBorder
               ? Border(
                   bottom: BorderSide(
                     color: const Color(0xFFEBEEF5),
-                    width: 1.w,
+                    width: 1,
                   ),
                 )
               : null,
@@ -183,15 +182,15 @@ class _SettingMainPageState extends State<SettingMainPage> {
             Text(
               title,
               style: TextStyle(
-                fontSize: 14.w,
+                fontSize: 14,
                 color: const Color(0xFF2D3436),
                 fontWeight: FontWeight.w400,
               ),
             ),
             SvgPicture.asset(
               'assets/images/setting/arrow-right.svg',
-              width: 16.w,
-              height: 16.w,
+              width: 16,
+              height: 16,
               colorFilter: const ColorFilter.mode(
                 Color(0xFFB2BEC3),
                 BlendMode.srcIn,
@@ -248,15 +247,15 @@ class _SettingMainPageState extends State<SettingMainPage> {
       onTap: () => setState(() => _showLogoutDialog = true),
       child: Container(
         width: double.infinity,
-        height: 48.w,
+        height: 48,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12.w),
+          borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.08),
-              offset: Offset(0, 4.w),
-              blurRadius: 12.w,
+              offset: Offset(0, 4),
+              blurRadius: 12,
             ),
           ],
         ),
@@ -264,7 +263,7 @@ class _SettingMainPageState extends State<SettingMainPage> {
         child: Text(
           '退出登录',
           style: TextStyle(
-            fontSize: 16.w,
+            fontSize: 16,
             fontWeight: FontWeight.w500,
             color: const Color(0xFFFF5252),
           ),

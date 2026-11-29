@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/router/routes.dart';
@@ -55,11 +54,11 @@ class RobotListPage extends StatelessWidget {
           }
 
           return ListView.separated(
-            padding: EdgeInsets.symmetric(vertical: 8.w),
+            padding: EdgeInsets.symmetric(vertical: 8),
             itemCount: robots.length,
             separatorBuilder: (_, __) => Divider(
-              height: 1.w,
-              indent: 76.w,
+              height: 1,
+              indent: 76,
               color: const Color(0xFFEBEEF5),
             ),
             itemBuilder: (context, index) => _buildRobotItem(context, robots[index]),
@@ -76,18 +75,18 @@ class RobotListPage extends StatelessWidget {
       ),
       behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.w),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         color: Colors.white,
         child: Row(
           children: [
             BeaverCachedImage(
               fileUrl: robot.avatar,
               type: CacheType.avatar,
-              width: 48.w,
-              height: 48.w,
-              borderRadius: 24.w,
+              width: 48,
+              height: 48,
+              borderRadius: 24,
             ),
-            SizedBox(width: 12.w),
+            SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,7 +96,7 @@ class RobotListPage extends StatelessWidget {
                         ? robot.notice!
                         : robot.nickname,
                     style: TextStyle(
-                      fontSize: 16.w,
+                      fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: const Color(0xFF2D3436),
                     ),
@@ -105,11 +104,11 @@ class RobotListPage extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   if (robot.userType.label.isNotEmpty) ...[
-                    SizedBox(height: 2.w),
+                    SizedBox(height: 2),
                     Text(
                       robot.userType.label,
                       style: TextStyle(
-                        fontSize: 12.w,
+                        fontSize: 12,
                         color: const Color(0xFFB2BEC3),
                       ),
                     ),
@@ -119,8 +118,8 @@ class RobotListPage extends StatelessWidget {
             ),
             SvgPicture.asset(
               'assets/icons/common/arrow-right.svg',
-              width: 16.w,
-              height: 16.w,
+              width: 16,
+              height: 16,
               colorFilter: const ColorFilter.mode(
                 Color(0xFFB2BEC3),
                 BlendMode.srcIn,
@@ -139,22 +138,22 @@ class RobotListPage extends StatelessWidget {
         children: [
           SvgPicture.asset(
             'assets/icons/friend/ai-assistant.svg',
-            width: 60.w,
-            height: 60.w,
+            width: 60,
+            height: 60,
             colorFilter: const ColorFilter.mode(
               Color(0xFFB2BEC3),
               BlendMode.srcIn,
             ),
           ),
-          SizedBox(height: 12.w),
+          SizedBox(height: 12),
           Text(
             '暂无机器人',
-            style: TextStyle(fontSize: 16.w, color: const Color(0xFF636E72)),
+            style: TextStyle(fontSize: 16, color: const Color(0xFF636E72)),
           ),
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           Text(
             '添加机器人或数字伙伴后会出现在这里',
-            style: TextStyle(fontSize: 12.w, color: const Color(0xFFB2BEC3)),
+            style: TextStyle(fontSize: 12, color: const Color(0xFFB2BEC3)),
           ),
         ],
       ),

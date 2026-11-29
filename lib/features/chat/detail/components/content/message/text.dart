@@ -26,7 +26,6 @@ import 'package:beaver/shared/utils/qrcode/handlers/join_circle/index.dart';
 import 'package:beaver/shared/utils/qrcode/handlers/join_group/index.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class TextMessage extends StatelessWidget {
@@ -51,8 +50,8 @@ class TextMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = TextStyle(fontSize: fontSize ?? 15.sp, height: 1.4);
-    final size = emojiSize ?? 35.w;
+    final style = TextStyle(fontSize: fontSize ?? 15, height: 1.4);
+    final size = emojiSize ?? 35;
     final linkColor = isSelf
         ? const Color(0xFF1A73E8)
         : const Color(0xFF576B95);
@@ -149,7 +148,7 @@ class TextMessage extends StatelessWidget {
               style: TextStyle(
                 color: linkColor,
                 decoration: TextDecoration.underline,
-                fontSize: fontSize ?? 15.sp,
+                fontSize: fontSize ?? 15,
                 height: 1.4,
               ),
             ),

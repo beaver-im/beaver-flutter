@@ -31,7 +31,6 @@ import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -248,49 +247,49 @@ class _ChatRecorderState extends State<ChatRecorder>
           ),
           Center(
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(12.w),
+              borderRadius: BorderRadius.circular(12),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                 child: Container(
-                  width: 156.w,
-                  padding: EdgeInsets.symmetric(vertical: 28.w, horizontal: 16.w),
+                  width: 156,
+                  padding: EdgeInsets.symmetric(vertical: 28, horizontal: 16),
                   decoration: BoxDecoration(
                     color: _inCancelZone
                         ? const Color(0xCCFF5252)
                         : const Color(0xCC333333),
-                    borderRadius: BorderRadius.circular(12.w),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (_inCancelZone)
-                        Icon(Icons.close_rounded, size: 56.w, color: Colors.white)
+                        Icon(Icons.close_rounded, size: 56, color: Colors.white)
                       else
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.mic_rounded, size: 48.w, color: Colors.white),
-                            SizedBox(width: 8.w),
+                            Icon(Icons.mic_rounded, size: 48, color: Colors.white),
+                            SizedBox(width: 8),
                             _buildWaveform(),
                           ],
                         ),
-                      SizedBox(height: 14.w),
+                      SizedBox(height: 14),
                       Text(
                         _inCancelZone ? '松开手指，取消发送' : '手指上滑，取消发送',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 13.sp,
+                          fontSize: 13,
                           color: Colors.white.withValues(alpha: 0.95),
                           decoration: TextDecoration.none,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                       if (!_inCancelZone) ...[
-                        SizedBox(height: 10.w),
+                        SizedBox(height: 10),
                         Text(
                           '${_recordingDuration.ceil().clamp(0, _maxDurationSeconds.toInt())}″',
                           style: TextStyle(
-                            fontSize: 18.sp,
+                            fontSize: 18,
                             color: Colors.white,
                             decoration: TextDecoration.none,
                             fontWeight: FontWeight.w600,
@@ -313,12 +312,12 @@ class _ChatRecorderState extends State<ChatRecorder>
     return Row(
       children: List.generate(5, (index) {
         return Container(
-          width: 3.w,
-          height: (10 + (index * 6 * _waveController.value)).w,
-          margin: EdgeInsets.symmetric(horizontal: 1.5.w),
+          width: 3,
+          height: 10 + (index * 6 * _waveController.value),
+          margin: EdgeInsets.symmetric(horizontal: 1.5),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(2.w),
+            borderRadius: BorderRadius.circular(2),
           ),
         );
       }),
@@ -351,20 +350,20 @@ class _ChatRecorderState extends State<ChatRecorder>
       onPointerCancel: (_) => unawaited(_stopRecording(cancel: true)),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 120),
-        height: 42.w,
+        height: 42,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: _buttonColor,
-          borderRadius: BorderRadius.circular(8.w),
+          borderRadius: BorderRadius.circular(8),
           border: Border.all(
             color: _isRecording ? Colors.transparent : const Color(0xFFE8E8E8),
-            width: 1.w,
+            width: 1,
           ),
         ),
         child: Text(
           _buttonLabel,
           style: TextStyle(
-            fontSize: 15.sp,
+            fontSize: 15,
             fontWeight: FontWeight.w600,
             color: _inCancelZone
                 ? const Color(0xFFE53935)

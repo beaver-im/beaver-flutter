@@ -20,7 +20,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/di/injection.dart';
 import 'package:beaver/core/business/emoji/emoji.dart';
@@ -78,21 +77,21 @@ class _EmojiDetailScreenState extends State<EmojiDetailScreen> {
                         tag: 'emoji_${_emoji!.emojiId}',
                         child: BeaverCachedImage(
                           fileUrl: _emoji!.fileKey,
-                          width: 250.w,
-                          height: 250.w,
+                          width: 250,
+                          height: 250,
                           fit: BoxFit.contain,
                         ),
                       ),
-                      SizedBox(height: 30.h),
+                      SizedBox(height: 30),
                       Text(
                         _emoji?.name ?? '',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 18.sp,
+                          fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(height: 50.h),
+                      SizedBox(height: 50),
                       _buildActions(),
                     ],
                   ),
@@ -105,7 +104,7 @@ class _EmojiDetailScreenState extends State<EmojiDetailScreen> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildActionButton(Icons.favorite_border, '添加收藏', _collectEmoji),
-        SizedBox(width: 40.w),
+        SizedBox(width: 40),
         _buildActionButton(Icons.send, '发送', () {
           Navigator.pop(context);
         }),
@@ -138,15 +137,15 @@ class _EmojiDetailScreenState extends State<EmojiDetailScreen> {
       child: Column(
         children: [
           Container(
-            padding: EdgeInsets.all(12.w),
+            padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.1),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: Colors.white, size: 28.sp),
+            child: Icon(icon, color: Colors.white, size: 28),
           ),
-          SizedBox(height: 8.h),
-          Text(label, style: TextStyle(color: Colors.white70, fontSize: 12.sp)),
+          SizedBox(height: 8),
+          Text(label, style: TextStyle(color: Colors.white70, fontSize: 12)),
         ],
       ),
     );

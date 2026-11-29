@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/calls/history/bloc/bloc.dart';
 import 'package:beaver/features/calls/history/bloc/event.dart';
 import 'package:beaver/features/calls/history/bloc/state.dart';
@@ -106,18 +105,18 @@ class _CallHistoryPageState extends State<CallHistoryPage> {
 
   Widget _buildCallItem(CallHistory call) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
           // 头像
           BeaverCachedImage(
             fileUrl: call.isIncoming ? call.callerAvatar : call.receiverAvatar,
             type: CacheType.avatar,
-            width: 56.w,
-            height: 56.w,
-            borderRadius: 28.w,
+            width: 56,
+            height: 56,
+            borderRadius: 28,
           ),
-          SizedBox(width: 16.w),
+          SizedBox(width: 16),
           
           // 通话信息
           Expanded(
@@ -129,45 +128,45 @@ class _CallHistoryPageState extends State<CallHistoryPage> {
                     Text(
                       call.isIncoming ? call.callerName : call.receiverName,
                       style: TextStyle(
-                        fontSize: 16.w,
+                        fontSize: 16,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: 8),
                     if (call.isMissed)
                       Text(
                         '未接',
                         style: TextStyle(
-                          fontSize: 12.w,
+                          fontSize: 12,
                           color: Colors.red,
                         ),
                       ),
                   ],
                 ),
-                SizedBox(height: 4.w),
+                SizedBox(height: 4),
                 Row(
                   children: [
                     Icon(
                       call.callType == CallType.video ? Icons.video_call : Icons.call,
-                      size: 14.w,
+                      size: 14,
                       color: Colors.grey[600],
                     ),
-                    SizedBox(width: 4.w),
+                    SizedBox(width: 4),
                     Text(
                       call.isIncoming ? '来电' : '呼出',
                       style: TextStyle(
-                        fontSize: 14.w,
+                        fontSize: 14,
                         color: Colors.grey[600],
                       ),
                     ),
                     if (call.duration != null)
                       Row(
                         children: [
-                          SizedBox(width: 8.w),
+                          SizedBox(width: 8),
                           Text(
                             '时长 ${_formatDuration(call.duration)}',
                             style: TextStyle(
-                              fontSize: 14.w,
+                              fontSize: 14,
                               color: Colors.grey[600],
                             ),
                           ),
@@ -186,16 +185,16 @@ class _CallHistoryPageState extends State<CallHistoryPage> {
               Text(
                 _formatCallTime(call.startTime),
                 style: TextStyle(
-                  fontSize: 12.w,
+                  fontSize: 12,
                   color: Colors.grey[500],
                 ),
               ),
-              SizedBox(height: 8.w),
+              SizedBox(height: 8),
               GestureDetector(
                 onTap: () => _handleDeleteCall(call.id),
                 child: Icon(
                   Icons.delete_outline,
-                  size: 20.w,
+                  size: 20,
                   color: Colors.grey[500],
                 ),
               ),
@@ -224,11 +223,11 @@ class _CallHistoryPageState extends State<CallHistoryPage> {
                 ? GestureDetector(
                     onTap: _handleClearAll,
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 12.w),
+                      padding: EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
                         '清空',
                         style: TextStyle(
-                          fontSize: 14.w,
+                          fontSize: 14,
                           color: Colors.blue,
                         ),
                       ),
@@ -244,14 +243,14 @@ class _CallHistoryPageState extends State<CallHistoryPage> {
                           children: [
                             Icon(
                               Icons.call_end,
-                              size: 64.w,
+                              size: 64,
                               color: Colors.grey[300],
                             ),
-                            SizedBox(height: 16.w),
+                            SizedBox(height: 16),
                             Text(
                               '暂无通话记录',
                               style: TextStyle(
-                                fontSize: 16.w,
+                                fontSize: 16,
                                 color: Colors.grey[500],
                               ),
                             ),
@@ -261,7 +260,7 @@ class _CallHistoryPageState extends State<CallHistoryPage> {
                     : ListView.separated(
                         itemCount: state.callHistoryList.length,
                         separatorBuilder: (context, index) => Divider(
-                          height: 1.w,
+                          height: 1,
                           color: Colors.grey[200],
                         ),
                         itemBuilder: (context, index) {

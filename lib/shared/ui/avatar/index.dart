@@ -20,7 +20,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/types/cache.dart';
 
@@ -45,9 +44,9 @@ class BeaverAvatar extends StatelessWidget {
       child: BeaverCachedImage(
         fileUrl: avatar,
         type: CacheType.avatar,
-        width: size.w,
-        height: size.w,
-        borderRadius: borderRadius ?? 8.w, // Default 8.w from AI 4.2 spec
+        width: size,
+        height: size,
+        borderRadius: borderRadius ?? 8, // Default 8 from AI 4.2 spec
         fit: BoxFit.cover,
       ),
     );

@@ -23,7 +23,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/core/business/notification/inbox.dart';
 import 'package:beaver/core/business/notification/moment_interaction.dart';
@@ -121,7 +120,7 @@ class _MomentMessagesPageState extends State<MomentMessagesPage> {
                   child: Text(
                     '暂无互动消息',
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: 14,
                       color: const Color(0xFFB2BEC3),
                     ),
                   ),
@@ -130,9 +129,9 @@ class _MomentMessagesPageState extends State<MomentMessagesPage> {
                   color: const Color(0xFFFF7D45),
                   onRefresh: _load,
                   child: ListView.separated(
-                    padding: EdgeInsets.all(12.w),
+                    padding: EdgeInsets.all(12),
                     itemCount: _items.length,
-                    separatorBuilder: (_, __) => SizedBox(height: 8.w),
+                    separatorBuilder: (_, __) => SizedBox(height: 8),
                     itemBuilder: (context, index) {
                       final item = _items[index];
                       return _buildItem(context, item);
@@ -152,30 +151,30 @@ class _MomentMessagesPageState extends State<MomentMessagesPage> {
     return GestureDetector(
       onTap: () => _openMoment(item),
       child: Container(
-        padding: EdgeInsets.all(12.w),
+        padding: EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12.w),
-          border: Border.all(color: const Color(0xFFEBEEF5), width: 0.5.w),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFEBEEF5), width: 0.5),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(8.w),
+              borderRadius: BorderRadius.circular(8),
               child: SizedBox(
-                width: 44.w,
-                height: 44.w,
+                width: 44,
+                height: 44,
                 child: avatar?.isNotEmpty == true
                     ? BeaverCachedImage(
                         fileUrl: avatar,
                         type: CacheType.avatar,
                         fit: BoxFit.cover,
                       )
-                    : Icon(Icons.person, color: Colors.grey[400], size: 24.w),
+                    : Icon(Icons.person, color: Colors.grey[400], size: 24),
               ),
             ),
-            SizedBox(width: 10.w),
+            SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,7 +185,7 @@ class _MomentMessagesPageState extends State<MomentMessagesPage> {
                         child: Text(
                           name,
                           style: TextStyle(
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: const Color(0xFF576B95),
                           ),
@@ -195,26 +194,26 @@ class _MomentMessagesPageState extends State<MomentMessagesPage> {
                       Text(
                         _formatTime(item.createdAt),
                         style: TextStyle(
-                          fontSize: 11.sp,
+                          fontSize: 11,
                           color: const Color(0xFFB2BEC3),
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: 4.w),
+                  SizedBox(height: 4),
                   Text(
                     item.actionText,
                     style: TextStyle(
-                      fontSize: 13.sp,
+                      fontSize: 13,
                       color: const Color(0xFF2D3436),
                     ),
                   ),
                   if (item.content != null && item.content!.isNotEmpty) ...[
-                    SizedBox(height: 4.w),
+                    SizedBox(height: 4),
                     Text(
                       item.content!,
                       style: TextStyle(
-                        fontSize: 13.sp,
+                        fontSize: 13,
                         color: const Color(0xFF636E72),
                       ),
                       maxLines: 2,
@@ -226,9 +225,9 @@ class _MomentMessagesPageState extends State<MomentMessagesPage> {
             ),
             if (!item.isRead)
               Container(
-                width: 8.w,
-                height: 8.w,
-                margin: EdgeInsets.only(left: 6.w, top: 4.w),
+                width: 8,
+                height: 8,
+                margin: EdgeInsets.only(left: 6, top: 4),
                 decoration: const BoxDecoration(
                   color: Color(0xFFFF4757),
                   shape: BoxShape.circle,

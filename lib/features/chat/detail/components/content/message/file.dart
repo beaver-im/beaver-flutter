@@ -22,7 +22,6 @@
 import 'package:beaver/theme/colors.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class FileMessage extends StatelessWidget {
   final FileMsg msg;
@@ -48,15 +47,15 @@ class FileMessage extends StatelessWidget {
                 msg.fileName ?? "未命名文件",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500, color: textColor),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: textColor),
               ),
-              SizedBox(height: 4.w),
-              Text("${msg.size ?? 0} B", style: TextStyle(fontSize: 12.sp, color: subColor)),
+              SizedBox(height: 4),
+              Text("${msg.size ?? 0} B", style: TextStyle(fontSize: 12, color: subColor)),
             ],
           ),
         ),
-        SizedBox(width: 12.w),
-        Icon(Icons.description, size: 32.w, color: const Color(0xFF2196F3)),
+        SizedBox(width: 12),
+        Icon(Icons.description, size: 32, color: const Color(0xFF2196F3)),
       ],
     );
   }

@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/common/select_friend/bloc/bloc.dart';
 import 'package:beaver/features/common/select_friend/bloc/event.dart';
 import 'package:beaver/features/common/select_friend/bloc/state.dart';
@@ -103,26 +102,26 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
   Widget _buildSearchBar() {
     return Container(
       color: Colors.white,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Container(
-        height: 40.w,
+        height: 40,
         decoration: BoxDecoration(
           color: const Color(0xFFF1F2F6),
-          borderRadius: BorderRadius.circular(6.w),
+          borderRadius: BorderRadius.circular(6),
         ),
-        padding: EdgeInsets.symmetric(horizontal: 12.w),
+        padding: EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: [
-            Icon(Icons.search, color: const Color(0xFFB2BEC3), size: 20.w),
-            SizedBox(width: 8.w),
+            Icon(Icons.search, color: const Color(0xFFB2BEC3), size: 20),
+            SizedBox(width: 8),
             Expanded(
               child: TextField(
                 controller: _searchController,
-                style: TextStyle(fontSize: 15.sp, color: const Color(0xFF2D3436)),
+                style: TextStyle(fontSize: 15, color: const Color(0xFF2D3436)),
                 decoration: InputDecoration(
                   hintText: '搜索好友',
                   hintStyle:
-                      TextStyle(fontSize: 15.sp, color: const Color(0xFFB2BEC3)),
+                      TextStyle(fontSize: 15, color: const Color(0xFFB2BEC3)),
                   border: InputBorder.none,
                   isDense: true,
                   contentPadding: EdgeInsets.zero,
@@ -132,7 +131,7 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
             if (_searchController.text.isNotEmpty)
               GestureDetector(
                 onTap: () => _searchController.clear(),
-                child: Icon(Icons.cancel, color: const Color(0xFFB2BEC3), size: 18.w),
+                child: Icon(Icons.cancel, color: const Color(0xFFB2BEC3), size: 18),
               ),
           ],
         ),
@@ -148,7 +147,7 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
       return Center(
         child: Text(
           _searchController.text.isNotEmpty ? '未搜索到好友' : '暂无好友',
-          style: TextStyle(fontSize: 14.sp, color: const Color(0xFFB2BEC3)),
+          style: TextStyle(fontSize: 14, color: const Color(0xFFB2BEC3)),
         ),
       );
     }
@@ -156,8 +155,8 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
     return ListView.separated(
       itemCount: contacts.length,
       separatorBuilder: (context, index) => Padding(
-        padding: EdgeInsets.only(left: 72.w),
-        child: Divider(height: 1.w, color: const Color(0xFFEBEEF5)),
+        padding: EdgeInsets.only(left: 72),
+        child: Divider(height: 1, color: const Color(0xFFEBEEF5)),
       ),
       itemBuilder: (context, index) {
         final contact = contacts[index];
@@ -171,14 +170,14 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
           behavior: HitTestBehavior.opaque,
           onTap: isDisabled ? null : () => _bloc.add(SelectContactEvent(contact)),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               children: [
                 Opacity(
                   opacity: isDisabled ? 0.3 : 1.0,
                   child: Container(
-                    width: 24.w,
-                    height: 24.w,
+                    width: 24,
+                    height: 24,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: isSelected
@@ -188,31 +187,31 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
                         color: isSelected
                             ? const Color(0xFFFF7D45)
                             : const Color(0xFFDFE6E9),
-                        width: 1.5.w,
+                        width: 1.5,
                       ),
                     ),
                     child: isSelected
-                        ? Icon(Icons.check, size: 16.w, color: Colors.white)
+                        ? Icon(Icons.check, size: 16, color: Colors.white)
                         : null,
                   ),
                 ),
-                SizedBox(width: 16.w),
+                SizedBox(width: 16),
                 Opacity(
                   opacity: isDisabled ? 0.5 : 1.0,
                   child: BeaverCachedImage(
                     fileUrl: contact.avatar ?? contact.fileName ?? '',
                     type: CacheType.avatar,
-                    width: 44.w,
-                    height: 44.w,
-                    borderRadius: 8.w,
+                    width: 44,
+                    height: 44,
+                    borderRadius: 8,
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     displayName,
                     style: TextStyle(
-                      fontSize: 16.sp,
+                      fontSize: 16,
                       fontWeight: FontWeight.w500,
                       color: isDisabled
                           ? const Color(0xFFB2BEC3)
@@ -226,7 +225,7 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
                   Text(
                     '不可选',
                     style: TextStyle(
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       color: const Color(0xFFB2BEC3),
                     ),
                   ),
@@ -243,11 +242,11 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
     final hasSelection = count > 0;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: const Color(0xFFF9FAFB),
         border: Border(
-          top: BorderSide(color: const Color(0xFFEBEEF5), width: 1.w),
+          top: BorderSide(color: const Color(0xFFEBEEF5), width: 1),
         ),
       ),
       child: SafeArea(
@@ -258,7 +257,7 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
             Text(
               hasSelection ? '已选择 $count 人' : '请从列表选择好友',
               style: TextStyle(
-                fontSize: 15.sp,
+                fontSize: 15,
                 fontWeight: hasSelection ? FontWeight.w600 : FontWeight.w400,
                 color: hasSelection
                     ? const Color(0xFF2D3436)
@@ -270,18 +269,18 @@ class _SelectFriendPageState extends State<SelectFriendPage> {
                   ? () => Navigator.of(context).pop(state.selectedContacts)
                   : null,
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.w),
+                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 10),
                 decoration: BoxDecoration(
                   color: hasSelection
                       ? const Color(0xFFFF7D45)
                       : const Color(0xFFFFD1BD),
-                  borderRadius: BorderRadius.circular(6.w),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   '确定${hasSelection ? ' ($count)' : ''}',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 15.sp,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

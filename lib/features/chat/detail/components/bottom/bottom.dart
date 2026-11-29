@@ -28,7 +28,6 @@ import 'package:beaver/features/chat/detail/components/bottom/panels/tool/menu.d
 import 'package:beaver/features/chat/detail/bloc/state.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChatBottom extends StatefulWidget {
   final String conversationId;
@@ -44,7 +43,7 @@ class ChatBottom extends StatefulWidget {
 }
 
 class _ChatBottomState extends State<ChatBottom> {
-  double _keyboardHeight = 280.w;
+  double _keyboardHeight = 280;
   final FocusNode _focusNode = FocusNode();
   late TextEditingController _controller;
 
@@ -111,8 +110,8 @@ class _ChatBottomState extends State<ChatBottom> {
     );
   }
   Widget _buildPanelArea() {
-    if (widget.activePanel == ComposerPanelType.none) return SizedBox(height: 4.w);
-    return Container(height: _keyboardHeight, decoration: BoxDecoration(color: const Color(0xFFF8FAFC), border: Border(top: BorderSide(color: const Color(0xFFE9EDF2), width: 1.w))), child: _resolvePanel());
+    if (widget.activePanel == ComposerPanelType.none) return SizedBox(height: 4);
+    return Container(height: _keyboardHeight, decoration: BoxDecoration(color: const Color(0xFFF8FAFC), border: Border(top: BorderSide(color: const Color(0xFFE9EDF2), width: 1))), child: _resolvePanel());
   }
   Widget _resolvePanel() {
     switch (widget.activePanel) {

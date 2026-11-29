@@ -24,7 +24,6 @@ import 'package:beaver/features/chat/detail/bloc/event.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ReplyMessageBar extends StatelessWidget {
   final MessageModel message;
@@ -42,12 +41,12 @@ class ReplyMessageBar extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.w),
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: const Color(0xFFF5F6FA),
         border: Border(
-          left: BorderSide(color: const Color(0xFF2196F3), width: 3.w),
-          bottom: BorderSide(color: const Color(0xFFE9EDF2), width: 1.w),
+          left: BorderSide(color: const Color(0xFF2196F3), width: 3),
+          bottom: BorderSide(color: const Color(0xFFE9EDF2), width: 1),
         ),
       ),
       child: Row(
@@ -58,7 +57,7 @@ class ReplyMessageBar extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               text: TextSpan(
                 style: TextStyle(
-                  fontSize: 12.sp,
+                  fontSize: 12,
                   color: const Color(0xFF909399),
                 ),
                 children: [
@@ -79,7 +78,7 @@ class ReplyMessageBar extends StatelessWidget {
                 context.read<ChatBloc>().add(const CancelReplyMessageEvent()),
             child: Icon(
               Icons.close,
-              size: 18.w,
+              size: 18,
               color: const Color(0xFF909399),
             ),
           ),

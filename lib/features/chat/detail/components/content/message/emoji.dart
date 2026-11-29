@@ -23,7 +23,6 @@ import 'dart:math';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EmojiMessage extends StatelessWidget {
   final EmojiMsg msg;
@@ -53,10 +52,10 @@ class EmojiMessage extends StatelessWidget {
     // 仅使用 BeaverCachedImage 渲染，由 fileUrl 决定内容同步
     return BeaverCachedImage(
       fileUrl: msg.fileUrl,
-      width: width.w,
-      height: height.w,
+      width: width,
+      height: height,
       fit: BoxFit.contain,
-      borderRadius: 6.w,
+      borderRadius: 6,
       enableFullscreen: false,
     );
   }

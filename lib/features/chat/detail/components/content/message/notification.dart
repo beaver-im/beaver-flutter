@@ -24,7 +24,6 @@ import 'package:beaver/store/group/group_member.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class NotificationMessage extends StatelessWidget {
   final MessageModel message;
@@ -38,20 +37,20 @@ class NotificationMessage extends StatelessWidget {
           builder: (context, groupMemberState) {
             final text = _getNotificationText(context);
             return Container(
-              width: 1.sw,
-              padding: EdgeInsets.symmetric(vertical: 8.w, horizontal: 32.w),
+              width: MediaQuery.sizeOf(context).width,
+              padding: EdgeInsets.symmetric(vertical: 8, horizontal: 32),
               alignment: Alignment.center,
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.w),
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF1F2F6), // 浅灰色背景，类似微信
-                  borderRadius: BorderRadius.circular(4.w),
+                  borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
                   text,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 12.sp,
+                    fontSize: 12,
                     color: const Color(0xFFB2BEC3), // 灰色文字
                     height: 1.4,
                   ),

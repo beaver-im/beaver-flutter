@@ -23,7 +23,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/api/auth.dart';
 import 'package:beaver/types/api/auth.dart';
@@ -180,18 +179,18 @@ class _RegisterPageState extends State<RegisterPage> {
           const DecoratedBox(decoration: _pageBackground),
       isScrollable: true,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        padding: EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
-            SizedBox(height: 16.w),
+            SizedBox(height: 16),
             _buildLogo(),
-            SizedBox(height: 24.w),
+            SizedBox(height: 24),
             _buildTitleSection(),
-            SizedBox(height: 32.w),
+            SizedBox(height: 32),
             _buildForm(),
-            SizedBox(height: 24.w),
+            SizedBox(height: 24),
             _buildBottomLinks(),
-            SizedBox(height: 20.w),
+            SizedBox(height: 20),
           ],
         ),
       ),
@@ -201,8 +200,8 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget _buildLogo() {
     return Image.asset(
       'assets/images/logo.png',
-      width: 80.w,
-      height: 80.w,
+      width: 80,
+      height: 80,
       fit: BoxFit.contain,
     );
   }
@@ -213,19 +212,19 @@ class _RegisterPageState extends State<RegisterPage> {
         Text(
           '创建账号',
           style: TextStyle(
-            fontSize: 24.w,
+            fontSize: 24,
             fontWeight: FontWeight.w700,
             color: const Color(0xFF2D3436),
             height: 1.3,
           ),
         ),
-        SizedBox(height: 8.w),
+        SizedBox(height: 8),
         Container(
-          width: 20.w,
-          height: 2.w,
+          width: 20,
+          height: 2,
           decoration: BoxDecoration(
             color: const Color(0xFFFF7D45),
-            borderRadius: BorderRadius.circular(2.w),
+            borderRadius: BorderRadius.circular(2),
           ),
         ),
       ],
@@ -244,7 +243,7 @@ class _RegisterPageState extends State<RegisterPage> {
               ? '请输入有效邮箱地址'
               : null,
         ),
-        SizedBox(height: 17.w),
+        SizedBox(height: 17),
         _buildInput(
           controller: _passwordController,
           hint: '设置密码',
@@ -255,7 +254,7 @@ class _RegisterPageState extends State<RegisterPage> {
               ? '密码长度不少于6位，且不能包含空格'
               : null,
         ),
-        SizedBox(height: 17.w),
+        SizedBox(height: 17),
         Stack(
           clipBehavior: Clip.none,
           children: [
@@ -266,28 +265,28 @@ class _RegisterPageState extends State<RegisterPage> {
               errorText: (_codeTouched && _codeController.text.trim().isEmpty)
                   ? '请输入验证码'
                   : null,
-              paddingRight: 110.w,
+              paddingRight: 110,
             ),
             Positioned(
-              right: 3.w,
-              top: 3.w,
-              bottom: 3.w,
+              right: 3,
+              top: 3,
+              bottom: 3,
               child: _buildCodeButton(),
             ),
           ],
         ),
-        SizedBox(height: 17.w),
+        SizedBox(height: 17),
         // 用户协议
         _buildAgreementSection(),
-        SizedBox(height: 24.w),
+        SizedBox(height: 24),
         // 注册按钮
         BeaverButton(
           text: '注册',
           onPressed: _handleRegister,
           loading: _isLoading,
           width: double.infinity,
-          height: 48.w,
-          borderRadius: BorderRadius.circular(14.w),
+          height: 48,
+          borderRadius: BorderRadius.circular(14),
         ),
       ],
     );
@@ -305,19 +304,19 @@ class _RegisterPageState extends State<RegisterPage> {
       clipBehavior: Clip.none,
       children: [
         Container(
-          height: 48.w,
+          height: 48,
           decoration: BoxDecoration(
             color: const Color(0xFFF9FAFB),
-            borderRadius: BorderRadius.circular(14.w),
+            borderRadius: BorderRadius.circular(14),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.05),
-                offset: Offset(0, 1.w),
-                blurRadius: 3.w,
+                offset: Offset(0, 1),
+                blurRadius: 3,
               ),
             ],
           ),
-          padding: EdgeInsets.only(left: 16.w, right: paddingRight.w),
+          padding: EdgeInsets.only(left: 16, right: paddingRight),
           alignment: Alignment.center,
           child: TextField(
             controller: controller,
@@ -326,13 +325,13 @@ class _RegisterPageState extends State<RegisterPage> {
               onChanged(v);
             },
             obscureText: obscureText,
-            style: TextStyle(fontSize: 15.sp, color: const Color(0xFF2D3436)),
+            style: TextStyle(fontSize: 15, color: const Color(0xFF2D3436)),
             decoration: InputDecoration(
               border: InputBorder.none,
               hintText: hint,
               hintStyle: TextStyle(
                 color: const Color(0xFFB2BEC3),
-                fontSize: 15.sp,
+                fontSize: 15,
               ),
               isDense: true,
               contentPadding: EdgeInsets.zero,
@@ -341,11 +340,11 @@ class _RegisterPageState extends State<RegisterPage> {
         ),
         if (errorText != null)
           Positioned(
-            bottom: -16.w,
-            left: 16.w,
+            bottom: -16,
+            left: 16,
             child: Text(
               errorText,
-              style: TextStyle(color: const Color(0xFFFF7D45), fontSize: 12.sp),
+              style: TextStyle(color: const Color(0xFFFF7D45), fontSize: 12),
             ),
           ),
       ],
@@ -358,21 +357,21 @@ class _RegisterPageState extends State<RegisterPage> {
     return GestureDetector(
       onTap: enabled ? _sendCode : null,
       child: Container(
-        constraints: BoxConstraints(minWidth: 70.w),
-        padding: EdgeInsets.symmetric(horizontal: 10.w),
+        constraints: BoxConstraints(minWidth: 70),
+        padding: EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [Color(0xFFFF7D45), Color(0xFFE86835)],
           ),
-          borderRadius: BorderRadius.circular(10.w),
+          borderRadius: BorderRadius.circular(10),
           boxShadow: enabled
               ? [
                   BoxShadow(
                     color: const Color(0xFFFF7D45).withOpacity(0.15),
-                    offset: Offset(0, 2.w),
-                    blurRadius: 8.w,
+                    offset: Offset(0, 2),
+                    blurRadius: 8,
                   ),
                 ]
               : null,
@@ -384,7 +383,7 @@ class _RegisterPageState extends State<RegisterPage> {
             _isCodeButtonDisabled ? '${_countdown}s' : '获取验证码',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 13.sp,
+              fontSize: 13,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -400,12 +399,12 @@ class _RegisterPageState extends State<RegisterPage> {
       child: Row(
         children: [
           _buildCheckbox(),
-          SizedBox(width: 10.w),
+          SizedBox(width: 10),
           Expanded(
             child: RichText(
               text: TextSpan(
                 style: TextStyle(
-                  fontSize: 12.sp,
+                  fontSize: 12,
                   color: const Color(0xFF636E72),
                 ),
                 children: [
@@ -436,19 +435,19 @@ class _RegisterPageState extends State<RegisterPage> {
 
   Widget _buildCheckbox() {
     return Container(
-      width: 18.w,
-      height: 18.w,
+      width: 18,
+      height: 18,
       decoration: BoxDecoration(
         color: _isAgreed ? const Color(0xFFFF7D45) : Colors.white,
-        borderRadius: BorderRadius.circular(5.w),
+        borderRadius: BorderRadius.circular(5),
         border: Border.all(
           color: _isAgreed ? const Color(0xFFFF7D45) : const Color(0xFFB2BEC3),
-          width: 1.w,
+          width: 1,
         ),
       ),
       child: _isAgreed
           ? Center(
-              child: Icon(Icons.check, size: 12.w, color: Colors.white),
+              child: Icon(Icons.check, size: 12, color: Colors.white),
             )
           : null,
     );
@@ -460,7 +459,7 @@ class _RegisterPageState extends State<RegisterPage> {
       children: [
         Text(
           '已有账号？',
-          style: TextStyle(color: const Color(0xFF636E72), fontSize: 14.sp),
+          style: TextStyle(color: const Color(0xFF636E72), fontSize: 14),
         ),
         GestureDetector(
           onTap: () => context.go(AppRoutes.login),
@@ -468,7 +467,7 @@ class _RegisterPageState extends State<RegisterPage> {
             '返回登录',
             style: TextStyle(
               color: const Color(0xFFFF7D45),
-              fontSize: 14.sp,
+              fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
           ),

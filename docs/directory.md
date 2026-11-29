@@ -58,6 +58,7 @@
 | 脚本 | 作用 | 危险度 |
 |---|---|---|
 | `scripts/run-dev.bat` | `fvm flutter run`，指定小米设备 `454pukytzlrkp7bm`，`ENV=dev` | 低（换设备需改 `DEVICE_ID`） |
+| `scripts/run-dev-pad.bat` | `fvm flutter run`，指定雷电模拟器 `emulator-5572`，`ENV=dev` | 低（端口随实例变化需改 `DEVICE_ID`） |
 | `scripts/run-test.bat` | 自动选设备，`ENV=test` | 低 |
 | `scripts/run-prod.bat` | 自动选设备，`ENV=prod` | 低（连生产服） |
 | `scripts/build-apk-prod.bat` | `fvm flutter build apk --release --dart-define=ENV=prod` | 中（产出 release 包） |

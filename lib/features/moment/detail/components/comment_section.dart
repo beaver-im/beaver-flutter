@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/types/api/moment.dart';
 import 'package:beaver/types/cache.dart';
@@ -71,11 +70,11 @@ class MomentCommentSection extends StatelessWidget {
   Widget build(BuildContext context) {
     if (comments.isEmpty) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: 40.w),
+        padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(
           child: Text(
             '暂无评论',
-            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF999999)),
+            style: TextStyle(fontSize: 14, color: const Color(0xFF999999)),
           ),
         ),
       );
@@ -84,9 +83,9 @@ class MomentCommentSection extends StatelessWidget {
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.symmetric(vertical: 16.w),
+      padding: EdgeInsets.symmetric(vertical: 16),
       itemCount: comments.length,
-      separatorBuilder: (_, __) => SizedBox(height: 16.w),
+      separatorBuilder: (_, __) => SizedBox(height: 16),
       itemBuilder: (context, index) {
         final root = comments[index];
         final replies = root.children ?? [];
@@ -105,17 +104,17 @@ class MomentCommentSection extends StatelessWidget {
             ),
             if (replies.isNotEmpty)
               Container(
-                margin: EdgeInsets.only(left: 44.w, top: 8.w),
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.w),
+                margin: EdgeInsets.only(left: 44, top: 8),
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF8F9FA),
-                  borderRadius: BorderRadius.circular(10.w),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(
                   children: [
                     for (final reply in replies)
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: 8.w),
+                        padding: EdgeInsets.symmetric(vertical: 8),
                         child: _buildCommentItem(
                           context,
                           contactStore,
@@ -132,11 +131,11 @@ class MomentCommentSection extends StatelessWidget {
               GestureDetector(
                 onTap: () => onLoadMoreChildren(root),
                 child: Padding(
-                  padding: EdgeInsets.only(left: 44.w, top: 6.w, bottom: 4.w),
+                  padding: EdgeInsets.only(left: 44, top: 6, bottom: 4),
                   child: Text(
                     '共 $totalCount 条回复',
                     style: TextStyle(
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       color: const Color(0xFF4678BE),
                     ),
                   ),
@@ -162,10 +161,10 @@ class MomentCommentSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(showReplyTarget ? 12.w : 18.w),
+          borderRadius: BorderRadius.circular(showReplyTarget ? 12 : 18),
           child: SizedBox(
-            width: showReplyTarget ? 24.w : 36.w,
-            height: showReplyTarget ? 24.w : 36.w,
+            width: showReplyTarget ? 24 : 36,
+            height: showReplyTarget ? 24 : 36,
             child: BeaverCachedImage(
               fileUrl: avatar,
               type: CacheType.avatar,
@@ -173,7 +172,7 @@ class MomentCommentSection extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(width: 8.w),
+        SizedBox(width: 8),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,17 +183,17 @@ class MomentCommentSection extends StatelessWidget {
                     Text(
                       name,
                       style: TextStyle(
-                        fontSize: 13.sp,
+                        fontSize: 13,
                         fontWeight: FontWeight.w500,
                         color: const Color(0xFF576B95),
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8.w),
+                      padding: EdgeInsets.symmetric(horizontal: 8),
                       child: Text(
                         '回复',
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           color: const Color(0xFF999999),
                         ),
                       ),
@@ -203,7 +202,7 @@ class MomentCommentSection extends StatelessWidget {
                       child: Text(
                         replyTargetName,
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500,
                           color: const Color(0xFF576B95),
                         ),
@@ -216,52 +215,52 @@ class MomentCommentSection extends StatelessWidget {
                 Text(
                   name,
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     fontWeight: FontWeight.w500,
                     color: const Color(0xFF576B95),
                   ),
                 ),
-              SizedBox(height: 4.w),
+              SizedBox(height: 4),
               Text(
                 comment.content,
                 style: TextStyle(
-                  fontSize: showReplyTarget ? 15.sp : 14.sp,
+                  fontSize: showReplyTarget ? 15 : 14,
                   height: 1.5,
                   color: const Color(0xFF333333),
                 ),
               ),
-              SizedBox(height: 4.w),
+              SizedBox(height: 4),
               Row(
                 children: [
                   Text(
                     _formatTime(comment.createdAt),
                     style: TextStyle(
-                      fontSize: 11.sp,
+                      fontSize: 11,
                       color: const Color(0xFF999999),
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 6.w),
+                    padding: EdgeInsets.symmetric(horizontal: 6),
                     child: Text(
                       '|',
                       style: TextStyle(
-                        fontSize: 11.sp,
+                        fontSize: 11,
                         color: const Color(0xFFCCCCCC),
                       ),
                     ),
                   ),
                   InkWell(
                     onTap: () => onReply(comment),
-                    borderRadius: BorderRadius.circular(4.w),
+                    borderRadius: BorderRadius.circular(4),
                     child: Padding(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 6.w,
-                        vertical: 4.w,
+                        horizontal: 6,
+                        vertical: 4,
                       ),
                       child: Text(
                         '回复',
                         style: TextStyle(
-                          fontSize: 11.sp,
+                          fontSize: 11,
                           color: const Color(0xFF4678BE),
                           fontWeight: FontWeight.w500,
                         ),

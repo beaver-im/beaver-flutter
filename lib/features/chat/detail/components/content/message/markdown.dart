@@ -23,7 +23,6 @@ import 'package:beaver/theme/colors.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MarkdownMessage extends StatelessWidget {
   final MarkdownMsg msg;
@@ -45,25 +44,25 @@ class MarkdownMessage extends StatelessWidget {
       data: msg.content,
       selectable: true,
       styleSheet: MarkdownStyleSheet(
-        p: TextStyle(fontSize: 16.sp, height: 1.6, color: textColor),
+        p: TextStyle(fontSize: 16, height: 1.6, color: textColor),
         h1: TextStyle(
-          fontSize: 18.sp,
+          fontSize: 18,
           fontWeight: FontWeight.bold,
           color: textColor,
         ),
         h2: TextStyle(
-          fontSize: 16.sp,
+          fontSize: 16,
           fontWeight: FontWeight.bold,
           color: textColor,
         ),
         h3: TextStyle(
-          fontSize: 14.sp,
+          fontSize: 14,
           fontWeight: FontWeight.bold,
           color: textColor,
         ),
-        listBullet: TextStyle(fontSize: 16.sp, color: textColor),
+        listBullet: TextStyle(fontSize: 16, color: textColor),
         code: TextStyle(
-          fontSize: 12.sp,
+          fontSize: 12,
           color: textColor,
           backgroundColor: isSelf
               ? Colors.white.withValues(alpha: 0.1)
@@ -73,7 +72,7 @@ class MarkdownMessage extends StatelessWidget {
           color: isSelf
               ? Colors.black.withValues(alpha: 0.2)
               : const Color(0xFFF5F5F5),
-          borderRadius: BorderRadius.circular(5.r),
+          borderRadius: BorderRadius.circular(5),
         ),
         blockquoteDecoration: BoxDecoration(
           border: Border(
@@ -81,12 +80,12 @@ class MarkdownMessage extends StatelessWidget {
               color: isSelf
                   ? Colors.white.withValues(alpha: 0.3)
                   : const Color(0xFFB2BEC3),
-              width: 3.w,
+              width: 3,
             ),
           ),
         ),
         blockquote: TextStyle(
-          fontSize: 16.sp,
+          fontSize: 16,
           height: 1.6,
           color: isSelf
               ? Colors.white.withValues(alpha: 0.85)

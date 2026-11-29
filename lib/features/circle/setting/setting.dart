@@ -36,7 +36,6 @@ import 'package:beaver/store/contact/contact.dart';
 import 'package:beaver/types/api/circle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/common/logger/index.dart';
 
@@ -346,7 +345,7 @@ class _CircleSettingPageState extends State<CircleSettingPage> {
           children: [
             Text(
               _error!,
-              style: TextStyle(fontSize: 14.sp, color: const Color(0xFF636E72)),
+              style: TextStyle(fontSize: 14, color: const Color(0xFF636E72)),
             ),
             TextButton(onPressed: _load, child: const Text('重试')),
           ],
@@ -368,7 +367,7 @@ class _CircleSettingPageState extends State<CircleSettingPage> {
     final canManage = role == 1 || role == 2;
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(12.w, 8.w, 12.w, 24.w),
+      padding: EdgeInsets.fromLTRB(12, 8, 12, 24),
       child: CircleSettingPanel(
         circleId: detail.circleId,
         name: detail.name,

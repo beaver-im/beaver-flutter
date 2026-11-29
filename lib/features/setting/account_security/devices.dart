@@ -25,7 +25,6 @@ import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:beaver/types/api/auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/common/logger/index.dart';
 
 final _logger = Logger('login-devices');
@@ -167,19 +166,19 @@ class _LoginDevicesPageState extends State<LoginDevicesPage> {
       backgroundType: 'gradient',
       backgroundHeight: 60,
       child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(16.w, 16.w, 16.w, 40.w),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               '查看并管理已登录的设备，可将其他在线设备踢下线。',
               style: TextStyle(
-                fontSize: 13.sp,
+                fontSize: 13,
                 color: const Color(0xFFB2BEC3),
                 height: 1.5,
               ),
             ),
-            SizedBox(height: 16.w),
+            SizedBox(height: 16),
             if (_isLoading)
               _buildStatusCard('加载中...')
             else if (_devices.isEmpty)
@@ -195,22 +194,22 @@ class _LoginDevicesPageState extends State<LoginDevicesPage> {
   Widget _buildStatusCard(String text) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: 48.w),
+      padding: EdgeInsets.symmetric(vertical: 48),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20.w),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
-            offset: Offset(0, 4.w),
-            blurRadius: 12.w,
+            offset: Offset(0, 4),
+            blurRadius: 12,
           ),
         ],
       ),
       alignment: Alignment.center,
       child: Text(
         text,
-        style: TextStyle(fontSize: 14.sp, color: const Color(0xFFB2BEC3)),
+        style: TextStyle(fontSize: 14, color: const Color(0xFFB2BEC3)),
       ),
     );
   }
@@ -219,12 +218,12 @@ class _LoginDevicesPageState extends State<LoginDevicesPage> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20.w),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
-            offset: Offset(0, 4.w),
-            blurRadius: 12.w,
+            offset: Offset(0, 4),
+            blurRadius: 12,
           ),
         ],
       ),
@@ -236,13 +235,13 @@ class _LoginDevicesPageState extends State<LoginDevicesPage> {
           final canKick = !isCurrent && device.isOnline;
 
           return Container(
-            padding: EdgeInsets.fromLTRB(16.w, 16.w, 16.w, 16.w),
+            padding: EdgeInsets.fromLTRB(16, 16, 16, 16),
             decoration: BoxDecoration(
               border: index < _devices.length - 1
                   ? Border(
                       bottom: BorderSide(
                         color: const Color(0xFFEBEEF5),
-                        width: 1.w,
+                        width: 1,
                       ),
                     )
                   : null,
@@ -262,37 +261,37 @@ class _LoginDevicesPageState extends State<LoginDevicesPage> {
                                   ? device.deviceName
                                   : '未知设备',
                               style: TextStyle(
-                                fontSize: 14.sp,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w500,
                                 color: const Color(0xFF2D3436),
                               ),
                             ),
                           ),
                           if (isCurrent) ...[
-                            SizedBox(width: 8.w),
+                            SizedBox(width: 8),
                             _buildTag('本机', const Color(0xFFFF7D45)),
                           ] else if (device.isOnline) ...[
-                            SizedBox(width: 8.w),
+                            SizedBox(width: 8),
                             _buildTag('在线', const Color(0xFF00B894)),
                           ],
                         ],
                       ),
                       if (_formatDeviceMeta(device).isNotEmpty) ...[
-                        SizedBox(height: 4.w),
+                        SizedBox(height: 4),
                         Text(
                           _formatDeviceMeta(device),
                           style: TextStyle(
-                            fontSize: 12.sp,
+                            fontSize: 12,
                             color: const Color(0xFFB2BEC3),
                           ),
                         ),
                       ],
                       if (device.lastLoginTime.isNotEmpty) ...[
-                        SizedBox(height: 4.w),
+                        SizedBox(height: 4),
                         Text(
                           '最近登录：${device.lastLoginTime}',
                           style: TextStyle(
-                            fontSize: 12.sp,
+                            fontSize: 12,
                             color: const Color(0xFFB2BEC3),
                           ),
                         ),
@@ -307,14 +306,14 @@ class _LoginDevicesPageState extends State<LoginDevicesPage> {
                         : () => _handleKick(device),
                     child: _kickingDeviceId == device.deviceId
                         ? SizedBox(
-                            width: 16.w,
-                            height: 16.w,
+                            width: 16,
+                            height: 16,
                             child: const CircularProgressIndicator(strokeWidth: 2),
                           )
                         : Text(
                             '踢下线',
                             style: TextStyle(
-                              fontSize: 13.sp,
+                              fontSize: 13,
                               color: const Color(0xFFFF7D45),
                             ),
                           ),
@@ -329,14 +328,14 @@ class _LoginDevicesPageState extends State<LoginDevicesPage> {
 
   Widget _buildTag(String text, Color color) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.w),
+      padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(4.w),
+        borderRadius: BorderRadius.circular(4),
       ),
       child: Text(
         text,
-        style: TextStyle(fontSize: 11.sp, color: color),
+        style: TextStyle(fontSize: 11, color: color),
       ),
     );
   }

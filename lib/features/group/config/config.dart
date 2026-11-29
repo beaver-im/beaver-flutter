@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/group/config/bloc/bloc.dart';
 import 'package:beaver/features/group/config/bloc/event.dart';
 import 'package:beaver/features/group/config/bloc/state.dart';
@@ -87,22 +86,22 @@ class _GroupConfigPageState extends State<GroupConfigPage> {
                 showBack: true,
                 isScrollable: true,
                 child: Container(
-                  padding: EdgeInsets.all(24.w),
+                  padding: EdgeInsets.all(24),
                   child: Column(
                     children: [
                       if (groupInfo != null)
                         Container(
-                          margin: EdgeInsets.only(bottom: 24.w),
+                          margin: EdgeInsets.only(bottom: 24),
                           child: Row(
                             children: [
                               BeaverCachedImage(
                                 fileUrl: groupInfo.fileName,
                                 type: CacheType.avatar,
-                                width: 64.w,
-                                height: 64.w,
-                                borderRadius: 32.w,
+                                width: 64,
+                                height: 64,
+                                borderRadius: 32,
                               ),
-                              SizedBox(width: 16.w),
+                              SizedBox(width: 16),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,16 +109,16 @@ class _GroupConfigPageState extends State<GroupConfigPage> {
                                     Text(
                                       groupInfo.title,
                                       style: TextStyle(
-                                        fontSize: 18.w,
+                                        fontSize: 18,
                                         fontWeight: FontWeight.w600,
                                         color: const Color(0xFF2D3436),
                                       ),
                                     ),
-                                    SizedBox(height: 4.w),
+                                    SizedBox(height: 4),
                                     Text(
                                       '${groupInfo.memberCount}人',
                                       style: TextStyle(
-                                        fontSize: 14.w,
+                                        fontSize: 14,
                                         color: const Color(0xFFB2BEC3),
                                       ),
                                     ),
@@ -130,16 +129,16 @@ class _GroupConfigPageState extends State<GroupConfigPage> {
                           ),
                         ),
                       Container(
-                        margin: EdgeInsets.only(bottom: 24.w),
-                        padding: EdgeInsets.all(20.w),
+                        margin: EdgeInsets.only(bottom: 24),
+                        padding: EdgeInsets.all(20),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(16.w),
+                          borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.08),
-                              offset: Offset(0, 4.w),
-                              blurRadius: 12.w,
+                              offset: Offset(0, 4),
+                              blurRadius: 12,
                             ),
                           ],
                         ),
@@ -151,28 +150,28 @@ class _GroupConfigPageState extends State<GroupConfigPage> {
                               children: [
                                 Row(
                                   children: [
-                                    Icon(Icons.group, size: 20.w, color: const Color(0xFFFF7D45)),
-                                    SizedBox(width: 8.w),
+                                    Icon(Icons.group, size: 20, color: const Color(0xFFFF7D45)),
+                                    SizedBox(width: 8),
                                     Text(
                                       '群成员',
-                                      style: TextStyle(fontSize: 16.w, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436)),
+                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436)),
                                     ),
                                   ],
                                 ),
                                 Text(
                                   '${state.groupMembers.length}人',
-                                  style: TextStyle(fontSize: 14.w, color: const Color(0xFFFF7D45)),
+                                  style: TextStyle(fontSize: 14, color: const Color(0xFFFF7D45)),
                                 ),
                               ],
                             ),
-                            SizedBox(height: 16.w),
+                            SizedBox(height: 16),
                             GridView.builder(
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
                               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 5,
-                                crossAxisSpacing: 12.w,
-                                mainAxisSpacing: 12.w,
+                                crossAxisSpacing: 12,
+                                mainAxisSpacing: 12,
                                 childAspectRatio: 1,
                               ),
                               itemCount: displayMembers.length + (state.isAdmin ? 2 : 0),
@@ -190,14 +189,14 @@ class _GroupConfigPageState extends State<GroupConfigPage> {
                         ),
                       ),
                       _buildMenuItem('群聊名称', state.groupName, onTap: () => _groupConfigBloc.add(OpenNameModalEvent())),
-                      SizedBox(height: 48.w),
+                      SizedBox(height: 48),
                       GestureDetector(
                         onTap: () => _groupConfigBloc.add(ExitGroupEvent()),
                         child: Container(
-                          height: 48.w,
-                          decoration: BoxDecoration(color: const Color(0xFFF44336), borderRadius: BorderRadius.circular(24.w)),
+                          height: 48,
+                          decoration: BoxDecoration(color: const Color(0xFFF44336), borderRadius: BorderRadius.circular(24)),
                           alignment: Alignment.center,
-                          child: Text('退出群聊', style: TextStyle(fontSize: 16.w, color: Colors.white, fontWeight: FontWeight.w600)),
+                          child: Text('退出群聊', style: TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.w600)),
                         ),
                       ),
                     ],
@@ -216,17 +215,17 @@ class _GroupConfigPageState extends State<GroupConfigPage> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.w),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16.w)),
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(title, style: TextStyle(fontSize: 16.w, color: const Color(0xFF2D3436))),
+            Text(title, style: TextStyle(fontSize: 16, color: const Color(0xFF2D3436))),
             Row(
               children: [
-                Text(value, style: TextStyle(fontSize: 14.w, color: const Color(0xFF636E72))),
-                SizedBox(width: 8.w),
-                Icon(Icons.arrow_forward_ios, size: 16.w, color: const Color(0xFFB2BEC3)),
+                Text(value, style: TextStyle(fontSize: 14, color: const Color(0xFF636E72))),
+                SizedBox(width: 8),
+                Icon(Icons.arrow_forward_ios, size: 16, color: const Color(0xFFB2BEC3)),
               ],
             ),
           ],
@@ -241,12 +240,12 @@ class _GroupConfigPageState extends State<GroupConfigPage> {
         BeaverCachedImage(
           fileUrl: member.fileName,
           type: CacheType.avatar,
-          width: 48.w,
-          height: 48.w,
-          borderRadius: 24.w,
+          width: 48,
+          height: 48,
+          borderRadius: 24,
         ),
-        SizedBox(height: 4.w),
-        Text(member.nickname, style: TextStyle(fontSize: 10.w, color: const Color(0xFF2D3436)), maxLines: 1, overflow: TextOverflow.ellipsis),
+        SizedBox(height: 4),
+        Text(member.nickname, style: TextStyle(fontSize: 10, color: const Color(0xFF2D3436)), maxLines: 1, overflow: TextOverflow.ellipsis),
       ],
     );
   }
@@ -255,14 +254,14 @@ class _GroupConfigPageState extends State<GroupConfigPage> {
     return Column(
       children: [
         Container(
-          width: 48.w,
-          height: 48.w,
-          decoration: BoxDecoration(color: bgColor, borderRadius: BorderRadius.circular(24.w)),
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(color: bgColor, borderRadius: BorderRadius.circular(24)),
           alignment: Alignment.center,
-          child: Icon(icon, size: 24.w, color: iconColor),
+          child: Icon(icon, size: 24, color: iconColor),
         ),
-        SizedBox(height: 4.w),
-        Text(label, style: TextStyle(fontSize: 10.w, color: const Color(0xFF2D3436))),
+        SizedBox(height: 4),
+        Text(label, style: TextStyle(fontSize: 10, color: const Color(0xFF2D3436))),
       ],
     );
   }
@@ -272,23 +271,23 @@ class _GroupConfigPageState extends State<GroupConfigPage> {
       color: Colors.black.withOpacity(0.5),
       alignment: Alignment.center,
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 40.w),
-        padding: EdgeInsets.all(24.w),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16.w)),
+        margin: EdgeInsets.symmetric(horizontal: 40),
+        padding: EdgeInsets.all(24),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('修改群名称', style: TextStyle(fontSize: 18.w, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
-            SizedBox(height: 24.w),
+            Text('修改群名称', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
+            SizedBox(height: 24),
             TextField(
               controller: _nameController,
               maxLength: 20,
               decoration: InputDecoration(
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.w)),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                 hintText: '请输入群名称',
               ),
             ),
-            SizedBox(height: 24.w),
+            SizedBox(height: 24),
             Row(
               children: [
                 Expanded(child: TextButton(onPressed: () => _groupConfigBloc.add(CloseNameModalEvent()), child: const Text('取消'))),

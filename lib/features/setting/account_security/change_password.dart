@@ -28,7 +28,6 @@ import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:beaver/types/api/auth.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/common/logger/index.dart';
 
@@ -145,19 +144,19 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       backgroundType: 'gradient',
       backgroundHeight: 60,
       child: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(16.w, 16.w, 16.w, 40.w),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               '为保障账号安全，修改密码前需验证当前密码。',
               style: TextStyle(
-                fontSize: 13.sp,
+                fontSize: 13,
                 color: const Color(0xFFB2BEC3),
                 height: 1.5,
               ),
             ),
-            SizedBox(height: 20.w),
+            SizedBox(height: 20),
             _buildCard([
               _buildPasswordField(
                 label: '当前密码',
@@ -187,7 +186,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 showBorder: false,
               ),
             ]),
-            SizedBox(height: 32.w),
+            SizedBox(height: 32),
             BeaverButton(
               text: '确认修改',
               width: double.infinity,
@@ -204,12 +203,12 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20.w),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
-            offset: Offset(0, 4.w),
-            blurRadius: 12.w,
+            offset: Offset(0, 4),
+            blurRadius: 12,
           ),
         ],
       ),
@@ -239,13 +238,13 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     }
 
     return Container(
-      padding: EdgeInsets.fromLTRB(16.w, 14.w, 16.w, 10.w),
+      padding: EdgeInsets.fromLTRB(16, 14, 16, 10),
       decoration: BoxDecoration(
         border: showBorder
             ? Border(
                 bottom: BorderSide(
                   color: const Color(0xFFEBEEF5),
-                  width: 1.w,
+                  width: 1,
                 ),
               )
             : null,
@@ -256,7 +255,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           Text(
             label,
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 13,
               color: const Color(0xFFB2BEC3),
             ),
           ),
@@ -269,13 +268,13 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
               border: InputBorder.none,
               hintText: '请输入$label',
               hintStyle: TextStyle(
-                fontSize: 15.sp,
+                fontSize: 15,
                 color: const Color(0xFFDFE6E9),
               ),
               suffixIcon: IconButton(
                 icon: Icon(
                   obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                  size: 20.sp,
+                  size: 20,
                   color: const Color(0xFFB2BEC3),
                 ),
                 onPressed: onToggle,
@@ -283,7 +282,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
               errorText: errorText,
             ),
             style: TextStyle(
-              fontSize: 15.sp,
+              fontSize: 15,
               color: const Color(0xFF2D3436),
             ),
           ),

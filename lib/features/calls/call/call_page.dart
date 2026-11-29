@@ -22,7 +22,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:beaver/features/calls/call/bloc/bloc.dart';
 import 'package:beaver/features/calls/call/bloc/event.dart';
@@ -234,7 +233,7 @@ class _CallPageState extends State<CallPage> {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.w),
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -242,7 +241,7 @@ class _CallPageState extends State<CallPage> {
                       icon: Icon(
                         Icons.picture_in_picture_alt,
                         color: Colors.white,
-                        size: 28.w,
+                        size: 28,
                       ),
                       onPressed: () => _pipService.enterPiPMode(),
                     ),
@@ -251,23 +250,23 @@ class _CallPageState extends State<CallPage> {
                       icon: Icon(
                         Icons.person_add_alt_1,
                         color: Colors.white,
-                        size: 24.w,
+                        size: 24,
                       ),
                       onPressed: _handleAddParticipant,
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 40.w),
+              SizedBox(height: 40),
               Text(
                 otherParticipant.name,
                 style: TextStyle(
-                  fontSize: 28.sp,
+                  fontSize: 28,
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: 12.w),
+              SizedBox(height: 12),
               const Text(
                 '正在语音通话...',
                 style: TextStyle(color: Colors.white60, fontSize: 14),
@@ -276,11 +275,11 @@ class _CallPageState extends State<CallPage> {
               const Spacer(),
 
               Container(
-                width: 140.w,
-                height: 140.w,
+                width: 140,
+                height: 140,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white12, width: 2.w),
+                  border: Border.all(color: Colors.white12, width: 2),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.3),
@@ -291,9 +290,9 @@ class _CallPageState extends State<CallPage> {
                 ),
                 child: BeaverCachedImage(
                   fileUrl: otherParticipant.avatarUrl,
-                  width: 140.w,
-                  height: 140.w,
-                  borderRadius: 70.w,
+                  width: 140,
+                  height: 140,
+                  borderRadius: 70,
                   type: CacheType.avatar,
                 ),
               ),
@@ -310,7 +309,7 @@ class _CallPageState extends State<CallPage> {
 
   Widget _buildAudioControls(CallPageState state) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 60.w),
+      padding: EdgeInsets.only(bottom: 60),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
@@ -325,7 +324,7 @@ class _CallPageState extends State<CallPage> {
             icon: Icons.call_end,
             label: '',
             color: Colors.redAccent,
-            size: 72.w,
+            size: 72,
           ),
           _buildCallButton(
             onTap: _handleToggleSpeaker,
@@ -364,9 +363,9 @@ class _CallPageState extends State<CallPage> {
                   child: Center(
                     child: BeaverCachedImage(
                       fileUrl: remoteParticipant?.avatarUrl,
-                      width: 100.w,
-                      height: 100.w,
-                      borderRadius: 50.w,
+                      width: 100,
+                      height: 100,
+                      borderRadius: 50,
                       type: CacheType.avatar,
                     ),
                   ),
@@ -375,16 +374,16 @@ class _CallPageState extends State<CallPage> {
 
         if (state.isLocalVideoSmall)
           Positioned(
-            top: 60.w,
-            right: 20.w,
+            top: 60,
+            right: 20,
             child: GestureDetector(
               onTap: _handleSwitchVideoView,
               child: Container(
-                width: 110.w,
-                height: 160.w,
+                width: 110,
+                height: 160,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12.w),
-                  border: Border.all(color: Colors.white24, width: 1.w),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.white24, width: 1),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.5),
@@ -404,14 +403,14 @@ class _CallPageState extends State<CallPage> {
           right: 0,
           child: SafeArea(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.w),
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   GestureDetector(
                     onTap: () => _pipService.enterPiPMode(),
                     child: Container(
-                      padding: EdgeInsets.all(8.w),
+                      padding: EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.black.withOpacity(0.2),
@@ -419,7 +418,7 @@ class _CallPageState extends State<CallPage> {
                       child: Icon(
                         Icons.picture_in_picture_alt,
                         color: Colors.white,
-                        size: 24.w,
+                        size: 24,
                       ),
                     ),
                   ),
@@ -427,7 +426,7 @@ class _CallPageState extends State<CallPage> {
                   GestureDetector(
                     onTap: _handleAddParticipant,
                     child: Container(
-                      padding: EdgeInsets.all(8.w),
+                      padding: EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.black.withOpacity(0.2),
@@ -435,7 +434,7 @@ class _CallPageState extends State<CallPage> {
                       child: Icon(
                         Icons.person_add_alt_1,
                         color: Colors.white,
-                        size: 24.w,
+                        size: 24,
                       ),
                     ),
                   ),
@@ -461,7 +460,7 @@ class _CallPageState extends State<CallPage> {
           right: 0,
           child: SafeArea(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.w),
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               child: Row(
                 children: [
                   GestureDetector(
@@ -469,15 +468,15 @@ class _CallPageState extends State<CallPage> {
                     child: Icon(
                       Icons.picture_in_picture_alt,
                       color: Colors.white,
-                      size: 28.w,
+                      size: 28,
                     ),
                   ),
-                  SizedBox(width: 10.w),
+                  SizedBox(width: 10),
                   Text(
                     '群视频通话 (${participants.length}人)',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 16.sp,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -490,13 +489,13 @@ class _CallPageState extends State<CallPage> {
         ),
 
         Padding(
-          padding: EdgeInsets.only(top: 80.w, bottom: 200.w),
+          padding: EdgeInsets.only(top: 80, bottom: 200),
           child: GridView.builder(
-            padding: EdgeInsets.symmetric(horizontal: 8.w),
+            padding: EdgeInsets.symmetric(horizontal: 8),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: participants.length <= 4 ? 2 : 3,
-              mainAxisSpacing: 8.w,
-              crossAxisSpacing: 8.w,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
               childAspectRatio: 1.0,
             ),
             itemCount: participants.length + 1,
@@ -525,7 +524,7 @@ class _CallPageState extends State<CallPage> {
           child: Column(
             children: [
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.w),
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                 child: Row(
                   children: [
                     GestureDetector(
@@ -533,23 +532,23 @@ class _CallPageState extends State<CallPage> {
                       child: Icon(
                         Icons.picture_in_picture_alt,
                         color: Colors.white,
-                        size: 28.w,
+                        size: 28,
                       ),
                     ),
                     const Spacer(),
                     _buildCallDurationInfo(),
                     const Spacer(),
-                    SizedBox(width: 32.w),
+                    SizedBox(width: 32),
                   ],
                 ),
               ),
               Expanded(
                 child: GridView.builder(
-                  padding: EdgeInsets.all(24.w),
+                  padding: EdgeInsets.all(24),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 4,
-                    mainAxisSpacing: 24.w,
-                    crossAxisSpacing: 20.w,
+                    mainAxisSpacing: 24,
+                    crossAxisSpacing: 20,
                     childAspectRatio: 0.8,
                   ),
                   itemCount: participants.length + 1,
@@ -560,19 +559,19 @@ class _CallPageState extends State<CallPage> {
                         children: [
                           BeaverCachedImage(
                             fileUrl: p.avatarUrl,
-                            width: 60.w,
-                            height: 60.w,
-                            borderRadius: 12.w,
+                            width: 60,
+                            height: 60,
+                            borderRadius: 12,
                             type: CacheType.avatar,
                           ),
-                          SizedBox(height: 8.w),
+                          SizedBox(height: 8),
                           Text(
                             p.name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: Colors.white70,
-                              fontSize: 11.sp,
+                              fontSize: 11,
                             ),
                           ),
                         ],
@@ -597,20 +596,20 @@ class _CallPageState extends State<CallPage> {
       child: Column(
         children: [
           Container(
-            width: isAudio ? 60.w : double.infinity,
-            height: isAudio ? 60.w : double.infinity,
+            width: isAudio ? 60 : double.infinity,
+            height: isAudio ? 60 : double.infinity,
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.05),
-              borderRadius: BorderRadius.circular(isAudio ? 12.w : 8.w),
-              border: Border.all(color: Colors.white12, width: 1.w),
+              borderRadius: BorderRadius.circular(isAudio ? 12 : 8),
+              border: Border.all(color: Colors.white12, width: 1),
             ),
-            child: Icon(Icons.add, color: Colors.white38, size: 30.w),
+            child: Icon(Icons.add, color: Colors.white38, size: 30),
           ),
           if (isAudio) ...[
-            SizedBox(height: 8.w),
+            SizedBox(height: 8),
             Text(
               '添加',
-              style: TextStyle(color: Colors.white38, fontSize: 11.sp),
+              style: TextStyle(color: Colors.white38, fontSize: 11),
             ),
           ],
         ],
@@ -646,7 +645,7 @@ class _CallPageState extends State<CallPage> {
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFF2C2C2E),
-        borderRadius: BorderRadius.circular(8.w),
+        borderRadius: BorderRadius.circular(8),
       ),
       clipBehavior: Clip.antiAlias,
       child: Stack(
@@ -657,32 +656,32 @@ class _CallPageState extends State<CallPage> {
             Center(
               child: BeaverCachedImage(
                 fileUrl: p.avatarUrl,
-                width: 60.w,
-                height: 60.w,
-                borderRadius: 30.w,
+                width: 60,
+                height: 60,
+                borderRadius: 30,
                 type: CacheType.avatar,
               ),
             ),
           Positioned(
-            bottom: 8.w,
-            left: 8.w,
+            bottom: 8,
+            left: 8,
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.w),
+              padding: EdgeInsets.symmetric(horizontal: 4, vertical: 2),
               decoration: BoxDecoration(
                 color: Colors.black38,
-                borderRadius: BorderRadius.circular(2.w),
+                borderRadius: BorderRadius.circular(2),
               ),
               child: Text(
                 p.name + (isLocal ? ' (我)' : ''),
-                style: TextStyle(color: Colors.white, fontSize: 10.sp),
+                style: TextStyle(color: Colors.white, fontSize: 10),
               ),
             ),
           ),
           if (isLocal ? state.isMuted : p.isMuted)
             Positioned(
-              top: 8.w,
-              right: 8.w,
-              child: Icon(Icons.mic_off, color: Colors.redAccent, size: 14.w),
+              top: 8,
+              right: 8,
+              child: Icon(Icons.mic_off, color: Colors.redAccent, size: 14),
             ),
         ],
       ),
@@ -695,7 +694,7 @@ class _CallPageState extends State<CallPage> {
       left: 0,
       right: 0,
       child: Container(
-        padding: EdgeInsets.only(bottom: 40.w, top: 40.w),
+        padding: EdgeInsets.only(bottom: 40, top: 40),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.bottomCenter,
@@ -727,13 +726,13 @@ class _CallPageState extends State<CallPage> {
                 ),
               ],
             ),
-            SizedBox(height: 40.w),
+            SizedBox(height: 40),
             _buildCallButton(
               onTap: _handleEndCall,
               icon: Icons.call_end,
               label: '',
               color: Colors.redAccent,
-              size: 72.w,
+              size: 72,
             ),
           ],
         ),
@@ -745,7 +744,7 @@ class _CallPageState extends State<CallPage> {
     return Text(
       _formatDuration(_callDuration),
       style: TextStyle(
-        fontSize: 16.sp,
+        fontSize: 16,
         color: Colors.white,
         fontWeight: FontWeight.w500,
         fontFamily: 'monospace',
@@ -761,7 +760,7 @@ class _CallPageState extends State<CallPage> {
     double? size,
     bool isActive = false,
   }) {
-    final buttonSize = size ?? 64.w;
+    final buttonSize = size ?? 64;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -782,10 +781,10 @@ class _CallPageState extends State<CallPage> {
           ),
         ),
         if (label.isNotEmpty) ...[
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           Text(
             label,
-            style: TextStyle(color: Colors.white70, fontSize: 13.sp),
+            style: TextStyle(color: Colors.white70, fontSize: 13),
           ),
         ],
       ],
@@ -808,9 +807,9 @@ class _CallPageState extends State<CallPage> {
               child: BeaverCachedImage(
                 fileUrl: localParticipant?.avatarUrl,
                 type: CacheType.avatar,
-                width: 60.w,
-                height: 60.w,
-                borderRadius: 30.w,
+                width: 60,
+                height: 60,
+                borderRadius: 30,
               ),
             ),
         ],
@@ -826,7 +825,7 @@ class _CallPageState extends State<CallPage> {
           child: Icon(
             state.callType == CallType.video ? Icons.videocam : Icons.call,
             color: Colors.white24,
-            size: 40.w,
+            size: 40,
           ),
         ),
       );
@@ -853,9 +852,9 @@ class _CallPageState extends State<CallPage> {
       child: Center(
         child: BeaverCachedImage(
           fileUrl: otherParticipant.avatarUrl,
-          width: 60.w,
-          height: 60.w,
-          borderRadius: 30.w,
+          width: 60,
+          height: 60,
+          borderRadius: 30,
           type: CacheType.avatar,
         ),
       ),

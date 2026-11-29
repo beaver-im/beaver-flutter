@@ -21,7 +21,6 @@
 
 import 'package:beaver/store/ai/ai.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AiTextMessage extends StatelessWidget {
   final AiMessage message;
@@ -32,7 +31,7 @@ class AiTextMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     return SelectableText(
       message.content,
-      style: TextStyle(fontSize: 15.sp, height: 1.55, color: const Color(0xFF2D3436)),
+      style: TextStyle(fontSize: 15, height: 1.55, color: const Color(0xFF2D3436)),
     );
   }
 }

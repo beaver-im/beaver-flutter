@@ -40,11 +40,13 @@ import 'package:beaver/store/group/group_member.dart';
 import 'package:beaver/store/group/group_join_request.dart';
 import 'package:beaver/store/friend/friend_verify.dart';
 import 'package:beaver/store/ai/ai.dart';
+import 'package:beaver/store/workspace/workspace.dart';
 
 /// 全局 Store 依赖配置
 void configureStoreDependencies(GetIt getIt) {
   // App 状态与生命周期
   getIt.registerLazySingleton<AppStore>(() => AppStore());
+  getIt.registerLazySingleton<WorkspaceNavStore>(() => WorkspaceNavStore());
 
   // 各业务分模块 Store (单例)
   getIt.registerLazySingleton<UserStore>(() => UserStore());

@@ -28,7 +28,6 @@ import 'package:beaver/shared/utils/emoji.dart';
 import 'package:beaver/store/emoji/emoji.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class EmojiGrid extends StatelessWidget {
@@ -57,11 +56,11 @@ class EmojiGrid extends StatelessWidget {
         }
 
         return GridView.builder(
-          padding: EdgeInsets.all(12.w),
+          padding: EdgeInsets.all(12),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 4,
-            mainAxisSpacing: 16.w,
-            crossAxisSpacing: 16.w,
+            mainAxisSpacing: 16,
+            crossAxisSpacing: 16,
           ),
           itemCount: emojis.length,
           itemBuilder: (context, index) {
@@ -108,11 +107,11 @@ class EmojiGrid extends StatelessWidget {
 
   Widget _buildDefaultGrid() {
     return GridView.builder(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(12),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 7,
-        mainAxisSpacing: 10.w,
-        crossAxisSpacing: 10.w,
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
       ),
       itemCount: defaultEmojiList.length,
       itemBuilder: (context, index) {
@@ -136,7 +135,7 @@ class EmojiGrid extends StatelessWidget {
             }
           },
           child: Center(
-            child: Image.asset(emoji.path, width: 32.w, height: 32.w),
+            child: Image.asset(emoji.path, width: 32, height: 32),
           ),
         );
       },

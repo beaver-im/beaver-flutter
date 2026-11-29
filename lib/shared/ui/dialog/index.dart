@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BeaverDialog extends StatelessWidget {
   final String title;
@@ -88,16 +87,16 @@ class BeaverDialog extends StatelessWidget {
                 child: GestureDetector(
                   onTap: () {},
                   child: Container(
-                    width: 280.w,
-                    padding: EdgeInsets.all(24.w),
+                    width: 280,
+                    padding: EdgeInsets.all(24),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(20.w),
+                      borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.12),
-                          blurRadius: 24.w,
-                          offset: Offset(0, 4.w),
+                          blurRadius: 24,
+                          offset: Offset(0, 4),
                         ),
                       ],
                     ),
@@ -107,16 +106,16 @@ class BeaverDialog extends StatelessWidget {
                       Text(
                         title,
                         style: TextStyle(
-                          fontSize: 18.sp,
+                          fontSize: 18,
                           fontWeight: FontWeight.w500,
                           color: const Color(0xFF2D3436),
                           decoration: TextDecoration.none,
                         ),
                       ),
-                      SizedBox(height: 16.w),
+                      SizedBox(height: 16),
                       if (child != null)
                         Padding(
-                          padding: EdgeInsets.only(bottom: 24.w),
+                          padding: EdgeInsets.only(bottom: 24),
                           child: Material(
                             color: Colors.transparent,
                             child: child!,
@@ -124,7 +123,7 @@ class BeaverDialog extends StatelessWidget {
                         )
                       else if (content != null)
                         Padding(
-                          padding: EdgeInsets.only(bottom: 24.w),
+                          padding: EdgeInsets.only(bottom: 24),
                           child: Material(
                             color: Colors.transparent,
                             child: content!,
@@ -132,12 +131,12 @@ class BeaverDialog extends StatelessWidget {
                         )
                       else if (contentText != null)
                         Padding(
-                          padding: EdgeInsets.only(bottom: 24.w),
+                          padding: EdgeInsets.only(bottom: 24),
                           child: Text(
                             contentText!,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               color: const Color(0xFF636E72),
                               height: 1.5,
                               decoration: TextDecoration.none,
@@ -151,17 +150,17 @@ class BeaverDialog extends StatelessWidget {
                               child: GestureDetector(
                                 onTap: onCancel,
                                 child: Container(
-                                  height: 40.w,
-                                  margin: EdgeInsets.only(right: 12.w),
+                                  height: 40,
+                                  margin: EdgeInsets.only(right: 12),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFF9FAFB),
-                                    borderRadius: BorderRadius.circular(12.w),
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
                                   alignment: Alignment.center,
                                   child: Text(
                                     cancelText,
                                     style: TextStyle(
-                                      fontSize: 14.sp,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                       color: const Color(0xFF636E72),
                                       decoration: TextDecoration.none,
@@ -174,7 +173,7 @@ class BeaverDialog extends StatelessWidget {
                             child: GestureDetector(
                               onTap: onConfirm,
                               child: Container(
-                                height: 40.w,
+                                height: 40,
                                 decoration: BoxDecoration(
                                   color: confirmColor,
                                   gradient: confirmColor != null
@@ -188,13 +187,13 @@ class BeaverDialog extends StatelessWidget {
                                               Color(0xFFE86835),
                                             ],
                                           )),
-                                  borderRadius: BorderRadius.circular(12.w),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                                 alignment: Alignment.center,
                                 child: Text(
                                   confirmText,
                                   style: TextStyle(
-                                    fontSize: 14.sp,
+                                    fontSize: 14,
                                     fontWeight: FontWeight.w500,
                                     color: Colors.white,
                                     decoration: TextDecoration.none,

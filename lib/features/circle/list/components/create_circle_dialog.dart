@@ -23,7 +23,6 @@ import 'dart:io';
 
 import 'package:beaver/shared/ui/dialog/index.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -97,20 +96,20 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
           Text(
             '圈子头像',
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 13,
               fontWeight: FontWeight.w500,
               color: const Color(0xFF2D3436),
             ),
           ),
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           GestureDetector(
             onTap: _pickAvatar,
             child: Container(
-              width: 72.w,
-              height: 72.w,
+              width: 72,
+              height: 72,
               decoration: BoxDecoration(
                 color: const Color(0xFFF9FAFB),
-                borderRadius: BorderRadius.circular(12.w),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: const Color(0xFFD8DEE6),
                   style: BorderStyle.solid,
@@ -120,8 +119,8 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
               child: _avatarPath != null
                   ? Image.file(
                       File(_avatarPath!),
-                      width: 72.w,
-                      height: 72.w,
+                      width: 72,
+                      height: 72,
                       fit: BoxFit.cover,
                     )
                   : Column(
@@ -129,18 +128,18 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
                       children: [
                         SvgPicture.asset(
                           'assets/icons/common/add.svg',
-                          width: 16.w,
-                          height: 16.w,
+                          width: 16,
+                          height: 16,
                           colorFilter: const ColorFilter.mode(
                             Color(0xFF636E72),
                             BlendMode.srcIn,
                           ),
                         ),
-                        SizedBox(height: 4.w),
+                        SizedBox(height: 4),
                         Text(
                           '上传头像',
                           style: TextStyle(
-                            fontSize: 11.sp,
+                            fontSize: 11,
                             color: const Color(0xFF636E72),
                           ),
                         ),
@@ -148,21 +147,21 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
                     ),
             ),
           ),
-          SizedBox(height: 16.w),
+          SizedBox(height: 16),
           Text(
             '圈子名称',
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 13,
               fontWeight: FontWeight.w500,
               color: const Color(0xFF2D3436),
             ),
           ),
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.w),
+            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
               color: const Color(0xFFF9FAFB),
-              borderRadius: BorderRadius.circular(12.w),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: const Color(0xFFEBEEF5)),
             ),
             child: TextField(
@@ -170,7 +169,7 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
               maxLength: 32,
               enabled: !widget.submitting,
               style: TextStyle(
-                fontSize: 14.sp,
+                fontSize: 14,
                 color: const Color(0xFF2D3436),
               ),
               decoration: const InputDecoration(
@@ -186,31 +185,31 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
           ),
           if (_avatarPath == null)
             Padding(
-              padding: EdgeInsets.only(top: 8.w),
+              padding: EdgeInsets.only(top: 8),
               child: Text(
                 '头像可选，创建后可随时修改',
                 style: TextStyle(
-                  fontSize: 11.sp,
+                  fontSize: 11,
                   color: const Color(0xFFB2BEC3),
                 ),
               ),
             ),
           if (widget.submitting)
             Padding(
-              padding: EdgeInsets.only(top: 12.w),
+              padding: EdgeInsets.only(top: 12),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SizedBox(
-                    width: 16.w,
-                    height: 16.w,
+                    width: 16,
+                    height: 16,
                     child: const CircularProgressIndicator(strokeWidth: 2),
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: 8),
                   Text(
                     '创建中...',
                     style: TextStyle(
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       color: const Color(0xFF636E72),
                     ),
                   ),

@@ -31,7 +31,6 @@ import 'package:beaver/theme/colors.dart';
 import 'package:beaver/types/api/circle.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// 通用名片消息：消息体只带 cardType + id，点击打开预览弹窗。
 class CardMessage extends StatefulWidget {
@@ -179,14 +178,14 @@ class _CardMessageState extends State<CardMessage> {
       child: Opacity(
         opacity: expired ? 0.55 : 1,
         child: SizedBox(
-          width: 220.w,
+          width: 220,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
                   BeaverAvatar(avatar: _avatar, size: 44),
-                  SizedBox(width: 10.w),
+                  SizedBox(width: 10),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,12 +195,12 @@ class _CardMessageState extends State<CardMessage> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 15.sp,
+                            fontSize: 15,
                             fontWeight: FontWeight.w600,
                             color: titleColor,
                           ),
                         ),
-                        SizedBox(height: 4.w),
+                        SizedBox(height: 4),
                         Text(
                           expired
                               ? '名片已过期'
@@ -210,19 +209,19 @@ class _CardMessageState extends State<CardMessage> {
                                   : widget.msg.typeLabel),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 12.sp, color: subColor),
+                          style: TextStyle(fontSize: 12, color: subColor),
                         ),
                       ],
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 10.w),
-              Divider(height: 1.w, color: Colors.black.withValues(alpha: 0.06)),
-              SizedBox(height: 8.w),
+              SizedBox(height: 10),
+              Divider(height: 1, color: Colors.black.withValues(alpha: 0.06)),
+              SizedBox(height: 8),
               Text(
                 widget.msg.typeLabel,
-                style: TextStyle(fontSize: 11.sp, color: subColor),
+                style: TextStyle(fontSize: 11, color: subColor),
               ),
             ],
           ),

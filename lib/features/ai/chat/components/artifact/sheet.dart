@@ -22,7 +22,6 @@
 import 'package:beaver/features/ai/types/chat.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 Future<void> showAiArtifactSheet(BuildContext context, AiArtifact artifact) {
@@ -30,7 +29,7 @@ Future<void> showAiArtifactSheet(BuildContext context, AiArtifact artifact) {
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.white,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16.r))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
     builder: (ctx) {
       final height = MediaQuery.sizeOf(ctx).height * 0.85;
       return SafeArea(
@@ -40,13 +39,13 @@ Future<void> showAiArtifactSheet(BuildContext context, AiArtifact artifact) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: EdgeInsets.fromLTRB(16.w, 12.h, 8.w, 8.h),
+                padding: EdgeInsets.fromLTRB(16, 12, 8, 8),
                 child: Row(
                   children: [
                     Expanded(
                       child: Text(
                         artifact.name,
-                        style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                       ),
                     ),
                     IconButton(onPressed: () => Navigator.pop(ctx), icon: const Icon(Icons.close)),
@@ -63,7 +62,7 @@ Future<void> showAiArtifactSheet(BuildContext context, AiArtifact artifact) {
                     : Markdown(
                         data: artifact.content.isNotEmpty ? artifact.content : '（无预览内容）',
                         selectable: true,
-                        padding: EdgeInsets.all(16.w),
+                        padding: EdgeInsets.all(16),
                       ),
               ),
             ],

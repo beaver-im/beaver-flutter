@@ -23,7 +23,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ota_update/ota_update.dart';
 import 'package:beaver/router/routes.dart';
@@ -125,17 +124,17 @@ class _UpdatePromptDialog extends StatelessWidget {
           Text(
             '最新版本：v${latest.version ?? ''}',
             style: TextStyle(
-              fontSize: 14.sp,
+              fontSize: 14,
               color: const Color(0xFF636E72),
               height: 1.5,
             ),
           ),
           if (notes.isNotEmpty) ...[
-            SizedBox(height: 12.w),
+            SizedBox(height: 12),
             Text(
               notes,
               style: TextStyle(
-                fontSize: 13.sp,
+                fontSize: 13,
                 color: const Color(0xFF636E72),
                 height: 1.5,
               ),

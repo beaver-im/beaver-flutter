@@ -25,7 +25,6 @@ import 'package:beaver/theme/colors.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AudioMessage extends StatelessWidget {
   final AudioFileMsg msg;
@@ -56,10 +55,10 @@ class AudioMessage extends StatelessWidget {
             children: [
               Icon(
                 isPlaying ? Icons.pause_circle_outline : Icons.volume_up,
-                size: 18.w,
+                size: 18,
                 color: color,
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: 8),
               Flexible(
                 child: Text(
                   msg.fileName ?? '音频文件',

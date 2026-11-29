@@ -22,7 +22,6 @@
 import 'package:beaver/store/ai/ai.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AiMarkdownMessage extends StatelessWidget {
   final AiMessage message;
@@ -37,18 +36,18 @@ class AiMarkdownMessage extends StatelessWidget {
       data: data,
       selectable: true,
       styleSheet: MarkdownStyleSheet(
-        p: TextStyle(fontSize: 15.sp, height: 1.55, color: textColor),
-        h1: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: textColor),
-        h2: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: textColor),
-        h3: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600, color: textColor),
-        listBullet: TextStyle(fontSize: 15.sp, color: textColor),
-        code: TextStyle(fontSize: 12.sp, color: textColor, backgroundColor: const Color(0xFFF0F0F0)),
+        p: TextStyle(fontSize: 15, height: 1.55, color: textColor),
+        h1: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: textColor),
+        h2: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textColor),
+        h3: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: textColor),
+        listBullet: TextStyle(fontSize: 15, color: textColor),
+        code: TextStyle(fontSize: 12, color: textColor, backgroundColor: const Color(0xFFF0F0F0)),
         codeblockDecoration: BoxDecoration(
           color: const Color(0xFFF5F5F5),
-          borderRadius: BorderRadius.circular(6.r),
+          borderRadius: BorderRadius.circular(6),
         ),
         blockquoteDecoration: BoxDecoration(
-          border: Border(left: BorderSide(color: const Color(0xFFFF7D45), width: 3.w)),
+          border: Border(left: BorderSide(color: const Color(0xFFFF7D45), width: 3)),
         ),
         a: TextStyle(color: const Color(0xFFFF7D45), decoration: TextDecoration.underline),
       ),

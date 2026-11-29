@@ -22,7 +22,6 @@
 import 'package:beaver/theme/colors.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CallMessage extends StatelessWidget {
   final MessageModel message;
@@ -38,13 +37,13 @@ class CallMessage extends StatelessWidget {
       children: [
         Icon(
           Icons.call,
-          size: 18.w,
+          size: 18,
           color: color,
         ),
-        SizedBox(width: 8.w),
+        SizedBox(width: 8),
         Text(
           message.content,
-          style: TextStyle(fontSize: 14.sp, color: color),
+          style: TextStyle(fontSize: 14, color: color),
         ),
       ],
     );

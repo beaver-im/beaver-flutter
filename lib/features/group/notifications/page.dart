@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/features/group/notifications/bloc/bloc.dart';
 import 'package:beaver/features/group/notifications/bloc/event.dart';
@@ -80,7 +79,7 @@ class GroupNotificationsView extends StatelessWidget {
 
   Widget _buildNotificationList(BuildContext context, List<GroupNotification> notifications) {
     return ListView.builder(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(12),
       itemCount: notifications.length,
       itemBuilder: (context, index) {
         return _buildNotificationItem(context, notifications[index]);
@@ -90,16 +89,16 @@ class GroupNotificationsView extends StatelessWidget {
 
   Widget _buildNotificationItem(BuildContext context, GroupNotification notification) {
     return Container(
-      margin: EdgeInsets.only(bottom: 12.w),
-      padding: EdgeInsets.all(12.w),
+      margin: EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10.w,
-            offset: Offset(0, 2.w),
+            blurRadius: 10,
+            offset: Offset(0, 2),
           ),
         ],
       ),
@@ -116,35 +115,35 @@ class GroupNotificationsView extends StatelessWidget {
               BeaverCachedImage(
                 fileUrl: notification.groupAvatar,
                 type: CacheType.avatar,
-                width: 48.w,
-                height: 48.w,
-                borderRadius: 12.w,
+                width: 48,
+                height: 48,
+                borderRadius: 12,
               ),
               Positioned(
                 right: 0,
                 bottom: 0,
                 child: Container(
-                  width: 20.w,
-                  height: 20.w,
+                  width: 20,
+                  height: 20,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 1.w),
+                    border: Border.all(color: Colors.white, width: 1),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10.w),
+                    borderRadius: BorderRadius.circular(10),
                     child: BeaverCachedImage(
                       fileUrl: notification.applicantAvatar,
                       type: CacheType.avatar,
-                      width: 18.w,
-                      height: 18.w,
+                      width: 18,
+                      height: 18,
                     ),
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 12),
           Flexible(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,17 +151,17 @@ class GroupNotificationsView extends StatelessWidget {
                 Text(
                   notification.groupName,
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: const Color(0xFF2D3436),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: 4.w),
+                SizedBox(height: 4),
                 RichText(
                   text: TextSpan(
-                    style: TextStyle(fontSize: 12.sp, color: const Color(0xFF636E72)),
+                    style: TextStyle(fontSize: 12, color: const Color(0xFF636E72)),
                     children: [
                       TextSpan(
                         text: notification.applicantNickname,
@@ -173,18 +172,18 @@ class GroupNotificationsView extends StatelessWidget {
                   ),
                 ),
                 if (notification.message?.isNotEmpty == true) ...[
-                  SizedBox(height: 2.w),
+                  SizedBox(height: 2),
                   Text(
                     '留言: ${notification.message}',
-                    style: TextStyle(fontSize: 11.sp, color: const Color(0xFFB2BEC3)),
+                    style: TextStyle(fontSize: 11, color: const Color(0xFFB2BEC3)),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
-                SizedBox(height: 4.w),
+                SizedBox(height: 4),
                 Text(
                   notification.createdAt,
-                  style: TextStyle(fontSize: 11.sp, color: const Color(0xFFB2BEC3)),
+                  style: TextStyle(fontSize: 11, color: const Color(0xFFB2BEC3)),
                 ),
               ],
             ),
@@ -193,7 +192,7 @@ class GroupNotificationsView extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 12),
           _buildActions(context, notification),
         ],
       ),
@@ -214,7 +213,7 @@ class GroupNotificationsView extends StatelessWidget {
             isPrimary: true,
             onTap: () => context.read<GroupNotificationsBloc>().add(AcceptGroupRequestEvent(notification.id)),
           ),
-          SizedBox(width: 6.w),
+          SizedBox(width: 6),
           _buildActionButton(
             text: '拒绝',
             isPrimary: false,
@@ -235,19 +234,19 @@ class GroupNotificationsView extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.w),
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           gradient: isPrimary
               ? const LinearGradient(colors: [Color(0xFFFF7D45), Color(0xFFE86835)])
               : null,
           color: isPrimary ? null : Colors.white.withValues(alpha: 0.8),
-          borderRadius: BorderRadius.circular(12.w),
+          borderRadius: BorderRadius.circular(12),
           border: isPrimary ? null : Border.all(color: const Color(0xFFEBEEF5)),
         ),
         child: Text(
           text,
           style: TextStyle(
-            fontSize: 11.sp,
+            fontSize: 11,
             fontWeight: FontWeight.w600,
             color: isPrimary ? Colors.white : const Color(0xFF636E72),
           ),
@@ -272,15 +271,15 @@ class GroupNotificationsView extends StatelessWidget {
     }
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.w),
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 11.sp,
+          fontSize: 11,
           fontWeight: FontWeight.w500,
           color: color,
         ),
@@ -294,23 +293,23 @@ class GroupNotificationsView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            width: 120.w,
-            height: 120.w,
+            width: 120,
+            height: 120,
             decoration: const BoxDecoration(
               color: Colors.white,
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.notifications_none_rounded,
-              size: 60.w,
+              size: 60,
               color: const Color(0xFFB2BEC3),
             ),
           ),
-          SizedBox(height: 32.w),
+          SizedBox(height: 32),
           Text(
             '暂无群通知',
             style: TextStyle(
-              fontSize: 16.sp,
+              fontSize: 16,
               fontWeight: FontWeight.w600,
               color: const Color(0xFF2D3436),
             ),

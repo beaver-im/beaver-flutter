@@ -21,7 +21,6 @@
 
 import 'package:beaver/features/ai/types/chat.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AiToolMessage extends StatefulWidget {
   final List<AiToolStep> tools;
@@ -71,14 +70,14 @@ class _AiToolMessageState extends State<AiToolMessage> {
       children: [
         InkWell(
           onTap: () => setState(() => _open = !_open),
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(8),
           child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 4.h),
+            padding: EdgeInsets.symmetric(vertical: 4),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(_title, style: TextStyle(fontSize: 12.sp, color: const Color(0xFF636E72))),
-                Icon(_open ? Icons.expand_less : Icons.expand_more, size: 18.sp, color: const Color(0xFF636E72)),
+                Text(_title, style: TextStyle(fontSize: 12, color: const Color(0xFF636E72))),
+                Icon(_open ? Icons.expand_less : Icons.expand_more, size: 18, color: const Color(0xFF636E72)),
               ],
             ),
           ),
@@ -87,11 +86,11 @@ class _AiToolMessageState extends State<AiToolMessage> {
           ...widget.tools.map((tool) {
             return Container(
               width: double.infinity,
-              margin: EdgeInsets.only(bottom: 6.h),
-              padding: EdgeInsets.all(10.w),
+              margin: EdgeInsets.only(bottom: 6),
+              padding: EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: const Color(0xFFF9FAFB),
-                borderRadius: BorderRadius.circular(8.r),
+                borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: const Color(0xFFEBEEF5)),
               ),
               child: Column(
@@ -100,17 +99,17 @@ class _AiToolMessageState extends State<AiToolMessage> {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(tool.label, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.w500)),
+                        child: Text(tool.label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
                       ),
-                      Text(_statusText(tool.status), style: TextStyle(fontSize: 12.sp, color: const Color(0xFF636E72))),
+                      Text(_statusText(tool.status), style: TextStyle(fontSize: 12, color: const Color(0xFF636E72))),
                     ],
                   ),
                   if (_detailOf(tool).isNotEmpty)
                     Padding(
-                      padding: EdgeInsets.only(top: 4.h),
+                      padding: EdgeInsets.only(top: 4),
                       child: Text(
                         _detailOf(tool),
-                        style: TextStyle(fontSize: 12.sp, color: const Color(0xFF636E72), height: 1.4),
+                        style: TextStyle(fontSize: 12, color: const Color(0xFF636E72), height: 1.4),
                       ),
                     ),
                 ],

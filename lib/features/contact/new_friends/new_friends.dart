@@ -21,7 +21,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:beaver/features/contact/new_friends/bloc/bloc.dart';
 import 'package:beaver/features/contact/new_friends/bloc/event.dart';
@@ -87,7 +86,7 @@ class NewFriendsView extends StatelessWidget {
         border: Border(
           bottom: BorderSide(
             color: const Color(0xFFEBEEF5),
-            width: 1.w,
+            width: 1,
           ),
         ),
       ),
@@ -122,13 +121,13 @@ class NewFriendsView extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 52.w, // 104rpx / 2
+          height: 52, // 104rpx / 2
           alignment: Alignment.center,
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(
                 color: isActive ? const Color(0xFFFF7D45) : Colors.transparent,
-                width: 3.w,
+                width: 3,
               ),
             ),
           ),
@@ -138,25 +137,25 @@ class NewFriendsView extends StatelessWidget {
               Text(
                 title,
                 style: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
                   color: isActive ? const Color(0xFFFF7D45) : const Color(0xFF636E72),
                 ),
               ),
               if (badgeCount > 0) ...[
-                SizedBox(width: 8.w),
+                SizedBox(width: 8),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.w),
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Color(0xFFFF5252), Color(0xFFE53935)],
                     ),
-                    borderRadius: BorderRadius.circular(10.w),
+                    borderRadius: BorderRadius.circular(10),
                     boxShadow: [
                       BoxShadow(
                         color: const Color(0xFFFF5252).withValues(alpha: 0.3),
-                        blurRadius: 8.w,
-                        offset: Offset(0, 2.w),
+                        blurRadius: 8,
+                        offset: Offset(0, 2),
                       ),
                     ],
                   ),
@@ -164,7 +163,7 @@ class NewFriendsView extends StatelessWidget {
                     '$badgeCount',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -179,7 +178,7 @@ class NewFriendsView extends StatelessWidget {
 
   Widget _buildRequestList(BuildContext context, List<FriendRequest> requests) {
     return ListView.builder(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(12),
       itemCount: requests.length,
       itemBuilder: (context, index) {
         final request = requests[index];
@@ -190,16 +189,16 @@ class NewFriendsView extends StatelessWidget {
 
   Widget _buildRequestItem(BuildContext context, FriendRequest request) {
     return Container(
-      margin: EdgeInsets.only(bottom: 12.w),
-      padding: EdgeInsets.all(12.w),
+      margin: EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10.w,
-            offset: Offset(0, 2.w),
+            blurRadius: 10,
+            offset: Offset(0, 2),
           ),
         ],
       ),
@@ -208,11 +207,11 @@ class NewFriendsView extends StatelessWidget {
           BeaverCachedImage(
             fileUrl: request.fileName,
             type: CacheType.avatar,
-            width: 48.w,
-            height: 48.w,
-            borderRadius: 12.w,
+            width: 48,
+            height: 48,
+            borderRadius: 12,
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -223,7 +222,7 @@ class NewFriendsView extends StatelessWidget {
                       child: Text(
                         request.nickname,
                         style: TextStyle(
-                          fontSize: 14.sp,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF2D3436),
                         ),
@@ -232,17 +231,17 @@ class NewFriendsView extends StatelessWidget {
                       ),
                     ),
                     if (request.source.isNotEmpty) ...[
-                      SizedBox(width: 8.w),
+                      SizedBox(width: 8),
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.w),
+                        padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
                           color: const Color(0xFFFF7D45).withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8.w),
+                          borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           _getSourceText(request.source),
                           style: TextStyle(
-                            fontSize: 11.sp,
+                            fontSize: 11,
                             color: const Color(0xFFFF7D45),
                           ),
                         ),
@@ -250,28 +249,28 @@ class NewFriendsView extends StatelessWidget {
                     ],
                   ],
                 ),
-                SizedBox(height: 4.w),
+                SizedBox(height: 4),
                 Text(
                   request.message ?? '请求加为好友',
                   style: TextStyle(
-                    fontSize: 12.sp,
+                    fontSize: 12,
                     color: const Color(0xFF636E72),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: 3.w),
+                SizedBox(height: 3),
                 Text(
                   request.createdAt,
                   style: TextStyle(
-                    fontSize: 11.sp,
+                    fontSize: 11,
                     color: const Color(0xFFB2BEC3),
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 12),
           _buildActions(context, request),
         ],
       ),
@@ -288,7 +287,7 @@ class NewFriendsView extends StatelessWidget {
               isPrimary: true,
               onTap: () => context.read<NewFriendsBloc>().add(AcceptRequestEvent(request.id)),
             ),
-            SizedBox(width: 6.w),
+            SizedBox(width: 6),
             _buildActionButton(
               text: '拒绝',
               isPrimary: false,
@@ -312,20 +311,20 @@ class NewFriendsView extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.w),
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           gradient: isPrimary
               ? const LinearGradient(colors: [Color(0xFFFF7D45), Color(0xFFE86835)])
               : null,
           color: isPrimary ? null : Colors.white.withValues(alpha: 0.8),
-          borderRadius: BorderRadius.circular(12.w),
+          borderRadius: BorderRadius.circular(12),
           border: isPrimary ? null : Border.all(color: const Color(0xFFEBEEF5)),
           boxShadow: isPrimary
               ? [
                   BoxShadow(
                     color: const Color(0xFFFF7D45).withValues(alpha: 0.25),
-                    blurRadius: 4.w,
-                    offset: Offset(0, 1.w),
+                    blurRadius: 4,
+                    offset: Offset(0, 1),
                   )
                 ]
               : null,
@@ -333,7 +332,7 @@ class NewFriendsView extends StatelessWidget {
         child: Text(
           text,
           style: TextStyle(
-            fontSize: 11.sp,
+            fontSize: 11,
             fontWeight: FontWeight.w600,
             color: isPrimary ? Colors.white : const Color(0xFF636E72),
           ),
@@ -366,20 +365,20 @@ class NewFriendsView extends StatelessWidget {
     }
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.w),
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SvgPicture.asset(icon, width: 14.w, height: 14.w),
-          SizedBox(width: 4.w),
+          SvgPicture.asset(icon, width: 14, height: 14),
+          SizedBox(width: 4),
           Text(
             text,
             style: TextStyle(
-              fontSize: 11.sp,
+              fontSize: 11,
               fontWeight: FontWeight.w500,
               color: color,
             ),
@@ -395,44 +394,44 @@ class NewFriendsView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            width: 120.w,
-            height: 120.w,
+            width: 120,
+            height: 120,
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.8),
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 30.w,
-                  offset: Offset(0, 8.w),
+                  blurRadius: 30,
+                  offset: Offset(0, 8),
                 ),
               ],
             ),
             child: Center(
               child: SvgPicture.asset(
                 'assets/icons/new-friend/empty-friends.svg',
-                width: 60.w,
-                height: 60.w,
+                width: 60,
+                height: 60,
               ),
             ),
           ),
-          SizedBox(height: 32.w),
+          SizedBox(height: 32),
           Text(
             '暂无${activeTab == 'received' ? '收到' : '发出'}的好友申请',
             style: TextStyle(
-              fontSize: 16.sp,
+              fontSize: 16,
               fontWeight: FontWeight.w600,
               color: const Color(0xFF2D3436),
             ),
           ),
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 32.w),
+            padding: EdgeInsets.symmetric(horizontal: 32),
             child: Text(
               activeTab == 'received' ? '当有人申请加你为好友时，会在这里显示' : '你发出的好友申请会在这里显示状态',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 13.sp,
+                fontSize: 13,
                 color: const Color(0xFF636E72),
                 height: 1.5,
               ),

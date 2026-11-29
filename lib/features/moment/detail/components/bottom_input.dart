@@ -20,7 +20,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MomentBottomInput extends StatefulWidget {
   final bool isLiked;
@@ -103,7 +102,7 @@ class _MomentBottomInputState extends State<MomentBottomInput> {
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(
-          top: BorderSide(color: const Color(0xFFE5E5E5), width: 0.5.w),
+          top: BorderSide(color: const Color(0xFFE5E5E5), width: 0.5),
         ),
       ),
       child: SafeArea(
@@ -115,45 +114,45 @@ class _MomentBottomInputState extends State<MomentBottomInput> {
 
   Widget _buildQuickActions() {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 12.w),
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
       child: Row(
         children: [
           Expanded(
             child: GestureDetector(
               onTap: _openInput,
               child: Container(
-                height: 44.w,
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                height: 44,
+                padding: EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(6.w),
+                  borderRadius: BorderRadius.circular(6),
                   border: Border.all(color: const Color(0xFFEBEEF5)),
                 ),
                 alignment: Alignment.centerLeft,
                 child: Text(
                   widget.replyPlaceholder,
                   style: TextStyle(
-                    fontSize: 13.sp,
+                    fontSize: 13,
                     color: const Color(0xFF636E72),
                   ),
                 ),
               ),
             ),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 8),
           GestureDetector(
             onTap: widget.onQuickLike,
             child: Container(
-              padding: EdgeInsets.all(8.w),
+              padding: EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: widget.isLiked
                     ? const Color(0xFFFFE6D9)
                     : Colors.transparent,
-                borderRadius: BorderRadius.circular(6.w),
+                borderRadius: BorderRadius.circular(6),
               ),
               child: Icon(
                 widget.isLiked ? Icons.favorite : Icons.favorite_border,
-                size: 28.w,
+                size: 28,
                 color: widget.isLiked
                     ? const Color(0xFFFF4757)
                     : const Color(0xFF636E72),
@@ -167,9 +166,9 @@ class _MomentBottomInputState extends State<MomentBottomInput> {
 
   Widget _buildExpandedInput() {
     return Container(
-      margin: EdgeInsets.all(10.w),
+      margin: EdgeInsets.all(10),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10.w),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: const Color(0xFFE86835)),
       ),
       child: Column(
@@ -183,17 +182,17 @@ class _MomentBottomInputState extends State<MomentBottomInput> {
             decoration: InputDecoration(
               hintText: widget.replyPlaceholder,
               hintStyle: TextStyle(
-                fontSize: 14.sp,
+                fontSize: 14,
                 color: const Color(0xFFB2BEC3),
               ),
               border: InputBorder.none,
-              contentPadding: EdgeInsets.all(12.w),
+              contentPadding: EdgeInsets.all(12),
             ),
             onChanged: (_) => setState(() {}),
             onSubmitted: (_) => _send(),
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(10.w, 0, 10.w, 10.w),
+            padding: EdgeInsets.fromLTRB(10, 0, 10, 10),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
@@ -201,8 +200,8 @@ class _MomentBottomInputState extends State<MomentBottomInput> {
                   onTap: _controller.text.trim().isEmpty ? null : _send,
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 8.w,
+                      horizontal: 16,
+                      vertical: 8,
                     ),
                     decoration: BoxDecoration(
                       gradient: _controller.text.trim().isEmpty
@@ -213,12 +212,12 @@ class _MomentBottomInputState extends State<MomentBottomInput> {
                       color: _controller.text.trim().isEmpty
                           ? const Color(0xFFCCCCCC)
                           : null,
-                      borderRadius: BorderRadius.circular(6.w),
+                      borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
                       '发送',
                       style: TextStyle(
-                        fontSize: 13.sp,
+                        fontSize: 13,
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
                       ),

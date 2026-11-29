@@ -20,7 +20,6 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/shared/ui/dialog/index.dart';
 
 class GenderDialog extends StatefulWidget {
@@ -61,9 +60,9 @@ class _GenderDialogState extends State<GenderDialog> {
       child: Column(
         children: [
           _buildItem('男', 1),
-          SizedBox(height: 12.w),
+          SizedBox(height: 12),
           _buildItem('女', 2),
-          SizedBox(height: 12.w),
+          SizedBox(height: 12),
         ],
       ),
     );
@@ -75,13 +74,13 @@ class _GenderDialogState extends State<GenderDialog> {
       onTap: () => setState(() => _gender = value),
       behavior: HitTestBehavior.opaque,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: active ? const Color(0xFFFFF7F2) : const Color(0xFFF9FAFB),
-          borderRadius: BorderRadius.circular(12.w),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: active ? const Color(0xFFFF7D45) : Colors.transparent,
-            width: 1.w,
+            width: 1,
           ),
         ),
         child: Row(
@@ -90,26 +89,26 @@ class _GenderDialogState extends State<GenderDialog> {
             Text(
               label,
               style: TextStyle(
-                fontSize: 14.sp,
+                fontSize: 14,
                 fontWeight: active ? FontWeight.w500 : FontWeight.w400,
                 color: active ? const Color(0xFFFF7D45) : const Color(0xFF2D3436),
               ),
             ),
             Container(
-              width: 18.w,
-              height: 18.w,
+              width: 18,
+              height: 18,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: active ? const Color(0xFFFF7D45) : const Color(0xFFDCDFE6),
-                  width: 1.5.w,
+                  width: 1.5,
                 ),
               ),
               alignment: Alignment.center,
               child: active 
                 ? Container(
-                    width: 10.w,
-                    height: 10.w,
+                    width: 10,
+                    height: 10,
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
                       color: Color(0xFFFF7D45),

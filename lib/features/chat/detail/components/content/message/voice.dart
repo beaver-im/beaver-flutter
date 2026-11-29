@@ -26,7 +26,6 @@ import 'package:beaver/theme/colors.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class VoiceMessage extends StatelessWidget {
@@ -45,7 +44,7 @@ class VoiceMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     final fileUrl = msg.fileUrl;
     final durationSec = _resolveDuration(msg.duration);
-    final bubbleWidth = (80 + durationSec * 6).clamp(80, 200).toDouble().w;
+    final bubbleWidth = (80 + durationSec * 6).clamp(80, 200).toDouble();
     final playbackId = messageId.isNotEmpty
         ? messageId
         : (fileUrl.isEmpty ? '' : 'voice-url:$fileUrl');
@@ -79,12 +78,12 @@ class VoiceMessage extends StatelessWidget {
                       children: [
                         if (!isSelf) ...[
                           _VoiceWaveIcon(isSelf: isSelf, isPlaying: isPlaying),
-                          SizedBox(width: 8.w),
+                          SizedBox(width: 8),
                         ],
                         Text(
                           '$durationSec"',
                           style: TextStyle(
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             color: isSelf
                                 ? AppColors.chatBubbleSelfText
                                 : AppColors.chatBubbleOtherText,
@@ -93,20 +92,20 @@ class VoiceMessage extends StatelessWidget {
                           ),
                         ),
                         if (isSelf) ...[
-                          SizedBox(width: 8.w),
+                          SizedBox(width: 8),
                           _VoiceWaveIcon(isSelf: isSelf, isPlaying: isPlaying),
                         ],
                       ],
                     ),
                     if (!isSelf && !hasPlayed)
                       Positioned(
-                        left: bubbleWidth + 10.w,
+                        left: bubbleWidth + 10,
                         top: 0,
                         bottom: 0,
                         child: Center(
                           child: Container(
-                            width: 8.w,
-                            height: 8.w,
+                            width: 8,
+                            height: 8,
                             decoration: const BoxDecoration(
                               color: Color(0xFFE75E58),
                               shape: BoxShape.circle,
@@ -184,7 +183,7 @@ class _VoiceWaveIconState extends State<_VoiceWaveIcon>
   @override
   Widget build(BuildContext context) {
     final theme = widget.isSelf ? 'light' : 'dark';
-    final size = 18.w;
+    final size = 18.0;
 
     return SizedBox(
       width: size,
