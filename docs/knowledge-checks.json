@@ -46,7 +46,11 @@
     "docs/11-decisions/README.md",
     "docs/11-decisions/0001-按-userId-分库.md",
     "docs/11-decisions/0002-日志-text-中文与结构化-data.md",
-    "docs/11-decisions/template.md"
+    "docs/11-decisions/template.md",
+    "docs/12-多端适配/README.md",
+    "docs/12-多端适配/01-窗口形态与断点.md",
+    "docs/12-多端适配/02-工作区导航与状态.md",
+    "docs/12-多端适配/03-页面复用与验证.md"
   ],
   "chapters": [
     "01-architecture",
@@ -59,7 +63,8 @@
     "08-logging",
     "09-build",
     "10-workflow",
-    "11-decisions"
+    "11-decisions",
+    "12-多端适配"
   ],
   "tocExempt": [
     "docs/11-decisions/template.md"
@@ -115,6 +120,7 @@
     "docs/08-logging",
     "docs/09-build",
     "docs/10-workflow",
-    "docs/11-decisions"
+    "docs/11-decisions",
+    "docs/12-多端适配"
   ]
 }

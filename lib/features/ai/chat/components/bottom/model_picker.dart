@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -23,7 +23,6 @@ import 'package:beaver/store/ai/ai.dart';
 import 'package:beaver/types/api/agent.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// 输入框旁的当前模型 chip。点击弹出底部选择器（官方 + 自定义，选中打勾）。
 class AiModelChip extends StatelessWidget {
@@ -51,27 +50,27 @@ class AiModelChip extends StatelessWidget {
     final label = context.watch<AiStore>().selectedModelLabel;
     return Material(
       color: const Color(0xFFF2F3F7),
-      borderRadius: BorderRadius.circular(14.r),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(14),
         onTap: () => _open(context),
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.psychology_outlined, size: 15.r, color: const Color(0xFF6B7280)),
-              SizedBox(width: 4.w),
+              Icon(Icons.psychology_outlined, size: 15, color: const Color(0xFF6B7280)),
+              SizedBox(width: 4),
               ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 140.w),
+                constraints: BoxConstraints(maxWidth: 140),
                 child: Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12.sp, color: const Color(0xFF2D3436)),
+                  style: TextStyle(fontSize: 12, color: const Color(0xFF2D3436)),
                 ),
               ),
-              Icon(Icons.expand_more, size: 16.r, color: const Color(0xFF6B7280)),
+              Icon(Icons.expand_more, size: 16, color: const Color(0xFF6B7280)),
             ],
           ),
         ),
@@ -93,12 +92,12 @@ class _AiModelSheet extends StatelessWidget {
 
   Widget _groupTitle(String text) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 6.h),
+      padding: EdgeInsets.fromLTRB(20, 16, 20, 6),
       child: Align(
         alignment: Alignment.centerLeft,
         child: Text(
           text,
-          style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600, color: const Color(0xFF9AA0A6)),
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: const Color(0xFF9AA0A6)),
         ),
       ),
     );
@@ -109,9 +108,9 @@ class _AiModelSheet extends StatelessWidget {
     return ListTile(
       title: Text(
         item.name.isNotEmpty ? item.name : item.modelId,
-        style: TextStyle(fontSize: 14.sp, color: const Color(0xFF2D3436)),
+        style: TextStyle(fontSize: 14, color: const Color(0xFF2D3436)),
       ),
-      subtitle: item.provider.isNotEmpty ? Text(item.provider, style: TextStyle(fontSize: 11.sp, color: const Color(0xFF9AA0A6))) : null,
+      subtitle: item.provider.isNotEmpty ? Text(item.provider, style: TextStyle(fontSize: 11, color: const Color(0xFF9AA0A6))) : null,
       trailing: selected ? const Icon(Icons.check, color: Color(0xFFFF7D45)) : null,
       onTap: () => _pick(context, item),
     );
@@ -127,13 +126,13 @@ class _AiModelSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: EdgeInsets.fromLTRB(20.w, 16.h, 12.w, 4.h),
+            padding: EdgeInsets.fromLTRB(20, 16, 12, 4),
             child: Row(
               children: [
                 Expanded(
                   child: Text(
                     '选择模型',
-                    style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436)),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436)),
                   ),
                 ),
                 IconButton(onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.close)),
@@ -142,9 +141,9 @@ class _AiModelSheet extends StatelessWidget {
           ),
           if (state.models.isEmpty)
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 32.h),
+              padding: EdgeInsets.symmetric(vertical: 32),
               child: Center(
-                child: Text('暂无可用模型', style: TextStyle(fontSize: 13.sp, color: const Color(0xFF9AA0A6))),
+                child: Text('暂无可用模型', style: TextStyle(fontSize: 13, color: const Color(0xFF9AA0A6))),
               ),
             ),
           Flexible(

@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -23,8 +23,6 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart' show FlutterError, FlutterErrorDetails;
-import 'package:flutter/services.dart' show DeviceOrientation, SystemChrome;
 import 'package:beaver/app/app.dart';
 import 'package:beaver/core/database/database.dart';
 import 'package:beaver/common/websocket/ws_connection_manager.dart';
@@ -44,8 +42,8 @@ void main() async {
   runZonedGuarded<void>(() async {
     WidgetsFlutterBinding.ensureInitialized();
 
-    // 手机锁竖屏；平板（最短边 >= 600dp）允许横竖屏
-    await _configureOrientation();
+    // 方向控制由 app.dart 的 _OrientationGuard 在 widget 树内按
+    // MediaQuery 逻辑尺寸（Window Size Class）动态判定，此处不再读物理像素。
 
     // 1. 初始化日志
     await Logger.init();
@@ -125,24 +123,5 @@ void main() async {
     },
   });
 });
-}
-
-/// 手机锁定竖屏；平板（最短边 >= 600dp，Android sw600dp / iPad 标准）允许四个方向。
-Future<void> _configureOrientation() async {
-  final view = PlatformDispatcher.instance.views.first;
-  final size = view.physicalSize;
-  final shortestSide = size.width < size.height ? size.width : size.height;
-  final isTablet = shortestSide / view.devicePixelRatio >= 600;
-
-  await SystemChrome.setPreferredOrientations(
-    isTablet
-        ? const [
-            DeviceOrientation.portraitUp,
-            DeviceOrientation.portraitDown,
-            DeviceOrientation.landscapeLeft,
-            DeviceOrientation.landscapeRight,
-          ]
-        : const [DeviceOrientation.portraitUp],
-  );
 }
 

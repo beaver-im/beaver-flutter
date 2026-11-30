@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -23,7 +23,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/api/auth.dart';
 import 'package:beaver/types/api/auth.dart';
@@ -172,27 +171,27 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
           const DecoratedBox(decoration: _pageBackground),
       isScrollable: true,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        padding: EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
-            SizedBox(height: 16.w),
+            SizedBox(height: 16),
             _buildLogo(),
-            SizedBox(height: 24.w),
+            SizedBox(height: 24),
             _buildTitleSection(),
-            SizedBox(height: 8.w),
+            SizedBox(height: 8),
             Text(
               '请输入您的邮箱地址和验证码，重置密码',
               style: TextStyle(
                 color: const Color(0xFF636E72),
-                fontSize: 14.sp,
+                fontSize: 14,
               ),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 24.w),
+            SizedBox(height: 24),
             _buildForm(),
-            SizedBox(height: 24.w),
+            SizedBox(height: 24),
             _buildBottomLinks(),
-            SizedBox(height: 20.w),
+            SizedBox(height: 20),
           ],
         ),
       ),
@@ -202,8 +201,8 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
   Widget _buildLogo() {
     return Image.asset(
       'assets/images/logo.png',
-      width: 80.w,
-      height: 80.w,
+      width: 80,
+      height: 80,
       fit: BoxFit.contain,
     );
   }
@@ -214,19 +213,19 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
         Text(
           '找回密码',
           style: TextStyle(
-            fontSize: 24.w,
+            fontSize: 24,
             fontWeight: FontWeight.w700,
             color: const Color(0xFF2D3436),
             height: 1.3,
           ),
         ),
-        SizedBox(height: 8.w),
+        SizedBox(height: 8),
         Container(
-          width: 20.w,
-          height: 2.w,
+          width: 20,
+          height: 2,
           decoration: BoxDecoration(
             color: const Color(0xFFFF7D45),
-            borderRadius: BorderRadius.circular(2.w),
+            borderRadius: BorderRadius.circular(2),
           ),
         ),
       ],
@@ -244,7 +243,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
               ? '请输入有效邮箱地址'
               : null,
         ),
-        SizedBox(height: 17.w),
+        SizedBox(height: 17),
         Stack(
           clipBehavior: Clip.none,
           children: [
@@ -255,17 +254,17 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
               errorText: (_codeTouched && _codeController.text.isEmpty)
                   ? '请输入验证码'
                   : null,
-              paddingRight: 110.w,
+              paddingRight: 110,
             ),
             Positioned(
-              right: 3.w,
-              top: 3.w,
-              bottom: 3.w,
+              right: 3,
+              top: 3,
+              bottom: 3,
               child: _buildCodeButton(),
             ),
           ],
         ),
-        SizedBox(height: 17.w),
+        SizedBox(height: 17),
         _buildInput(
           controller: _passwordController,
           hint: '设置新密码',
@@ -276,14 +275,14 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
               ? '密码长度不少于6位，且不能包含空格'
               : null,
         ),
-        SizedBox(height: 24.w),
+        SizedBox(height: 24),
         BeaverButton(
           text: '重置密码',
           onPressed: _handleReset,
           loading: _isLoading,
           width: double.infinity,
-          height: 48.w,
-          borderRadius: BorderRadius.circular(14.w),
+          height: 48,
+          borderRadius: BorderRadius.circular(14),
         ),
       ],
     );
@@ -301,19 +300,19 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       clipBehavior: Clip.none,
       children: [
         Container(
-          height: 48.w,
+          height: 48,
           decoration: BoxDecoration(
             color: const Color(0xFFF9FAFB),
-            borderRadius: BorderRadius.circular(14.w),
+            borderRadius: BorderRadius.circular(14),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.05),
-                offset: Offset(0, 1.w),
-                blurRadius: 3.w,
+                offset: Offset(0, 1),
+                blurRadius: 3,
               ),
             ],
           ),
-          padding: EdgeInsets.only(left: 16.w, right: paddingRight.w),
+          padding: EdgeInsets.only(left: 16, right: paddingRight),
           alignment: Alignment.center,
           child: TextField(
             controller: controller,
@@ -322,13 +321,13 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
               onChanged(v);
             },
             obscureText: obscureText,
-            style: TextStyle(fontSize: 15.sp, color: const Color(0xFF2D3436)),
+            style: TextStyle(fontSize: 15, color: const Color(0xFF2D3436)),
             decoration: InputDecoration(
               border: InputBorder.none,
               hintText: hint,
               hintStyle: TextStyle(
                 color: const Color(0xFFB2BEC3),
-                fontSize: 15.sp,
+                fontSize: 15,
               ),
               isDense: true,
               contentPadding: EdgeInsets.zero,
@@ -337,11 +336,11 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
         ),
         if (errorText != null)
           Positioned(
-            bottom: -16.w,
-            left: 16.w,
+            bottom: -16,
+            left: 16,
             child: Text(
               errorText,
-              style: TextStyle(color: const Color(0xFFFF7D45), fontSize: 12.sp),
+              style: TextStyle(color: const Color(0xFFFF7D45), fontSize: 12),
             ),
           ),
       ],
@@ -354,21 +353,21 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
     return GestureDetector(
       onTap: enabled ? _sendCode : null,
       child: Container(
-        constraints: BoxConstraints(minWidth: 70.w),
-        padding: EdgeInsets.symmetric(horizontal: 10.w),
+        constraints: BoxConstraints(minWidth: 70),
+        padding: EdgeInsets.symmetric(horizontal: 10),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [Color(0xFFFF7D45), Color(0xFFE86835)],
           ),
-          borderRadius: BorderRadius.circular(10.w),
+          borderRadius: BorderRadius.circular(10),
           boxShadow: enabled
               ? [
                   BoxShadow(
                     color: const Color(0xFFFF7D45).withOpacity(0.15),
-                    offset: Offset(0, 2.w),
-                    blurRadius: 8.w,
+                    offset: Offset(0, 2),
+                    blurRadius: 8,
                   ),
                 ]
               : null,
@@ -380,7 +379,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
             _isCodeButtonDisabled ? '${_countdown}s' : '获取验证码',
             style: TextStyle(
               color: Colors.white,
-              fontSize: 13.sp,
+              fontSize: 13,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -395,7 +394,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
       children: [
         Text(
           '记起密码了？',
-          style: TextStyle(color: const Color(0xFF636E72), fontSize: 14.sp),
+          style: TextStyle(color: const Color(0xFF636E72), fontSize: 14),
         ),
         GestureDetector(
           onTap: () => context.go(AppRoutes.login),
@@ -403,7 +402,7 @@ class _ForgetPasswordPageState extends State<ForgetPasswordPage> {
             '返回登录',
             style: TextStyle(
               color: const Color(0xFFFF7D45),
-              fontSize: 14.sp,
+              fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
           ),

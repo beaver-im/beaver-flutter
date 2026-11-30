@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/router/routes.dart';
@@ -36,7 +35,11 @@ import 'package:beaver/shared/ui/toast/index.dart';
 
 class ContactDetailPage extends StatelessWidget {
   final String? userId;
-  const ContactDetailPage({super.key, this.userId});
+
+  const ContactDetailPage({
+    super.key,
+    this.userId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -96,29 +99,29 @@ class _ContactDetailViewState extends State<ContactDetailView> {
           showBack: true,
           showHeader: true,
           showBackground: true,
-          backgroundHeight: 90.w, // 180rpx / 2
+          backgroundHeight: 90, // 180rpx / 2
           rightSlot: isFriend
               ? GestureDetector(
                   onTap: () => context.read<ContactDetailBloc>().add(
                     const ToggleMoreMenuEvent(),
                   ),
                   child: Container(
-                    padding: EdgeInsets.all(6.w),
+                    padding: EdgeInsets.all(6),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.9),
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.1),
-                          offset: Offset(0, 1.w),
-                          blurRadius: 4.w,
+                          offset: Offset(0, 1),
+                          blurRadius: 4,
                         ),
                       ],
                     ),
                     child: SvgPicture.asset(
                       'assets/icons/detail/more-icon.svg',
-                      width: 16.w, // 32rpx / 2
-                      height: 16.w,
+                      width: 16, // 32rpx / 2
+                      height: 16,
                     ),
                   ),
                 )
@@ -126,19 +129,19 @@ class _ContactDetailViewState extends State<ContactDetailView> {
           child: Stack(
             children: [
               SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 12.w), // 24rpx / 2
+                padding: EdgeInsets.symmetric(horizontal: 12), // 24rpx / 2
                 child: Column(
                   children: [
-                    SizedBox(height: 10.w),
+                    SizedBox(height: 10),
                     if (userInfo != null) ...[
                       _buildUserInfoCard(state),
-                      SizedBox(height: 12.w),
+                      SizedBox(height: 12),
                       // 这里可以添加 PhotoCard
                     ] else if (state.status == DetailStatus.loading)
                       const Center(child: CircularProgressIndicator())
                     else
                       const Center(child: Text('用户不存在')),
-                    SizedBox(height: 84.w), // 为底部操作栏留出空间 (168rpx / 2)
+                    SizedBox(height: 84), // 为底部操作栏留出空间 (168rpx / 2)
                   ],
                 ),
               ),
@@ -169,15 +172,15 @@ class _ContactDetailViewState extends State<ContactDetailView> {
   Widget _buildUserInfoCard(DetailState state) {
     final userInfo = state.userInfo!;
     return Container(
-      padding: EdgeInsets.fromLTRB(16.w, 20.w, 16.w, 20.w), // 32rpx, 40rpx
+      padding: EdgeInsets.fromLTRB(16, 20, 16, 20), // 32rpx, 40rpx
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12.w), // 24rpx
+        borderRadius: BorderRadius.circular(12), // 24rpx
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.08),
-            offset: Offset(0, 2.w),
-            blurRadius: 12.w,
+            offset: Offset(0, 2),
+            blurRadius: 12,
           ),
         ],
       ),
@@ -188,16 +191,16 @@ class _ContactDetailViewState extends State<ContactDetailView> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 70.w, // 140rpx
-                height: 70.w,
+                width: 70, // 140rpx
+                height: 70,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2.w),
+                  border: Border.all(color: Colors.white, width: 2),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.12),
-                      offset: Offset(0, 3.w),
-                      blurRadius: 10.w,
+                      offset: Offset(0, 3),
+                      blurRadius: 10,
                     ),
                   ],
                 ),
@@ -205,12 +208,12 @@ class _ContactDetailViewState extends State<ContactDetailView> {
                   child: BeaverCachedImage(
                     fileUrl: userInfo.fileName,
                     type: CacheType.avatar,
-                    width: 70.w,
-                    height: 70.w,
+                    width: 70,
+                    height: 70,
                   ),
                 ),
               ),
-              SizedBox(height: 12.w),
+              SizedBox(height: 12),
               Column(
                 children: [
                   Row(
@@ -221,47 +224,47 @@ class _ContactDetailViewState extends State<ContactDetailView> {
                             ? userInfo.remarkName!
                             : userInfo.nickname,
                         style: TextStyle(
-                          fontSize: 20.sp, // 40rpx
+                          fontSize: 20, // 40rpx
                           fontWeight: FontWeight.w700,
                           color: const Color(0xFF2D3436),
                         ),
                       ),
                       if (userInfo.gender == 'male') ...[
-                        SizedBox(width: 8.w),
+                        SizedBox(width: 8),
                         SvgPicture.asset(
                           'assets/icons/detail/gender-male-icon.svg',
-                          width: 18.w, // 36rpx
-                          height: 18.w,
+                          width: 18, // 36rpx
+                          height: 18,
                         ),
                       ],
                     ],
                   ),
-                  SizedBox(height: 6.w),
+                  SizedBox(height: 6),
                   Text(
                     'ID: ${userInfo.userId}',
                     style: TextStyle(
-                      fontSize: 12.sp, // 24rpx
+                      fontSize: 12, // 24rpx
                       color: const Color(0xFFB2BEC3),
                       fontFamily: 'monospace',
                     ),
                   ),
-                  SizedBox(height: 8.w),
+                  SizedBox(height: 8),
                   Container(
-                    constraints: BoxConstraints(maxWidth: 240.w), // 480rpx
+                    constraints: BoxConstraints(maxWidth: 240), // 480rpx
                     padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 8.w,
+                      horizontal: 10,
+                      vertical: 8,
                     ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFF8F9FA),
-                      borderRadius: BorderRadius.circular(8.w),
+                      borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       userInfo.signature?.isNotEmpty == true
                           ? userInfo.signature!
                           : '这个人很懒，什么都没写~',
                       style: TextStyle(
-                        fontSize: 14.sp, // 28rpx
+                        fontSize: 14, // 28rpx
                         color: const Color(0xFF636E72),
                         height: 1.6,
                       ),
@@ -272,9 +275,9 @@ class _ContactDetailViewState extends State<ContactDetailView> {
               ),
             ],
           ),
-          SizedBox(height: 20.w),
-          Container(height: 0.5.w, color: const Color(0xFFF0F3F4)),
-          SizedBox(height: 20.w),
+          SizedBox(height: 20),
+          Container(height: 0.5, color: const Color(0xFFF0F3F4)),
+          SizedBox(height: 20),
           // 信息列表
           _buildInfoList(state),
         ],
@@ -311,15 +314,15 @@ class _ContactDetailViewState extends State<ContactDetailView> {
     return Column(
       children: items.map((item) {
         return Container(
-          margin: EdgeInsets.only(bottom: 6.w),
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.w),
+          margin: EdgeInsets.only(bottom: 6),
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
               colors: [Color(0xFFF8F9FA), Color(0xFFF0F3F4)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(8.w),
+            borderRadius: BorderRadius.circular(8),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -327,7 +330,7 @@ class _ContactDetailViewState extends State<ContactDetailView> {
               Text(
                 item['label']!,
                 style: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: const Color(0xFF636E72),
                 ),
@@ -336,7 +339,7 @@ class _ContactDetailViewState extends State<ContactDetailView> {
                 child: Text(
                   item['value']!,
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: const Color(0xFF2D3436),
                   ),
@@ -353,14 +356,14 @@ class _ContactDetailViewState extends State<ContactDetailView> {
 
   Widget _buildActionBar(DetailState state) {
     return Container(
-      padding: EdgeInsets.fromLTRB(20.w, 12.w, 20.w, 24.w),
+      padding: EdgeInsets.fromLTRB(20, 12, 20, 24),
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
-            offset: Offset(0, -2.w),
-            blurRadius: 10.w,
+            offset: Offset(0, -2),
+            blurRadius: 10,
           ),
         ],
       ),
@@ -373,16 +376,16 @@ class _ContactDetailViewState extends State<ContactDetailView> {
               onPressed: () => context.read<ContactDetailBloc>().add(
                 const SendMessageEvent(),
               ),
-              height: 44.w,
+              height: 44,
             ),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 12),
           _buildActionIconButton(
             icon: 'assets/icons/detail/voice-call-icon.svg',
             onTap: () =>
                 context.read<ContactDetailBloc>().add(const AudioCallEvent()),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 12),
           _buildActionIconButton(
             icon: 'assets/icons/detail/video-call-icon.svg',
             onTap: () =>
@@ -400,13 +403,13 @@ class _ContactDetailViewState extends State<ContactDetailView> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 44.w,
-        height: 44.w,
+        width: 44,
+        height: 44,
         decoration: BoxDecoration(
           color: const Color(0xFFF5F6F7),
-          borderRadius: BorderRadius.circular(12.w),
+          borderRadius: BorderRadius.circular(12),
         ),
-        padding: EdgeInsets.all(10.w),
+        padding: EdgeInsets.all(10),
         child: SvgPicture.asset(
           icon,
           colorFilter: const ColorFilter.mode(
@@ -420,20 +423,20 @@ class _ContactDetailViewState extends State<ContactDetailView> {
 
   Widget _buildMoreMenu(BuildContext context) {
     return Positioned(
-      top: 50.w,
-      right: 12.w,
+      top: 50,
+      right: 12,
       child: Material(
         color: Colors.transparent,
         child: Container(
-          width: 140.w, // 280rpx
+          width: 140, // 280rpx
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(8.w),
+            borderRadius: BorderRadius.circular(8),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.12),
-                offset: Offset(0, 4.w),
-                blurRadius: 12.w,
+                offset: Offset(0, 4),
+                blurRadius: 12,
               ),
             ],
           ),
@@ -453,9 +456,9 @@ class _ContactDetailViewState extends State<ContactDetailView> {
                 },
               ),
               Container(
-                height: 0.5.w,
+                height: 0.5,
                 color: const Color(0xFFF0F3F4),
-                margin: EdgeInsets.symmetric(horizontal: 12.w),
+                margin: EdgeInsets.symmetric(horizontal: 12),
               ),
               _buildMenuItem(
                 icon: 'assets/icons/detail/delete-icon.svg',
@@ -484,16 +487,16 @@ class _ContactDetailViewState extends State<ContactDetailView> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.w),
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         color: Colors.transparent,
         child: Row(
           children: [
-            SvgPicture.asset(icon, width: 18.w, height: 18.w),
-            SizedBox(width: 10.w),
+            SvgPicture.asset(icon, width: 18, height: 18),
+            SizedBox(width: 10),
             Text(
               text,
               style: TextStyle(
-                fontSize: 14.sp,
+                fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: textColor ?? const Color(0xFF2D3436),
               ),

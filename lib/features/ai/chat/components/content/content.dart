@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -26,7 +26,6 @@ import 'package:beaver/features/ai/chat/components/content/message/tool.dart';
 import 'package:beaver/features/ai/types/chat.dart';
 import 'package:beaver/store/ai/ai.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AiChatContent extends StatefulWidget {
   final List<AiMessage> messages;
@@ -82,7 +81,7 @@ class _AiChatContentState extends State<AiChatContent> {
       color: const Color(0xFFF9FAFB),
       child: ListView.builder(
         controller: _scroll,
-        padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 16.h),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 16),
         itemCount: widget.messages.length,
         itemBuilder: (_, index) {
           final message = widget.messages[index];
@@ -117,7 +116,7 @@ class _MessageRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 12.h),
+      padding: EdgeInsets.only(bottom: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
@@ -125,12 +124,12 @@ class _MessageRow extends StatelessWidget {
           if (!mine) _Avatar(mine: false),
           Flexible(
             child: Container(
-              margin: EdgeInsets.symmetric(horizontal: 8.w),
-              padding: EdgeInsets.all(12.w),
-              constraints: BoxConstraints(maxWidth: 280.w),
+              margin: EdgeInsets.symmetric(horizontal: 8),
+              padding: EdgeInsets.all(12),
+              constraints: BoxConstraints(maxWidth: 280),
               decoration: BoxDecoration(
                 color: mine ? const Color(0xFFFFE6D9) : Colors.white,
-                borderRadius: BorderRadius.circular(mine ? 12.r : 4.r),
+                borderRadius: BorderRadius.circular(mine ? 12 : 4),
                 border: mine ? null : Border.all(color: const Color(0xFFEBEEF5)),
               ),
               child: Column(
@@ -143,7 +142,7 @@ class _MessageRow extends StatelessWidget {
                     AiMarkdownMessage(message: message),
                   if (!mine && message.tools.isNotEmpty)
                     Padding(
-                      padding: EdgeInsets.only(top: 8.h),
+                      padding: EdgeInsets.only(top: 8),
                       child: AiFileCards(
                         tools: message.tools,
                         onOpenArtifact: (hint) {
@@ -170,17 +169,17 @@ class _Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 36.w,
-      height: 36.w,
+      width: 36,
+      height: 36,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8.r),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: const Color(0xFFEBEEF5)),
       ),
       alignment: Alignment.center,
       child: Icon(
         mine ? Icons.person_outline : Icons.smart_toy_outlined,
-        size: 20.sp,
+        size: 20,
         color: const Color(0xFF636E72),
       ),
     );

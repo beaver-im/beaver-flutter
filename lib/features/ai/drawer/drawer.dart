@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -26,7 +26,6 @@ import 'package:beaver/store/contact/contact.dart';
 import 'package:beaver/store/user/user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 enum _DrawerTab { cloud, computer }
 
@@ -117,7 +116,7 @@ class _AiSideDrawerState extends State<AiSideDrawer> {
                 ),
                 Expanded(
                   child: ListView(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     children: _tab == _DrawerTab.cloud
                         ? _cloudBody(state)
                         : _computerBody(state),
@@ -141,7 +140,7 @@ class _AiSideDrawerState extends State<AiSideDrawer> {
       const _DividerLine(),
       Row(
         children: [
-          Text('任务', style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72))),
+          Text('任务', style: TextStyle(fontSize: 13, color: const Color(0xFF636E72))),
           const Spacer(),
           TextButton(onPressed: _soon, child: const Text('编辑')),
         ],
@@ -149,8 +148,8 @@ class _AiSideDrawerState extends State<AiSideDrawer> {
       _NewTaskButton(onTap: _newTask),
       if (tasks.isEmpty)
         Padding(
-          padding: EdgeInsets.symmetric(vertical: 12.h),
-          child: Text('还没有云端任务', style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72))),
+          padding: EdgeInsets.symmetric(vertical: 12),
+          child: Text('还没有云端任务', style: TextStyle(fontSize: 13, color: const Color(0xFF636E72))),
         ),
       ...tasks.map((item) => _TaskRow(thread: item, running: state.streamingThreadId == item.id, onTap: () => _openThread(item.id))),
     ];
@@ -184,8 +183,8 @@ class _AiSideDrawerState extends State<AiSideDrawer> {
       ),
       if (_taskOpen && tasks.isEmpty)
         Padding(
-          padding: EdgeInsets.only(bottom: 8.h),
-          child: Text('还没有这台电脑上的任务', style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72))),
+          padding: EdgeInsets.only(bottom: 8),
+          child: Text('还没有这台电脑上的任务', style: TextStyle(fontSize: 13, color: const Color(0xFF636E72))),
         ),
       if (_taskOpen)
         ...tasks.map((item) => _TaskRow(thread: item, running: state.streamingThreadId == item.id, onTap: () => _openThread(item.id))),
@@ -197,13 +196,13 @@ class _AiSideDrawerState extends State<AiSideDrawer> {
       ),
       if (_spaceOpen && deviceId.isEmpty)
         Padding(
-          padding: EdgeInsets.only(bottom: 8.h),
-          child: Text('先选择一台在线电脑', style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72))),
+          padding: EdgeInsets.only(bottom: 8),
+          child: Text('先选择一台在线电脑', style: TextStyle(fontSize: 13, color: const Color(0xFF636E72))),
         ),
       if (_spaceOpen && deviceId.isNotEmpty && spaces.isEmpty)
         Padding(
-          padding: EdgeInsets.only(bottom: 8.h),
-          child: Text('这台电脑还没有打开过文件夹', style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72))),
+          padding: EdgeInsets.only(bottom: 8),
+          child: Text('这台电脑还没有打开过文件夹', style: TextStyle(fontSize: 13, color: const Color(0xFF636E72))),
         ),
       if (_spaceOpen)
         ...spaces.map((space) {
@@ -221,13 +220,13 @@ class _AiSideDrawerState extends State<AiSideDrawer> {
                   }
                 }),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
+                  padding: EdgeInsets.symmetric(vertical: 10),
                   child: Row(
                     children: [
                       const Icon(Icons.folder_outlined, size: 18, color: Color(0xFF2D3436)),
-                      SizedBox(width: 8.w),
+                      SizedBox(width: 8),
                       Expanded(
-                        child: Text(space.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.sp, color: const Color(0xFF2D3436))),
+                        child: Text(space.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: const Color(0xFF2D3436))),
                       ),
                       Icon(open ? Icons.expand_more : Icons.chevron_right, color: const Color(0xFFB2BEC3)),
                       IconButton(
@@ -243,12 +242,12 @@ class _AiSideDrawerState extends State<AiSideDrawer> {
               ),
               if (open && children.isEmpty)
                 Padding(
-                  padding: EdgeInsets.only(left: 26.w, bottom: 8.h),
-                  child: Text('还没有任务', style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72))),
+                  padding: EdgeInsets.only(left: 26, bottom: 8),
+                  child: Text('还没有任务', style: TextStyle(fontSize: 13, color: const Color(0xFF636E72))),
                 ),
               if (open)
                 ...children.map((item) => Padding(
-                  padding: EdgeInsets.only(left: 26.w),
+                  padding: EdgeInsets.only(left: 26),
                   child: _TaskRow(thread: item, running: state.streamingThreadId == item.id, onTap: () => _openThread(item.id)),
                 )),
               const _DividerLine(),
@@ -271,20 +270,20 @@ class _Header extends StatelessWidget {
     final name = (info != null && info.nickname.isNotEmpty) ? info.nickname : '海狸';
     final letter = name.isEmpty ? '海' : String.fromCharCode(name.runes.first);
     return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 8.h, 8.w, 8.h),
+      padding: EdgeInsets.fromLTRB(16, 8, 8, 8),
       child: Row(
         children: [
           if (info?.avatar != null && info!.avatar!.isNotEmpty)
             BeaverAvatar(avatar: info.avatar, size: 36, borderRadius: 18)
           else
             CircleAvatar(
-              radius: 18.r,
+              radius: 18,
               backgroundColor: const Color(0xFFFFE6D9),
-              child: Text(letter, style: TextStyle(fontSize: 14.sp, color: const Color(0xFFFF7D45))),
+              child: Text(letter, style: TextStyle(fontSize: 14, color: const Color(0xFFFF7D45))),
             ),
-          SizedBox(width: 10.w),
+          SizedBox(width: 10),
           Expanded(
-            child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
+            child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
           ),
           IconButton(onPressed: onSettings, icon: const Icon(Icons.settings_outlined, color: Color(0xFF2D3436))),
           IconButton(onPressed: onMore, icon: const Icon(Icons.dehaze, color: Color(0xFF2D3436))),
@@ -304,11 +303,11 @@ class _Tabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
           _TabLabel(label: '云端工作', active: tab == _DrawerTab.cloud, onTap: onCloud),
-          SizedBox(width: 16.w),
+          SizedBox(width: 16),
           _TabLabel(label: '连接电脑', active: tab == _DrawerTab.computer, onTap: onComputer),
         ],
       ),
@@ -328,11 +327,11 @@ class _TabLabel extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 10.h),
+        padding: EdgeInsets.symmetric(vertical: 10),
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 15.sp,
+            fontSize: 15,
             fontWeight: active ? FontWeight.w600 : FontWeight.w400,
             color: active ? const Color(0xFF2D3436) : const Color(0xFF636E72),
           ),
@@ -355,28 +354,28 @@ class _DeviceChip extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(20),
         child: Container(
-          margin: EdgeInsets.only(bottom: 8.h),
-          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+          margin: EdgeInsets.only(bottom: 8),
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             color: const Color(0xFFF7F8FA),
-            borderRadius: BorderRadius.circular(20.r),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 8.w,
-                height: 8.w,
+                width: 8,
+                height: 8,
                 decoration: BoxDecoration(color: online ? const Color(0xFF22C55E) : const Color(0xFFB2BEC3), shape: BoxShape.circle),
               ),
-              SizedBox(width: 6.w),
+              SizedBox(width: 6),
               const Icon(Icons.desktop_windows_outlined, size: 16, color: Color(0xFF2D3436)),
-              SizedBox(width: 6.w),
+              SizedBox(width: 6),
               ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 160.w),
-                child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.sp, color: const Color(0xFF2D3436))),
+                constraints: BoxConstraints(maxWidth: 160),
+                child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: const Color(0xFF2D3436))),
               ),
             ],
           ),
@@ -398,12 +397,12 @@ class _IconRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
+        padding: EdgeInsets.symmetric(vertical: 12),
         child: Row(
           children: [
             Icon(icon, size: 18, color: const Color(0xFF2D3436)),
-            SizedBox(width: 10.w),
-            Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15.sp, color: const Color(0xFF2D3436)))),
+            SizedBox(width: 10),
+            Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, color: const Color(0xFF2D3436)))),
           ],
         ),
       ),
@@ -423,12 +422,12 @@ class _ArrowRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
+        padding: EdgeInsets.symmetric(vertical: 12),
         child: Row(
           children: [
             Icon(icon, size: 18, color: const Color(0xFF2D3436)),
-            SizedBox(width: 10.w),
-            Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15.sp, color: const Color(0xFF2D3436)))),
+            SizedBox(width: 10),
+            Expanded(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, color: const Color(0xFF2D3436)))),
             const Icon(Icons.chevron_right, color: Color(0xFFB2BEC3)),
           ],
         ),
@@ -449,10 +448,10 @@ class _GroupHead extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 10.h),
+        padding: EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
-            Expanded(child: Text(label, style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72)))),
+            Expanded(child: Text(label, style: TextStyle(fontSize: 13, color: const Color(0xFF636E72)))),
             Icon(open ? Icons.expand_more : Icons.chevron_right, color: const Color(0xFFB2BEC3)),
           ],
         ),
@@ -473,16 +472,16 @@ class _TaskRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 10.h),
+        padding: EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
             Expanded(
-              child: Text(thread.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.sp, color: const Color(0xFF2D3436))),
+              child: Text(thread.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: const Color(0xFF2D3436))),
             ),
             if (running)
               SizedBox(
-                width: 14.w,
-                height: 14.w,
+                width: 14,
+                height: 14,
                 child: const CircularProgressIndicator(strokeWidth: 2, color: Color(0xFFFF7D45)),
               ),
           ],
@@ -500,13 +499,13 @@ class _NewTaskButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 8.h),
+      padding: EdgeInsets.only(bottom: 8),
       child: OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(
           foregroundColor: const Color(0xFF2D3436),
           side: const BorderSide(color: Color(0xFFEBEEF5)),
-          minimumSize: Size(double.infinity, 40.h),
+          minimumSize: Size(double.infinity, 40),
         ),
         child: const Text('+ 新建任务'),
       ),
@@ -524,12 +523,12 @@ class _Balance extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
+        padding: EdgeInsets.fromLTRB(16, 12, 16, 12),
         child: Row(
           children: [
             const Icon(Icons.toll_outlined, size: 18, color: Color(0xFF2D3436)),
-            SizedBox(width: 8.w),
-            Expanded(child: Text('积分余额', style: TextStyle(fontSize: 14.sp, color: const Color(0xFF2D3436)))),
+            SizedBox(width: 8),
+            Expanded(child: Text('积分余额', style: TextStyle(fontSize: 14, color: const Color(0xFF2D3436)))),
             const Icon(Icons.chevron_right, color: Color(0xFFB2BEC3)),
           ],
         ),

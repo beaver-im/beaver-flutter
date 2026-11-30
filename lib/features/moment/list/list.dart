@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -23,7 +23,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/core/business/notification/inbox.dart';
 import 'package:beaver/di/injection.dart';
@@ -144,11 +143,11 @@ class _MomentListViewState extends State<MomentListView> {
                         Text(
                           '加载失败',
                           style: TextStyle(
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             color: const Color(0xFF636E72),
                           ),
                         ),
-                        SizedBox(height: 10.w),
+                        SizedBox(height: 10),
                         GestureDetector(
                           onTap: () => context.read<MomentListBloc>().add(
                             const LoadMomentListEvent(refresh: true),
@@ -156,7 +155,7 @@ class _MomentListViewState extends State<MomentListView> {
                           child: Text(
                             '点击重试',
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               color: const Color(0xFFFF7D45),
                             ),
                           ),
@@ -185,7 +184,7 @@ class _MomentListViewState extends State<MomentListView> {
                       final dataIndex = index - 1;
                       if (dataIndex >= state.moments.length) {
                         return Padding(
-                          padding: EdgeInsets.symmetric(vertical: 20.w),
+                          padding: EdgeInsets.symmetric(vertical: 20),
                           child: const Center(
                             child: CircularProgressIndicator(),
                           ),
@@ -194,7 +193,7 @@ class _MomentListViewState extends State<MomentListView> {
 
                       final item = state.moments[dataIndex];
                       return Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 8.w),
+                        padding: EdgeInsets.symmetric(horizontal: 8),
                         child: _buildMomentItem(context, item),
                       );
                     },
@@ -206,8 +205,8 @@ class _MomentListViewState extends State<MomentListView> {
 
           // Post Floating Button
           Positioned(
-            right: 16.w,
-            bottom: 30.w,
+            right: 16,
+            bottom: 30,
             child: GestureDetector(
               onTap: () async {
                 final result = await context.push('/moment/post');
@@ -218,10 +217,10 @@ class _MomentListViewState extends State<MomentListView> {
                 }
               },
               child: Container(
-                width: 48.w,
-                height: 48.w,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12.w),
+                  borderRadius: BorderRadius.circular(12),
                   gradient: const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -230,13 +229,13 @@ class _MomentListViewState extends State<MomentListView> {
                   boxShadow: [
                     BoxShadow(
                       color: const Color(0xFFFF7D45).withOpacity(0.3),
-                      offset: Offset(0, 3.w),
-                      blurRadius: 10.w,
+                      offset: Offset(0, 3),
+                      blurRadius: 10,
                     ),
                   ],
                 ),
                 child: Center(
-                  child: Icon(Icons.add, color: Colors.white, size: 24.w),
+                  child: Icon(Icons.add, color: Colors.white, size: 24),
                 ),
               ),
             ),
@@ -256,52 +255,52 @@ class _MomentListViewState extends State<MomentListView> {
             final unreadCount = notificationState.momentUnread;
 
             return Container(
-          margin: EdgeInsets.only(bottom: 24.w),
-          height: 300.w,
+          margin: EdgeInsets.only(bottom: 24),
+          height: 300,
           child: Stack(
             clipBehavior: Clip.none,
             children: [
               Positioned(
-                top: 12.w,
-                right: 12.w,
+                top: 12,
+                right: 12,
                 child: GestureDetector(
                   onTap: () => context.push(AppRoutes.momentMessages),
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
                       Container(
-                        width: 36.w,
-                        height: 36.w,
+                        width: 36,
+                        height: 36,
                         decoration: BoxDecoration(
                           color: Colors.black.withValues(alpha: 0.25),
-                          borderRadius: BorderRadius.circular(18.w),
+                          borderRadius: BorderRadius.circular(18),
                         ),
                         child: Icon(
                           Icons.notifications_none,
                           color: Colors.white,
-                          size: 20.w,
+                          size: 20,
                         ),
                       ),
                       if (unreadCount > 0)
                         Positioned(
-                          right: -4.w,
-                          top: -4.w,
+                          right: -4,
+                          top: -4,
                           child: Container(
                             padding: EdgeInsets.symmetric(
-                              horizontal: unreadCount > 9 ? 4.w : 5.w,
-                              vertical: 2.w,
+                              horizontal: unreadCount > 9 ? 4 : 5,
+                              vertical: 2,
                             ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFFF4757),
-                              borderRadius: BorderRadius.circular(10.w),
+                              borderRadius: BorderRadius.circular(10),
                             ),
-                            constraints: BoxConstraints(minWidth: 16.w),
+                            constraints: BoxConstraints(minWidth: 16),
                             child: Text(
                               unreadCount > 99 ? '99+' : '$unreadCount',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 10.sp,
+                                fontSize: 10,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -313,7 +312,7 @@ class _MomentListViewState extends State<MomentListView> {
               ),
               // Cover
               Positioned.fill(
-                bottom: 30.w,
+                bottom: 30,
                 child: Container(
                    color: const Color(0xFFE86835),
                    child: const Center(child: Icon(Icons.image, color: Colors.white30, size: 48)),
@@ -321,18 +320,18 @@ class _MomentListViewState extends State<MomentListView> {
               ),
               // User Info (Nickname & Avatar)
               Positioned(
-                right: 16.w,
+                right: 16,
                 bottom: 0,
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Padding(
-                      padding: EdgeInsets.only(bottom: 40.w),
+                      padding: EdgeInsets.only(bottom: 40),
                       child: Text(
                         userInfo?.nickname ?? '我',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 18.sp,
+                          fontSize: 18,
                           fontWeight: FontWeight.bold,
                           shadows: [
                             Shadow(
@@ -344,13 +343,13 @@ class _MomentListViewState extends State<MomentListView> {
                         ),
                       ),
                     ),
-                    SizedBox(width: 12.w),
+                    SizedBox(width: 12),
                     Container(
-                      width: 70.w,
-                      height: 70.w,
+                      width: 70,
+                      height: 70,
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(8.w),
+                        borderRadius: BorderRadius.circular(8),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.1),
@@ -359,9 +358,9 @@ class _MomentListViewState extends State<MomentListView> {
                           ),
                         ],
                       ),
-                      padding: EdgeInsets.all(2.w),
+                      padding: EdgeInsets.all(2),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(6.w),
+                        borderRadius: BorderRadius.circular(6),
                         child: BeaverCachedImage(
                           fileUrl: userInfo?.avatar,
                           type: CacheType.avatar,
@@ -407,17 +406,17 @@ class _MomentListViewState extends State<MomentListView> {
     return GestureDetector(
       onTap: () => _openMomentDetail(context, item),
       child: Container(
-      margin: EdgeInsets.only(bottom: 8.w),
-      padding: EdgeInsets.all(12.w),
+      margin: EdgeInsets.only(bottom: 8),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8.w),
-        border: Border.all(color: const Color(0xFFEBEEF5), width: 0.5.w),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFEBEEF5), width: 0.5),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
-            offset: Offset(0, 1.w),
-            blurRadius: 4.w,
+            offset: Offset(0, 1),
+            blurRadius: 4,
           ),
         ],
       ),
@@ -428,23 +427,23 @@ class _MomentListViewState extends State<MomentListView> {
           Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(8.w),
+                borderRadius: BorderRadius.circular(8),
                 child: Container(
-                  width: 32.w,
-                  height: 32.w,
+                  width: 32,
+                  height: 32,
                   color: Colors.grey[200],
                   child: item.avatar?.isNotEmpty == true
                       ? BeaverCachedImage(
                           fileUrl: item.avatar!,
                           type: CacheType.avatar,
-                          width: 32.w,
-                          height: 32.w,
+                          width: 32,
+                          height: 32,
                           fit: BoxFit.cover,
                         )
                       : Icon(Icons.person, color: Colors.grey[400]),
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: 8),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -452,18 +451,18 @@ class _MomentListViewState extends State<MomentListView> {
                     Text(
                       item.userName,
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: const Color(0xFF2D3436),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: 2.w),
+                    SizedBox(height: 2),
                     Text(
                       _formatTime(item.createdAt),
                       style: TextStyle(
-                        fontSize: 11.sp,
+                        fontSize: 11,
                         color: const Color(0xFFB2BEC3),
                       ),
                     ),
@@ -475,11 +474,11 @@ class _MomentListViewState extends State<MomentListView> {
 
           // Content
           if (item.content.isNotEmpty) ...[
-            SizedBox(height: 10.w),
+            SizedBox(height: 10),
             Text(
               item.content,
               style: TextStyle(
-                fontSize: 14.sp,
+                fontSize: 14,
                 height: 1.5,
                 color: const Color(0xFF2D3436),
               ),
@@ -488,37 +487,37 @@ class _MomentListViewState extends State<MomentListView> {
 
           // Images
           if (item.files.isNotEmpty) ...[
-            SizedBox(height: 10.w),
+            SizedBox(height: 10),
             _buildImagesGrid(item.files),
           ],
 
           // Actions
-          SizedBox(height: 10.w),
+          SizedBox(height: 10),
           Row(
             children: [
               GestureDetector(
                 onTap: () => _openMomentDetail(context, item),
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.w),
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF8F9FA),
-                    borderRadius: BorderRadius.circular(10.w),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
                         Icons.chat_bubble_outline,
-                        size: 14.w,
+                        size: 14,
                         color: const Color(0xFF636E72),
                       ),
-                      SizedBox(width: 4.w),
+                      SizedBox(width: 4),
                       Text(
                         item.commentCount > 0
                             ? '${item.commentCount}'
                             : '评论',
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500,
                           color: const Color(0xFF636E72),
                         ),
@@ -527,7 +526,7 @@ class _MomentListViewState extends State<MomentListView> {
                   ),
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: 8),
               GestureDetector(
                 onTap: () {
                   context.read<MomentListBloc>().add(
@@ -539,28 +538,28 @@ class _MomentListViewState extends State<MomentListView> {
                   );
                 },
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.w),
+                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                   decoration: BoxDecoration(
                     color: item.isLiked
                         ? const Color(0xFFFFE6D9)
                         : const Color(0xFFF8F9FA),
-                    borderRadius: BorderRadius.circular(10.w),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
                         item.isLiked ? Icons.favorite : Icons.favorite_border,
-                        size: 14.w,
+                        size: 14,
                         color: item.isLiked
                             ? const Color(0xFFFF4757)
                             : const Color(0xFF636E72),
                       ),
-                      SizedBox(width: 4.w),
+                      SizedBox(width: 4),
                       Text(
                         item.likeCount > 0 ? '${item.likeCount}' : '赞',
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500,
                           color: item.isLiked
                               ? const Color(0xFFFF4757)
@@ -575,13 +574,13 @@ class _MomentListViewState extends State<MomentListView> {
           ),
 
           if (item.comments.isNotEmpty) ...[
-            SizedBox(height: 8.w),
+            SizedBox(height: 8),
             Container(
               width: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.w),
+              padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
                 color: const Color(0xFFF8F9FA),
-                borderRadius: BorderRadius.circular(8.w),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -599,14 +598,14 @@ class _MomentListViewState extends State<MomentListView> {
                     ),
                     behavior: HitTestBehavior.opaque,
                     child: Padding(
-                      padding: EdgeInsets.only(bottom: 4.w),
+                      padding: EdgeInsets.only(bottom: 4),
                       child: Text.rich(
                         TextSpan(
                           children: [
                             TextSpan(
                               text: name,
                               style: TextStyle(
-                                fontSize: 12.sp,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w500,
                                 color: const Color(0xFF576B95),
                               ),
@@ -614,7 +613,7 @@ class _MomentListViewState extends State<MomentListView> {
                             TextSpan(
                               text: '：${comment.content}',
                               style: TextStyle(
-                                fontSize: 12.sp,
+                                fontSize: 12,
                                 color: const Color(0xFF333333),
                               ),
                             ),
@@ -632,17 +631,17 @@ class _MomentListViewState extends State<MomentListView> {
 
           // Likes List
           if (item.likes.isNotEmpty) ...[
-            SizedBox(height: 8.w),
+            SizedBox(height: 8),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.w),
+              padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
                 color: const Color(0xFFF8F9FA),
-                borderRadius: BorderRadius.circular(8.w),
+                borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
                 children: [
-                  Icon(Icons.favorite, size: 10.w, color: Colors.grey[400]),
-                  SizedBox(width: 4.w),
+                  Icon(Icons.favorite, size: 10, color: Colors.grey[400]),
+                  SizedBox(width: 4),
                   Expanded(
                     child: Text.rich(
                       TextSpan(
@@ -654,7 +653,7 @@ class _MomentListViewState extends State<MomentListView> {
                                 like.userName +
                                 (idx < item.likes.length - 1 ? '、' : ''),
                             style: TextStyle(
-                              fontSize: 12.sp,
+                              fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: const Color(0xFFFF7D45),
                             ),
@@ -683,8 +682,8 @@ class _MomentListViewState extends State<MomentListView> {
         final crossAxisCount = files.length == 1
             ? 1
             : (files.length == 2 || files.length == 4 ? 2 : 3);
-        final runSpacing = 2.w;
-        final spacing = 2.w;
+        final runSpacing = 2.0;
+        final spacing = 2.0;
         final itemWidth =
             (constraints.maxWidth - spacing * (crossAxisCount - 1)) /
             crossAxisCount;
@@ -702,7 +701,7 @@ class _MomentListViewState extends State<MomentListView> {
                 // Image preview integration here
               },
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(4.w),
+                borderRadius: BorderRadius.circular(4),
                 child: Container(
                   width: files.length == 1
                       ? constraints.maxWidth * 0.7
@@ -726,7 +725,7 @@ class _MomentListViewState extends State<MomentListView> {
                           child: Icon(
                             Icons.insert_drive_file_outlined,
                             color: const Color(0xFFB2BEC3),
-                            size: 24.w,
+                            size: 24,
                           ),
                         ),
                       if (isLast)
@@ -737,7 +736,7 @@ class _MomentListViewState extends State<MomentListView> {
                             '+${files.length - 9}',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/setting/privacy_page/bloc/bloc.dart';
 import 'package:beaver/features/setting/privacy_page/bloc/event.dart';
 import 'package:beaver/features/setting/privacy_page/bloc/state.dart';
@@ -73,18 +72,18 @@ class _PrivacyPageState extends State<PrivacyPage> {
             showBackground: false,
             isScrollable: true,
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(vertical: 8.w),
+              padding: EdgeInsets.symmetric(vertical: 8),
               child: Container(
-                margin: EdgeInsets.all(16.w),
-                padding: EdgeInsets.all(32.w),
+                margin: EdgeInsets.all(16),
+                padding: EdgeInsets.all(32),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(16.w),
+                  borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.05),
-                      offset: Offset(0, 4.w),
-                      blurRadius: 20.w,
+                      offset: Offset(0, 4),
+                      blurRadius: 20,
                     ),
                   ],
                 ),
@@ -96,35 +95,35 @@ class _PrivacyPageState extends State<PrivacyPage> {
                       child: Text(
                         'Beaver隐私政策',
                         style: TextStyle(
-                          fontSize: 24.sp,
+                          fontSize: 24,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF2D3436),
                         ),
                       ),
                     ),
-                    SizedBox(height: 8.w),
+                    SizedBox(height: 8),
                     // 更新日期
                     Center(
                       child: Text(
                         '更新日期：2025年4月3日',
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           color: const Color(0xFFB2BEC3),
                         ),
                       ),
                     ),
-                    SizedBox(height: 24.w),
+                    SizedBox(height: 24),
                     // 介绍
                     Text(
                       'Beaver重视您的隐私。本隐私政策说明了我们如何收集、使用、披露、处理和保护您在使用我们的服务时所提供的信息。请您仔细阅读本政策，了解我们的隐私惯例。',
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: 14,
                         height: 1.6,
                         color: const Color(0xFF636E72),
                       ),
                       textAlign: TextAlign.justify,
                     ),
-                    SizedBox(height: 24.w),
+                    SizedBox(height: 24),
                     // 1. 我们收集的信息
                     _buildSection(
                       title: '1. 我们收集的信息',
@@ -197,13 +196,13 @@ class _PrivacyPageState extends State<PrivacyPage> {
                     ),
                     // 联系方式
                     Container(
-                      margin: EdgeInsets.only(top: 32.w),
-                      padding: EdgeInsets.only(top: 24.w),
+                      margin: EdgeInsets.only(top: 32),
+                      padding: EdgeInsets.only(top: 24),
                       decoration: BoxDecoration(
                         border: Border(
                           top: BorderSide(
                             color: const Color(0xFFEBEEF5),
-                            width: 1.w,
+                            width: 1,
                           ),
                         ),
                       ),
@@ -213,17 +212,17 @@ class _PrivacyPageState extends State<PrivacyPage> {
                           Text(
                             '如果您对我们的隐私政策有任何疑问或建议，请通过以下方式与我们联系：',
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               height: 1.6,
                               color: const Color(0xFF636E72),
                             ),
                             textAlign: TextAlign.center,
                           ),
-                          SizedBox(height: 8.w),
+                          SizedBox(height: 8),
                           Text(
                             'support@beaver.com',
                             style: TextStyle(
-                              fontSize: 14.sp,
+                              fontSize: 14,
                               height: 1.6,
                               fontWeight: FontWeight.w500,
                               color: const Color(0xFFFF7D45),
@@ -249,23 +248,23 @@ class _PrivacyPageState extends State<PrivacyPage> {
     String? additionalContent,
   }) {
     return Container(
-      margin: EdgeInsets.only(top: 24.w),
+      margin: EdgeInsets.only(top: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
             style: TextStyle(
-              fontSize: 16.sp,
+              fontSize: 16,
               fontWeight: FontWeight.w600,
               color: const Color(0xFF2D3436),
             ),
           ),
-          SizedBox(height: 12.w),
+          SizedBox(height: 12),
           Text(
             content,
             style: TextStyle(
-              fontSize: 14.sp,
+              fontSize: 14,
               height: 1.6,
               color: const Color(0xFF636E72),
             ),
@@ -273,19 +272,19 @@ class _PrivacyPageState extends State<PrivacyPage> {
           ),
           if (listItems != null && listItems.isNotEmpty)
             Container(
-              margin: EdgeInsets.only(top: 12.w, bottom: 4.w),
+              margin: EdgeInsets.only(top: 12, bottom: 4),
               child: Column(
                 children: listItems.map((item) => _buildListItem(item)).toList(),
               ),
             ),
           if (additionalContent != null)
             Padding(
-              padding: EdgeInsets.only(top: 4.w),
+              padding: EdgeInsets.only(top: 4),
               child: RichText(
                 textAlign: TextAlign.justify,
                 text: TextSpan(
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     height: 1.6,
                     color: const Color(0xFF636E72),
                   ),
@@ -306,25 +305,25 @@ class _PrivacyPageState extends State<PrivacyPage> {
 
   Widget _buildListItem(String text) {
     return Container(
-      margin: EdgeInsets.only(bottom: 8.w),
+      margin: EdgeInsets.only(bottom: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             '•',
             style: TextStyle(
-              fontSize: 14.sp,
+              fontSize: 14,
               height: 1.6,
               color: const Color(0xFFFF7D45),
               fontWeight: FontWeight.bold,
             ),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 8),
           Expanded(
             child: Text(
               text,
               style: TextStyle(
-                fontSize: 14.sp,
+                fontSize: 14,
                 height: 1.6,
                 color: const Color(0xFF636E72),
               ),

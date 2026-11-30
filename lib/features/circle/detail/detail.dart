@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/circle/detail/bloc/bloc.dart';
 import 'package:beaver/features/circle/detail/bloc/event.dart';
 import 'package:beaver/features/circle/detail/bloc/state.dart';
@@ -151,7 +150,7 @@ class _CircleDetailViewState extends State<CircleDetailView> {
                   child: Text(
                     state.errorMessage ?? '加载失败',
                     style: TextStyle(
-                      fontSize: 14.sp,
+                      fontSize: 14,
                       color: const Color(0xFF636E72),
                     ),
                   ),
@@ -168,16 +167,16 @@ class _CircleDetailViewState extends State<CircleDetailView> {
                             },
                             child: ListView(
                               controller: _scrollController,
-                              padding: EdgeInsets.fromLTRB(12.w, 12.w, 12.w, 12.w),
+                              padding: EdgeInsets.fromLTRB(12, 12, 12, 12),
                               children: [
                                 if (post != null) ...[
                                   _buildPostContent(post),
                                   Padding(
-                                    padding: EdgeInsets.only(top: 12.w, bottom: 4.w),
+                                    padding: EdgeInsets.only(top: 12, bottom: 4),
                                     child: Text(
                                       '评论 ${post.commentCount}',
                                       style: TextStyle(
-                                        fontSize: 14.sp,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                         color: const Color(0xFF2D3436),
                                       ),
@@ -194,7 +193,7 @@ class _CircleDetailViewState extends State<CircleDetailView> {
                                   ),
                                   if (state.isLoadingComments)
                                     Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 16.w),
+                                      padding: EdgeInsets.symmetric(vertical: 16),
                                       child: const Center(
                                         child: CircularProgressIndicator(),
                                       ),
@@ -246,14 +245,14 @@ class _CircleDetailViewState extends State<CircleDetailView> {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.w),
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       color: const Color(0xFFF8F9FA),
       child: Row(
         children: [
           Expanded(
             child: Text(
               '回复 $display',
-              style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72)),
+              style: TextStyle(fontSize: 13, color: const Color(0xFF636E72)),
             ),
           ),
           GestureDetector(
@@ -262,7 +261,7 @@ class _CircleDetailViewState extends State<CircleDetailView> {
                     const SetCircleReplyTargetEvent(null),
                   );
             },
-            child: Icon(Icons.close, size: 18.w, color: const Color(0xFFB2BEC3)),
+            child: Icon(Icons.close, size: 18, color: const Color(0xFFB2BEC3)),
           ),
         ],
       ),
@@ -271,10 +270,10 @@ class _CircleDetailViewState extends State<CircleDetailView> {
 
   Widget _buildPostContent(IGetPostDetailRes post) {
     return Container(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8.w),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: const Color(0xFFEBEEF5)),
       ),
       child: Column(
@@ -283,16 +282,16 @@ class _CircleDetailViewState extends State<CircleDetailView> {
           Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(8.w),
+                borderRadius: BorderRadius.circular(8),
                 child: BeaverCachedImage(
                   fileUrl: post.avatar,
                   type: CacheType.avatar,
-                  width: 36.w,
-                  height: 36.w,
+                  width: 36,
+                  height: 36,
                   fit: BoxFit.cover,
                 ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,7 +299,7 @@ class _CircleDetailViewState extends State<CircleDetailView> {
                     Text(
                       post.userName,
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: const Color(0xFF2D3436),
                       ),
@@ -308,7 +307,7 @@ class _CircleDetailViewState extends State<CircleDetailView> {
                     Text(
                       _formatTime(post.createdAt),
                       style: TextStyle(
-                        fontSize: 11.sp,
+                        fontSize: 11,
                         color: const Color(0xFFB2BEC3),
                       ),
                     ),
@@ -318,56 +317,56 @@ class _CircleDetailViewState extends State<CircleDetailView> {
             ],
           ),
           if (post.title.isNotEmpty) ...[
-            SizedBox(height: 12.w),
+            SizedBox(height: 12),
             Text(
               post.title,
               style: TextStyle(
-                fontSize: 16.sp,
+                fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: const Color(0xFF2D3436),
               ),
             ),
           ],
           if (post.content.isNotEmpty) ...[
-            SizedBox(height: 8.w),
+            SizedBox(height: 8),
             Text(
               post.content,
               style: TextStyle(
-                fontSize: 14.sp,
+                fontSize: 14,
                 height: 1.5,
                 color: const Color(0xFF2D3436),
               ),
             ),
           ],
           if (post.files.isNotEmpty) ...[
-            SizedBox(height: 10.w),
+            SizedBox(height: 10),
             _buildImagesGrid(post.files),
           ],
-          SizedBox(height: 10.w),
+          SizedBox(height: 10),
           Row(
             children: [
               Icon(
                 post.isLiked ? Icons.favorite : Icons.favorite_border,
-                size: 14.w,
+                size: 14,
                 color: post.isLiked
                     ? const Color(0xFFFF4757)
                     : const Color(0xFF636E72),
               ),
-              SizedBox(width: 4.w),
+              SizedBox(width: 4),
               Text(
                 '${post.likeCount}',
                 style: TextStyle(
-                  fontSize: 12.sp,
+                  fontSize: 12,
                   color: const Color(0xFF636E72),
                 ),
               ),
-              SizedBox(width: 16.w),
-              Icon(Icons.chat_bubble_outline, size: 14.w, color: const Color(0xFF636E72)),
-              SizedBox(width: 4.w),
+              SizedBox(width: 16),
+              Icon(Icons.chat_bubble_outline, size: 14, color: const Color(0xFF636E72)),
+              SizedBox(width: 4),
               Text(
                 '${post.commentCount}',
                 style: TextStyle(
-                  fontSize: 12.sp,
+                  fontSize: 12,
                   color: const Color(0xFF636E72),
                 ),
               ),
@@ -388,7 +387,7 @@ class _CircleDetailViewState extends State<CircleDetailView> {
         final crossAxisCount = images.length == 1
             ? 1
             : (images.length == 2 || images.length == 4 ? 2 : 3);
-        final spacing = 2.w;
+        final spacing = 2.0;
         final itemWidth =
             (constraints.maxWidth - spacing * (crossAxisCount - 1)) /
                 crossAxisCount;
@@ -398,7 +397,7 @@ class _CircleDetailViewState extends State<CircleDetailView> {
           runSpacing: spacing,
           children: display.map((file) {
             return ClipRRect(
-              borderRadius: BorderRadius.circular(4.w),
+              borderRadius: BorderRadius.circular(4),
               child: SizedBox(
                 width: images.length == 1
                     ? constraints.maxWidth * 0.7

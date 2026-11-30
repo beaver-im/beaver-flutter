@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -28,7 +28,6 @@ import 'package:beaver/features/chat/detail/components/bottom/panels/tool/menu.d
 import 'package:beaver/features/chat/detail/bloc/state.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChatBottom extends StatefulWidget {
   final String conversationId;
@@ -44,7 +43,7 @@ class ChatBottom extends StatefulWidget {
 }
 
 class _ChatBottomState extends State<ChatBottom> {
-  double _keyboardHeight = 280.w;
+  double _keyboardHeight = 280;
   final FocusNode _focusNode = FocusNode();
   late TextEditingController _controller;
 
@@ -111,8 +110,11 @@ class _ChatBottomState extends State<ChatBottom> {
     );
   }
   Widget _buildPanelArea() {
-    if (widget.activePanel == ComposerPanelType.none) return SizedBox(height: 4.w);
-    return Container(height: _keyboardHeight, decoration: BoxDecoration(color: const Color(0xFFF8FAFC), border: Border(top: BorderSide(color: const Color(0xFFE9EDF2), width: 1.w))), child: _resolvePanel());
+    if (widget.activePanel == ComposerPanelType.none) return SizedBox(height: 4);
+    // 面板高度不再直接复用键盘高度：部分机型键盘 350~400，会把相册/表情面板撑得过高。
+    // 保留“跟随键盘”的下限，同时封顶 280，保证一屏能看到更多消息。
+    final panelHeight = _keyboardHeight.clamp(220.0, 280.0);
+    return Container(height: panelHeight, decoration: BoxDecoration(color: const Color(0xFFF8FAFC), border: Border(top: BorderSide(color: const Color(0xFFE9EDF2), width: 1))), child: _resolvePanel());
   }
   Widget _resolvePanel() {
     switch (widget.activePanel) {

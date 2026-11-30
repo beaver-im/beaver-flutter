@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -35,7 +35,6 @@ import 'package:beaver/types/api/circle.dart';
 import 'package:beaver/types/api/group.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 Future<void> showCardPreviewDialog(
@@ -461,7 +460,7 @@ class _CardPreviewDialogState extends State<_CardPreviewDialog> {
   Widget _buildBody({required bool expired}) {
     if (_loading) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: 24.w),
+        padding: EdgeInsets.symmetric(vertical: 24),
         child: const Center(
           child: CircularProgressIndicator(strokeWidth: 2),
         ),
@@ -470,12 +469,12 @@ class _CardPreviewDialogState extends State<_CardPreviewDialog> {
 
     if (_error != null) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: 16.w),
+        padding: EdgeInsets.symmetric(vertical: 16),
         child: Text(
           _error!,
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 13.sp,
+            fontSize: 13,
             color: const Color(0xFFF44336),
           ),
         ),
@@ -486,36 +485,36 @@ class _CardPreviewDialogState extends State<_CardPreviewDialog> {
       mainAxisSize: MainAxisSize.min,
       children: [
         BeaverAvatar(avatar: _avatar, size: 72),
-        SizedBox(height: 14.w),
+        SizedBox(height: 14),
         Text(
           _name,
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 17.sp,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: const Color(0xFF2D3436),
           ),
         ),
         if (_desc.isNotEmpty) ...[
-          SizedBox(height: 8.w),
+          SizedBox(height: 8),
           Text(
             _desc,
             textAlign: TextAlign.center,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 13.sp,
+              fontSize: 13,
               color: const Color(0xFF636E72),
               height: 1.4,
             ),
           ),
         ],
         if (expired) ...[
-          SizedBox(height: 10.w),
+          SizedBox(height: 10),
           Text(
             '名片已过期',
             style: TextStyle(
-              fontSize: 12.sp,
+              fontSize: 12,
               color: const Color(0xFFF44336),
             ),
           ),

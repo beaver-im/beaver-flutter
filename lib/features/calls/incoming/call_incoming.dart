@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/calls/incoming/bloc/bloc.dart';
 import 'package:beaver/features/calls/incoming/bloc/event.dart';
 import 'package:beaver/features/calls/incoming/bloc/state.dart';
@@ -156,14 +155,14 @@ class _CallInvitationPageState extends State<CallInvitationPage> {
                   SafeArea(
                     child: Column(
                       children: [
-                        SizedBox(height: 60.w),
+                        SizedBox(height: 60),
                         // 顶部提示
                         Text(
                           isIncoming 
                             ? '邀请你进行${callInfo?.callType == CallType.video ? "视频" : "语音"}通话' 
                             : '正在发送通话请求...',
                           style: TextStyle(
-                            fontSize: 18.sp, 
+                            fontSize: 18, 
                             color: Colors.white, 
                             fontWeight: FontWeight.w400,
                             letterSpacing: 0.5,
@@ -178,21 +177,21 @@ class _CallInvitationPageState extends State<CallInvitationPage> {
                             Container(
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                border: Border.all(color: Colors.white12, width: 2.w),
+                                border: Border.all(color: Colors.white12, width: 2),
                               ),
                               child: BeaverCachedImage(
                                 fileUrl: callInfo?.callerAvatar,
                                 type: CacheType.avatar,
-                                width: 120.w,
-                                height: 120.w,
-                                borderRadius: 60.w,
+                                width: 120,
+                                height: 120,
+                                borderRadius: 60,
                               ),
                             ),
-                            SizedBox(height: 24.w),
+                            SizedBox(height: 24),
                             Text(
                               callInfo?.callerName ?? '未知用户',
                               style: TextStyle(
-                                fontSize: 32.sp,
+                                fontSize: 32,
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -205,16 +204,16 @@ class _CallInvitationPageState extends State<CallInvitationPage> {
                         // 通话状态提示
                         if (state.status == CallStatus.ringing)
                           Padding(
-                            padding: EdgeInsets.only(bottom: 20.w),
+                            padding: EdgeInsets.only(bottom: 20),
                             child: Text(
                               isIncoming ? '等待接通...' : '等待对方接听...',
-                              style: TextStyle(fontSize: 14.sp, color: Colors.white60),
+                              style: TextStyle(fontSize: 14, color: Colors.white60),
                             ),
                           ),
                           
                         // 控制按钮
                         Padding(
-                          padding: EdgeInsets.only(bottom: 60.w, left: 30.w, right: 30.w),
+                          padding: EdgeInsets.only(bottom: 60, left: 30, right: 30),
                           child: isIncoming 
                             ? Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -268,8 +267,8 @@ class _CallInvitationPageState extends State<CallInvitationPage> {
         GestureDetector(
           onTap: onTap,
           child: Container(
-            width: 72.w,
-            height: 72.w,
+            width: 72,
+            height: 72,
             decoration: BoxDecoration(
               color: color,
               shape: BoxShape.circle,
@@ -281,13 +280,13 @@ class _CallInvitationPageState extends State<CallInvitationPage> {
                 ),
               ],
             ),
-            child: Icon(icon, size: 32.w, color: Colors.white),
+            child: Icon(icon, size: 32, color: Colors.white),
           ),
         ),
-        SizedBox(height: 12.w),
+        SizedBox(height: 12),
         Text(
           label,
-          style: TextStyle(fontSize: 14.w, color: Colors.white),
+          style: TextStyle(fontSize: 14, color: Colors.white),
         ),
       ],
     );

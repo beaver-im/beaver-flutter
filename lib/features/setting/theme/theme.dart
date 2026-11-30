@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/setting/theme/bloc/bloc.dart';
 import 'package:beaver/features/setting/theme/bloc/event.dart';
 import 'package:beaver/features/setting/theme/bloc/state.dart';
@@ -79,20 +78,20 @@ class _ThemePageState extends State<ThemePage> {
             showBackground: true,
             isScrollable: true,
             child: Container(
-              padding: EdgeInsets.all(16.w),
+              padding: EdgeInsets.all(16),
               child: Column(
                 children: [
                   // 主题选择卡片
                   Container(
-                    padding: EdgeInsets.all(20.w),
+                    padding: EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(20.w),
+                      borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.08),
-                          offset: Offset(0, 4.w),
-                          blurRadius: 12.w,
+                          offset: Offset(0, 4),
+                          blurRadius: 12,
                         ),
                       ],
                     ),
@@ -100,22 +99,22 @@ class _ThemePageState extends State<ThemePage> {
                       children: [
                         // 主题标题
                         Container(
-                          margin: EdgeInsets.only(bottom: 24.w),
+                          margin: EdgeInsets.only(bottom: 24),
                           child: Column(
                             children: [
                               Text(
                                 '选择主题',
                                 style: TextStyle(
-                                  fontSize: 18.w,
+                                  fontSize: 18,
                                   fontWeight: FontWeight.w600,
                                   color: const Color(0xFF2D3436),
                                 ),
                               ),
-                              SizedBox(height: 8.w),
+                              SizedBox(height: 8),
                               Text(
                                 '选择你喜欢的主题风格',
                                 style: TextStyle(
-                                  fontSize: 14.w,
+                                  fontSize: 14,
                                   color: const Color(0xFFB2BEC3),
                                 ),
                               ),
@@ -128,8 +127,8 @@ class _ThemePageState extends State<ThemePage> {
                           physics: const NeverScrollableScrollPhysics(),
                           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
-                            crossAxisSpacing: 16.w,
-                            mainAxisSpacing: 16.w,
+                            crossAxisSpacing: 16,
+                            mainAxisSpacing: 16,
                             childAspectRatio: 1.2,
                           ),
                           itemCount: state.availableThemes.length,
@@ -139,13 +138,13 @@ class _ThemePageState extends State<ThemePage> {
                             return GestureDetector(
                               onTap: () => _selectTheme(theme.name),
                               child: Container(
-                                padding: EdgeInsets.all(12.w),
+                                padding: EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   color: isActive ? const Color(0xFFFFE6D9) : const Color(0xFFF9FAFB),
-                                  borderRadius: BorderRadius.circular(12.w),
+                                  borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
                                     color: isActive ? const Color(0xFFFF7D45) : Colors.transparent,
-                                    width: 2.w,
+                                    width: 2,
                                   ),
                                 ),
                                 child: Column(
@@ -153,48 +152,48 @@ class _ThemePageState extends State<ThemePage> {
                                     // 主题预览
                                     Container(
                                       width: double.infinity,
-                                      height: 60.w,
-                                      margin: EdgeInsets.only(bottom: 8.w),
+                                      height: 60,
+                                      margin: EdgeInsets.only(bottom: 8),
                                       decoration: BoxDecoration(
                                         color: theme.colors.background,
-                                        borderRadius: BorderRadius.circular(8.w),
+                                        borderRadius: BorderRadius.circular(8),
                                         border: Border.all(
                                           color: theme.colors.divider,
-                                          width: 1.w,
+                                          width: 1,
                                         ),
                                       ),
                                       child: Column(
                                         children: [
                                           // 预览头部
                                           Container(
-                                            height: 16.w,
+                                            height: 16,
                                             decoration: BoxDecoration(
                                               color: theme.colors.primary,
                                               borderRadius: BorderRadius.only(
-                                                topLeft: Radius.circular(8.w),
-                                                topRight: Radius.circular(8.w),
+                                                topLeft: Radius.circular(8),
+                                                topRight: Radius.circular(8),
                                               ),
                                             ),
                                           ),
                                           // 预览内容
                                           Padding(
-                                            padding: EdgeInsets.all(6.w),
+                                            padding: EdgeInsets.all(6),
                                             child: Column(
                                               children: [
                                                 // 预览文本
                                                 Container(
-                                                  height: 8.w,
+                                                  height: 8,
                                                   width: double.infinity,
                                                   color: theme.colors.textBody.withOpacity(0.3),
                                                 ),
-                                                SizedBox(height: 3.w),
+                                                SizedBox(height: 3),
                                                 // 预览按钮
                                                 Container(
-                                                  height: 12.w,
-                                                  width: 60.w,
+                                                  height: 12,
+                                                  width: 60,
                                                   decoration: BoxDecoration(
                                                     color: theme.colors.primary,
-                                                    borderRadius: BorderRadius.circular(6.w),
+                                                    borderRadius: BorderRadius.circular(6),
                                                   ),
                                                 ),
                                               ],
@@ -207,26 +206,26 @@ class _ThemePageState extends State<ThemePage> {
                                     Text(
                                       theme.label,
                                       style: TextStyle(
-                                        fontSize: 14.w,
+                                        fontSize: 14,
                                         color: const Color(0xFF636E72),
                                       ),
                                     ),
                                     // 选中标记
                                     if (isActive)
                                       Container(
-                                        margin: EdgeInsets.only(top: 4.w),
-                                        width: 20.w,
-                                        height: 20.w,
+                                        margin: EdgeInsets.only(top: 4),
+                                        width: 20,
+                                        height: 20,
                                         decoration: BoxDecoration(
                                           color: const Color(0xFFFF7D45),
-                                          borderRadius: BorderRadius.circular(10.w),
+                                          borderRadius: BorderRadius.circular(10),
                                         ),
                                         alignment: Alignment.center,
                                         child: Text(
                                           '√',
                                           style: TextStyle(
                                             color: Colors.white,
-                                            fontSize: 12.w,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
@@ -240,18 +239,18 @@ class _ThemePageState extends State<ThemePage> {
                       ],
                     ),
                   ),
-                  SizedBox(height: 24.w),
+                  SizedBox(height: 24),
                   // 主题信息
                   Container(
-                    padding: EdgeInsets.all(20.w),
+                    padding: EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(20.w),
+                      borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.08),
-                          offset: Offset(0, 4.w),
-                          blurRadius: 12.w,
+                          offset: Offset(0, 4),
+                          blurRadius: 12,
                         ),
                       ],
                     ),
@@ -275,12 +274,12 @@ class _ThemePageState extends State<ThemePage> {
 
   Widget _buildInfoItem(String title, String value) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 12.w),
+      padding: EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
             color: const Color(0xFFEBEEF5),
-            width: 1.w,
+            width: 1,
           ),
         ),
       ),
@@ -290,14 +289,14 @@ class _ThemePageState extends State<ThemePage> {
           Text(
             title,
             style: TextStyle(
-              fontSize: 14.w,
+              fontSize: 14,
               color: const Color(0xFF636E72),
             ),
           ),
           Text(
             value,
             style: TextStyle(
-              fontSize: 14.w,
+              fontSize: 14,
               color: const Color(0xFF2D3436),
               fontWeight: FontWeight.w500,
             ),

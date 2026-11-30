@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -26,7 +26,6 @@ import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:beaver/store/ai/ai.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 const _tags = ['写周报', '深度研究', '整理文档', '总结今天'];
 
@@ -79,17 +78,17 @@ class _AiHomePageState extends State<AiHomePage> {
     await showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16.r))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (sheetContext) {
         return SafeArea(
           child: Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('选择执行环境', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
-                SizedBox(height: 12.h),
+                Text('选择执行环境', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
+                SizedBox(height: 12),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: const Text('云上'),
@@ -102,8 +101,8 @@ class _AiHomePageState extends State<AiHomePage> {
                 ),
                 if (computers.isEmpty)
                   Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12.h),
-                    child: Text('没有在线的电脑。请先在电脑上登录海狸。', style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72))),
+                    padding: EdgeInsets.symmetric(vertical: 12),
+                    child: Text('没有在线的电脑。请先在电脑上登录海狸。', style: TextStyle(fontSize: 13, color: const Color(0xFF636E72))),
                   ),
                 ...computers.map((device) {
                   final selected = store.state.computer?.deviceId == device.deviceId;
@@ -153,14 +152,14 @@ class _AiHomePageState extends State<AiHomePage> {
                 : Column(
               children: [
                 Padding(
-                  padding: EdgeInsets.fromLTRB(4.w, 8.h, 16.w, 0),
+                  padding: EdgeInsets.fromLTRB(4, 8, 16, 0),
                   child: Row(
                     children: [
                       IconButton(
                         onPressed: () => _scaffold.currentState?.openDrawer(),
                         icon: const Icon(Icons.menu, color: Color(0xFF2D3436)),
                       ),
-                      Text('海狸', style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
+                      Text('海狸', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
                       const Spacer(),
                       _EnvChip(label: computerName, onTap: _pickComputer),
                     ],
@@ -168,21 +167,21 @@ class _AiHomePageState extends State<AiHomePage> {
                 ),
                 Expanded(
                   child: ListView(
-                    padding: EdgeInsets.fromLTRB(20.w, 28.h, 20.w, 12.h),
+                    padding: EdgeInsets.fromLTRB(20, 28, 20, 12),
                     children: [
-                      Text('海狸，我帮你', style: TextStyle(fontSize: 28.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
-                      SizedBox(height: 8.h),
+                      Text('海狸，我帮你', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w600, color: const Color(0xFF2D3436))),
+                      SizedBox(height: 8),
                       Text(
                         state.cloudMode ? '当前是普通会话，不控制电脑' : '指令会在 $computerName 上执行',
-                        style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72)),
+                        style: TextStyle(fontSize: 13, color: const Color(0xFF636E72)),
                       ),
-                      SizedBox(height: 20.h),
+                      SizedBox(height: 20),
                       SizedBox(
-                        height: 36.h,
+                        height: 36,
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemCount: _tags.length,
-                          separatorBuilder: (context, index) => SizedBox(width: 8.w),
+                          separatorBuilder: (context, index) => SizedBox(width: 8),
                           itemBuilder: (_, index) {
                             return ActionChip(
                               label: Text(_tags[index]),
@@ -194,9 +193,9 @@ class _AiHomePageState extends State<AiHomePage> {
                         ),
                       ),
                       if (state.threads.isNotEmpty) ...[
-                        SizedBox(height: 28.h),
-                        Text('最近任务', style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72))),
-                        SizedBox(height: 8.h),
+                        SizedBox(height: 28),
+                        Text('最近任务', style: TextStyle(fontSize: 13, color: const Color(0xFF636E72))),
+                        SizedBox(height: 8),
                         ...state.threads.map((thread) {
                           return ListTile(
                             contentPadding: EdgeInsets.zero,
@@ -235,15 +234,15 @@ class _EnvChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16.r),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: const Color(0xFFEBEEF5)),
         ),
-        child: Text(label, style: TextStyle(fontSize: 13.sp, color: const Color(0xFF2D3436))),
+        child: Text(label, style: TextStyle(fontSize: 13, color: const Color(0xFF2D3436))),
       ),
     );
   }

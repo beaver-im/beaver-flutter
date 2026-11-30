@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/setting/update/bloc/bloc.dart';
 import 'package:beaver/features/setting/update/bloc/event.dart';
 import 'package:beaver/features/setting/update/bloc/state.dart';
@@ -96,49 +95,49 @@ class _UpdatePageState extends State<UpdatePage> with TickerProviderStateMixin {
             isScrollable: false,
             overlay: state.showUpdateModal ? _buildResultDialog(state) : null,
             child: SingleChildScrollView(
-              padding: EdgeInsets.all(24.w),
+              padding: EdgeInsets.all(24),
               child: Column(
                 children: [
                   Container(
                     width: double.infinity,
-                    padding: EdgeInsets.all(32.w),
-                    margin: EdgeInsets.only(bottom: 24.w),
+                    padding: EdgeInsets.all(32),
+                    margin: EdgeInsets.only(bottom: 24),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(16.w),
+                      borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.05),
-                          offset: Offset(0, 4.w),
-                          blurRadius: 20.w,
+                          offset: Offset(0, 4),
+                          blurRadius: 20,
                         ),
                       ],
                     ),
                     child: Column(
                       children: [
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(20.w),
+                          borderRadius: BorderRadius.circular(20),
                           child: Image.asset(
                             'assets/images/logo.png',
-                            width: 80.w,
-                            height: 80.w,
+                            width: 80,
+                            height: 80,
                             fit: BoxFit.cover,
                           ),
                         ),
-                        SizedBox(height: 16.w),
+                        SizedBox(height: 16),
                         Text(
                           'Beaver',
                           style: TextStyle(
-                            fontSize: 20.sp,
+                            fontSize: 20,
                             fontWeight: FontWeight.w600,
                             color: const Color(0xFF2D3436),
                           ),
                         ),
-                        SizedBox(height: 8.w),
+                        SizedBox(height: 8),
                         Text(
                           '当前版本 ${state.currentVersion}',
                           style: TextStyle(
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             color: const Color(0xFF636E72),
                           ),
                         ),
@@ -149,12 +148,12 @@ class _UpdatePageState extends State<UpdatePage> with TickerProviderStateMixin {
                     onTap: isChecking ? null : _checkUpdate,
                     child: Container(
                       width: double.infinity,
-                      height: 48.w,
+                      height: 48,
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
                           colors: [Color(0xFFFF7D45), Color(0xFFE86835)],
                         ),
-                        borderRadius: BorderRadius.circular(24.w),
+                        borderRadius: BorderRadius.circular(24),
                       ),
                       alignment: Alignment.center,
                       child: isChecking
@@ -165,19 +164,19 @@ class _UpdatePageState extends State<UpdatePage> with TickerProviderStateMixin {
                                   turns: _refreshIconController,
                                   child: SvgPicture.asset(
                                     'assets/images/update/refresh.svg',
-                                    width: 18.w,
-                                    height: 18.w,
+                                    width: 18,
+                                    height: 18,
                                     colorFilter: const ColorFilter.mode(
                                       Colors.white,
                                       BlendMode.srcIn,
                                     ),
                                   ),
                                 ),
-                                SizedBox(width: 8.w),
+                                SizedBox(width: 8),
                                 Text(
                                   '检查中...',
                                   style: TextStyle(
-                                    fontSize: 16.sp,
+                                    fontSize: 16,
                                     color: Colors.white,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -187,7 +186,7 @@ class _UpdatePageState extends State<UpdatePage> with TickerProviderStateMixin {
                           : Text(
                               '检查更新',
                               style: TextStyle(
-                                fontSize: 16.sp,
+                                fontSize: 16,
                                 color: Colors.white,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -196,11 +195,11 @@ class _UpdatePageState extends State<UpdatePage> with TickerProviderStateMixin {
                   ),
                   if (updateInfo?.lastCheckTime != null)
                     Padding(
-                      padding: EdgeInsets.only(top: 16.w),
+                      padding: EdgeInsets.only(top: 16),
                       child: Text(
                         '上次检查：${_formatLastCheckTime(updateInfo!.lastCheckTime)}',
                         style: TextStyle(
-                          fontSize: 12.sp,
+                          fontSize: 12,
                           color: const Color(0xFFB2BEC3),
                         ),
                       ),
@@ -248,37 +247,37 @@ class _UpdatePageState extends State<UpdatePage> with TickerProviderStateMixin {
             Text(
               'v${version.version} · ${version.size}',
               style: TextStyle(
-                fontSize: 14.sp,
+                fontSize: 14,
                 color: const Color(0xFFFF7D45),
                 fontWeight: FontWeight.w500,
               ),
             ),
             if (notes.isNotEmpty) ...[
-              SizedBox(height: 12.w),
+              SizedBox(height: 12),
               Text(
                 notes,
                 style: TextStyle(
-                  fontSize: 13.sp,
+                  fontSize: 13,
                   color: const Color(0xFF636E72),
                   height: 1.5,
                 ),
               ),
             ],
             if (updateInfo.isDownloading) ...[
-              SizedBox(height: 16.w),
+              SizedBox(height: 16),
               ClipRRect(
-                borderRadius: BorderRadius.circular(3.w),
+                borderRadius: BorderRadius.circular(3),
                 child: LinearProgressIndicator(
                   value: updateInfo.downloadProgress / 100,
-                  minHeight: 6.w,
+                  minHeight: 6,
                   backgroundColor: const Color(0xFFF0F2F5),
                   color: const Color(0xFFFF7D45),
                 ),
               ),
-              SizedBox(height: 8.w),
+              SizedBox(height: 8),
               Text(
                 '下载中 ${updateInfo.downloadProgress}%',
-                style: TextStyle(fontSize: 12.sp, color: const Color(0xFF636E72)),
+                style: TextStyle(fontSize: 12, color: const Color(0xFF636E72)),
               ),
             ],
           ],

@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/features/circle/feed/bloc/bloc.dart';
@@ -142,13 +141,13 @@ class _CircleFeedViewState extends State<CircleFeedView> {
     return GestureDetector(
       onTap: _openSetting,
       child: Container(
-        width: 36.w,
-        height: 36.w,
+        width: 36,
+        height: 36,
         alignment: Alignment.center,
         child: SvgPicture.asset(
           'assets/images/chat/more.svg',
-          width: 22.w,
-          height: 22.w,
+          width: 22,
+          height: 22,
         ),
       ),
     );
@@ -164,7 +163,7 @@ class _CircleFeedViewState extends State<CircleFeedView> {
           child: Text(
             name,
             style: TextStyle(
-              fontSize: 18.sp,
+              fontSize: 18,
               fontWeight: FontWeight.bold,
               color: const Color(0xFF333333),
             ),
@@ -172,7 +171,7 @@ class _CircleFeedViewState extends State<CircleFeedView> {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        SizedBox(width: 6.w),
+        SizedBox(width: 6),
         const CircleBadge(),
       ],
     );
@@ -198,12 +197,12 @@ class _CircleFeedViewState extends State<CircleFeedView> {
               _buildBody(state),
               if (_canPost)
                 Positioned(
-                  right: 16.w,
-                  bottom: 24.w,
+                  right: 16,
+                  bottom: 24,
                   child: FloatingActionButton(
                     backgroundColor: const Color(0xFFFF7D45),
                     onPressed: _openPostPage,
-                    child: Icon(Icons.edit, color: Colors.white, size: 22.w),
+                    child: Icon(Icons.edit, color: Colors.white, size: 22),
                   ),
                 ),
             ],
@@ -225,9 +224,9 @@ class _CircleFeedViewState extends State<CircleFeedView> {
           children: [
             Text(
               state.errorMessage ?? '加载失败',
-              style: TextStyle(fontSize: 14.sp, color: const Color(0xFF636E72)),
+              style: TextStyle(fontSize: 14, color: const Color(0xFF636E72)),
             ),
-            SizedBox(height: 12.w),
+            SizedBox(height: 12),
             TextButton(
               onPressed: () => context.read<CircleFeedBloc>().add(
                     const LoadCircleFeedEvent(refresh: true),
@@ -235,7 +234,7 @@ class _CircleFeedViewState extends State<CircleFeedView> {
               child: Text(
                 '点击重试',
                 style: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   color: const Color(0xFFFF7D45),
                 ),
               ),
@@ -257,7 +256,7 @@ class _CircleFeedViewState extends State<CircleFeedView> {
       },
       child: ListView.builder(
         controller: _scrollController,
-        padding: EdgeInsets.fromLTRB(16.w, 12.w, 16.w, _canPost ? 88.w : 24.w),
+        padding: EdgeInsets.fromLTRB(16, 12, 16, _canPost ? 88 : 24),
         itemCount: state.posts.length + 1 + (state.hasMore ? 1 : 0),
         itemBuilder: (context, index) {
           if (index == 0) {
@@ -267,7 +266,7 @@ class _CircleFeedViewState extends State<CircleFeedView> {
           final dataIndex = index - 1;
           if (dataIndex >= state.posts.length) {
             return Padding(
-              padding: EdgeInsets.symmetric(vertical: 20.w),
+              padding: EdgeInsets.symmetric(vertical: 20),
               child: const Center(child: CircularProgressIndicator()),
             );
           }
@@ -299,12 +298,12 @@ class _CircleFeedViewState extends State<CircleFeedView> {
   Widget _buildHeader(CircleFeedState state) {
     if (state.posts.isEmpty) {
       return Padding(
-        padding: EdgeInsets.only(bottom: 12.w),
+        padding: EdgeInsets.only(bottom: 12),
         child: Center(
           child: Text(
             _canPost ? '还没有帖子，来发第一条吧' : '还没有帖子',
             style: TextStyle(
-              fontSize: 14.sp,
+              fontSize: 14,
               color: const Color(0xFF636E72),
             ),
           ),

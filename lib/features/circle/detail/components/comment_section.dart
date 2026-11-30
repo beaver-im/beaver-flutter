@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/store/contact/contact.dart';
 import 'package:beaver/types/api/circle.dart';
@@ -71,11 +70,11 @@ class CircleCommentSection extends StatelessWidget {
   Widget build(BuildContext context) {
     if (comments.isEmpty) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: 40.w),
+        padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(
           child: Text(
             '暂无评论',
-            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF999999)),
+            style: TextStyle(fontSize: 14, color: const Color(0xFF999999)),
           ),
         ),
       );
@@ -86,9 +85,9 @@ class CircleCommentSection extends StatelessWidget {
     return ListView.separated(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.symmetric(vertical: 16.w),
+      padding: EdgeInsets.symmetric(vertical: 16),
       itemCount: comments.length,
-      separatorBuilder: (_, __) => SizedBox(height: 16.w),
+      separatorBuilder: (_, __) => SizedBox(height: 16),
       itemBuilder: (context, index) {
         final root = comments[index];
         final replies = root.children;
@@ -101,17 +100,17 @@ class CircleCommentSection extends StatelessWidget {
             _buildCommentItem(context, contactStore, root, showReplyTarget: false),
             if (replies.isNotEmpty)
               Container(
-                margin: EdgeInsets.only(left: 44.w, top: 8.w),
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.w),
+                margin: EdgeInsets.only(left: 44, top: 8),
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF8F9FA),
-                  borderRadius: BorderRadius.circular(10.w),
+                  borderRadius: BorderRadius.circular(10),
                 ),
                 child: Column(
                   children: [
                     for (final reply in replies)
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: 8.w),
+                        padding: EdgeInsets.symmetric(vertical: 8),
                         child: _buildCommentItem(
                           context,
                           contactStore,
@@ -125,13 +124,13 @@ class CircleCommentSection extends StatelessWidget {
               ),
             if (totalCount > loadedCount)
               Padding(
-                padding: EdgeInsets.only(left: 44.w, top: 8.w),
+                padding: EdgeInsets.only(left: 44, top: 8),
                 child: GestureDetector(
                   onTap: () => onLoadMoreChildren(root),
                   child: Text(
                     '展开更多回复',
                     style: TextStyle(
-                      fontSize: 13.sp,
+                      fontSize: 13,
                       color: const Color(0xFF576B95),
                     ),
                   ),
@@ -158,16 +157,16 @@ class CircleCommentSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(6.w),
+          borderRadius: BorderRadius.circular(6),
           child: BeaverCachedImage(
             fileUrl: avatar,
             type: CacheType.avatar,
-            width: size.w,
-            height: size.w,
+            width: size,
+            height: size,
             fit: BoxFit.cover,
           ),
         ),
-        SizedBox(width: 8.w),
+        SizedBox(width: 8),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -175,12 +174,12 @@ class CircleCommentSection extends StatelessWidget {
               Text(
                 name,
                 style: TextStyle(
-                  fontSize: 13.sp,
+                  fontSize: 13,
                   fontWeight: FontWeight.w500,
                   color: const Color(0xFF576B95),
                 ),
               ),
-              SizedBox(height: 4.w),
+              SizedBox(height: 4),
               Text.rich(
                 TextSpan(
                   children: [
@@ -188,14 +187,14 @@ class CircleCommentSection extends StatelessWidget {
                       TextSpan(
                         text: '回复 ${comment.replyToUserName}：',
                         style: TextStyle(
-                          fontSize: 14.sp,
+                          fontSize: 14,
                           color: const Color(0xFF576B95),
                         ),
                       ),
                     TextSpan(
                       text: comment.content,
                       style: TextStyle(
-                        fontSize: 14.sp,
+                        fontSize: 14,
                         color: const Color(0xFF2D3436),
                         height: 1.4,
                       ),
@@ -203,23 +202,23 @@ class CircleCommentSection extends StatelessWidget {
                   ],
                 ),
               ),
-              SizedBox(height: 6.w),
+              SizedBox(height: 6),
               Row(
                 children: [
                   Text(
                     _formatTime(comment.createdAt),
                     style: TextStyle(
-                      fontSize: 11.sp,
+                      fontSize: 11,
                       color: const Color(0xFFB2BEC3),
                     ),
                   ),
-                  SizedBox(width: 16.w),
+                  SizedBox(width: 16),
                   GestureDetector(
                     onTap: () => onReply(comment),
                     child: Text(
                       '回复',
                       style: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: 12,
                         color: const Color(0xFF636E72),
                       ),
                     ),

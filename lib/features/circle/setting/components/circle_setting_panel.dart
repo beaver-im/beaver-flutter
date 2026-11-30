@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -24,7 +24,6 @@ import 'package:beaver/store/contact/contact.dart';
 import 'package:beaver/types/api/circle.dart';
 import 'package:beaver/types/cache.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// 圈子设置面板（对齐群聊设置 / PC 圈子详情）
 class CircleSettingPanel extends StatelessWidget {
@@ -71,7 +70,7 @@ class CircleSettingPanel extends StatelessWidget {
       children: [
         _buildHeader(),
         _buildMembersSection(context),
-        SizedBox(height: 12.w),
+        SizedBox(height: 12),
         _buildActionList(),
       ],
     );
@@ -79,22 +78,22 @@ class CircleSettingPanel extends StatelessWidget {
 
   Widget _buildHeader() {
     return Container(
-      margin: EdgeInsets.only(bottom: 12.w),
-      padding: EdgeInsets.all(16.w),
+      margin: EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
           BeaverCachedImage(
             fileUrl: avatar,
             type: CacheType.avatar,
-            width: 52.w,
-            height: 52.w,
-            borderRadius: 12.w,
+            width: 52,
+            height: 52,
+            borderRadius: 12,
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,27 +101,27 @@ class CircleSettingPanel extends StatelessWidget {
                 Text(
                   name.isNotEmpty ? name : '圈子',
                   style: TextStyle(
-                    fontSize: 16.sp,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: const Color(0xFF2D3436),
                   ),
                 ),
-                SizedBox(height: 4.w),
+                SizedBox(height: 4),
                 Text(
                   '圈ID: $circleId  ·  ${members.length}人',
                   style: TextStyle(
-                    fontSize: 12.sp,
+                    fontSize: 12,
                     color: const Color(0xFF636E72),
                   ),
                 ),
                 if (description.isNotEmpty) ...[
-                  SizedBox(height: 4.w),
+                  SizedBox(height: 4),
                   Text(
                     description,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 12.sp,
+                      fontSize: 12,
                       color: const Color(0xFF99A3AD),
                     ),
                   ),
@@ -139,10 +138,10 @@ class CircleSettingPanel extends StatelessWidget {
     final displayMembers = members.take(canManage ? 19 : 20).toList();
 
     return Container(
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,19 +149,19 @@ class CircleSettingPanel extends StatelessWidget {
           Text(
             '圈成员',
             style: TextStyle(
-              fontSize: 15.sp,
+              fontSize: 15,
               fontWeight: FontWeight.w600,
               color: const Color(0xFF2D3436),
             ),
           ),
-          SizedBox(height: 16.w),
+          SizedBox(height: 16),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 5,
-              mainAxisSpacing: 12.w,
-              crossAxisSpacing: 12.w,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
               childAspectRatio: 0.8,
             ),
             itemCount: displayMembers.length + (canManage ? 1 : 0),
@@ -196,32 +195,32 @@ class CircleSettingPanel extends StatelessWidget {
             BeaverCachedImage(
               fileUrl: displayAvatar,
               type: CacheType.avatar,
-              width: 44.w,
-              height: 44.w,
-              borderRadius: 8.w,
+              width: 44,
+              height: 44,
+              borderRadius: 8,
             ),
             if (canManage && member.role != 1)
               Positioned(
-                top: -4.w,
-                right: -4.w,
+                top: -4,
+                right: -4,
                 child: GestureDetector(
                   onTap: () => _confirmRemove(context, member),
                   child: Container(
-                    padding: EdgeInsets.all(2.w),
+                    padding: EdgeInsets.all(2),
                     decoration: const BoxDecoration(
                       color: Color(0xFFFF5252),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.close, size: 10.w, color: Colors.white),
+                    child: Icon(Icons.close, size: 10, color: Colors.white),
                   ),
                 ),
               ),
           ],
         ),
-        SizedBox(height: 4.w),
+        SizedBox(height: 4),
         Text(
           displayName,
-          style: TextStyle(fontSize: 11.sp, color: const Color(0xFF636E72)),
+          style: TextStyle(fontSize: 11, color: const Color(0xFF636E72)),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -262,19 +261,19 @@ class CircleSettingPanel extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            width: 44.w,
-            height: 44.w,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
               color: const Color(0xFFF9FAFB),
-              borderRadius: BorderRadius.circular(8.w),
+              borderRadius: BorderRadius.circular(8),
               border: Border.all(color: const Color(0xFFEBEEF5)),
             ),
-            child: Icon(Icons.add, color: const Color(0xFFB2BEC3), size: 24.w),
+            child: Icon(Icons.add, color: const Color(0xFFB2BEC3), size: 24),
           ),
-          SizedBox(height: 4.w),
+          SizedBox(height: 4),
           Text(
             '邀请',
-            style: TextStyle(fontSize: 11.sp, color: const Color(0xFF636E72)),
+            style: TextStyle(fontSize: 11, color: const Color(0xFF636E72)),
           ),
         ],
       ),
@@ -286,14 +285,14 @@ class CircleSettingPanel extends StatelessWidget {
       children: [
         _tileCard(
           child: ListTile(
-            contentPadding: EdgeInsets.symmetric(horizontal: 14.w),
+            contentPadding: EdgeInsets.symmetric(horizontal: 14),
             title: Text(
               '分享圈子',
-              style: TextStyle(fontSize: 15.sp, color: const Color(0xFF2D3436)),
+              style: TextStyle(fontSize: 15, color: const Color(0xFF2D3436)),
             ),
             trailing: Icon(
               Icons.chevron_right,
-              size: 20.w,
+              size: 20,
               color: const Color(0xFFCBD2DA),
             ),
             onTap: onShare,
@@ -301,10 +300,10 @@ class CircleSettingPanel extends StatelessWidget {
         ),
         _tileCard(
           child: ListTile(
-            contentPadding: EdgeInsets.symmetric(horizontal: 14.w),
+            contentPadding: EdgeInsets.symmetric(horizontal: 14),
             title: Text(
               '置顶聊天',
-              style: TextStyle(fontSize: 15.sp, color: const Color(0xFF2D3436)),
+              style: TextStyle(fontSize: 15, color: const Color(0xFF2D3436)),
             ),
             trailing: Switch(
               value: isTop,
@@ -315,10 +314,10 @@ class CircleSettingPanel extends StatelessWidget {
         ),
         _tileCard(
           child: ListTile(
-            contentPadding: EdgeInsets.symmetric(horizontal: 14.w),
+            contentPadding: EdgeInsets.symmetric(horizontal: 14),
             title: Text(
               '消息免打扰',
-              style: TextStyle(fontSize: 15.sp, color: const Color(0xFF2D3436)),
+              style: TextStyle(fontSize: 15, color: const Color(0xFF2D3436)),
             ),
             trailing: Switch(
               value: isMuted,
@@ -327,15 +326,15 @@ class CircleSettingPanel extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: 12.w),
+        SizedBox(height: 12),
         _tileCard(
           child: ListTile(
-            contentPadding: EdgeInsets.symmetric(horizontal: 14.w),
+            contentPadding: EdgeInsets.symmetric(horizontal: 14),
             title: Center(
               child: Text(
                 isOwner ? '解散圈子' : '退出圈子',
                 style: TextStyle(
-                  fontSize: 15.sp,
+                  fontSize: 15,
                   color: const Color(0xFFF44336),
                   fontWeight: FontWeight.w600,
                 ),
@@ -350,10 +349,10 @@ class CircleSettingPanel extends StatelessWidget {
 
   Widget _tileCard({required Widget child}) {
     return Container(
-      margin: EdgeInsets.only(bottom: 12.w),
+      margin: EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12.w),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: child,
     );

@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/features/circle/list/bloc/bloc.dart';
@@ -147,10 +146,10 @@ class _CircleListPageState extends State<CircleListPage> {
         );
       },
       child: ListView.separated(
-        padding: EdgeInsets.symmetric(vertical: 8.w),
+        padding: EdgeInsets.symmetric(vertical: 8),
         itemCount: state.circles.length,
         separatorBuilder: (_, __) =>
-            Divider(height: 1.w, indent: 72.w, color: const Color(0xFFEBEEF5)),
+            Divider(height: 1, indent: 72, color: const Color(0xFFEBEEF5)),
         itemBuilder: (context, index) {
           return _buildCircleItem(state.circles[index]);
         },
@@ -160,13 +159,13 @@ class _CircleListPageState extends State<CircleListPage> {
 
   Widget _buildFab() {
     return Positioned(
-      bottom: 20.w,
-      right: 20.w,
+      bottom: 20,
+      right: 20,
       child: GestureDetector(
         onTap: _openCreateDialog,
         child: Container(
-          width: 48.w,
-          height: 48.w,
+          width: 48,
+          height: 48,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: const LinearGradient(
@@ -177,16 +176,16 @@ class _CircleListPageState extends State<CircleListPage> {
             boxShadow: [
               BoxShadow(
                 color: const Color(0xFFE86835).withValues(alpha: 0.4),
-                offset: Offset(0, 4.w),
-                blurRadius: 12.w,
+                offset: Offset(0, 4),
+                blurRadius: 12,
               ),
             ],
           ),
           child: Center(
             child: SvgPicture.asset(
               'assets/icons/group/add.svg',
-              width: 20.w,
-              height: 20.w,
+              width: 20,
+              height: 20,
             ),
           ),
         ),
@@ -197,33 +196,33 @@ class _CircleListPageState extends State<CircleListPage> {
   Widget _buildEmptyState() {
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(32.w),
+        padding: EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(
               'assets/icons/friend/circle.svg',
-              width: 48.w,
-              height: 48.w,
+              width: 48,
+              height: 48,
               colorFilter: const ColorFilter.mode(
                 Color(0xFFB2BEC3),
                 BlendMode.srcIn,
               ),
             ),
-            SizedBox(height: 16.w),
+            SizedBox(height: 16),
             Text(
               '还没有加入任何圈子',
               style: TextStyle(
-                fontSize: 16.sp,
+                fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: const Color(0xFF2D3436),
               ),
             ),
-            SizedBox(height: 8.w),
+            SizedBox(height: 8),
             Text(
               '圈子仅支持邀请或分享链接加入，暂不提供搜索发现',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13.sp, color: const Color(0xFF636E72)),
+              style: TextStyle(fontSize: 13, color: const Color(0xFF636E72)),
             ),
           ],
         ),
@@ -232,9 +231,9 @@ class _CircleListPageState extends State<CircleListPage> {
   }
 
   Widget _buildCircleItem(ICircleListItem circle) {
-    final avatarSize = 44.w;
+    final avatarSize = 44.0;
     return ListTile(
-      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.w),
+      contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       leading: SizedBox(
         width: avatarSize,
         height: avatarSize,
@@ -245,7 +244,7 @@ class _CircleListPageState extends State<CircleListPage> {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 15.sp,
+          fontSize: 15,
           fontWeight: FontWeight.w500,
           color: const Color(0xFF2D3436),
         ),
@@ -256,15 +255,15 @@ class _CircleListPageState extends State<CircleListPage> {
             : '${circle.memberCount} 位成员',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 12.sp, color: const Color(0xFF636E72)),
+        style: TextStyle(fontSize: 12, color: const Color(0xFF636E72)),
       ),
       trailing: SizedBox(
-        width: 16.w,
-        height: 16.w,
+        width: 16,
+        height: 16,
         child: SvgPicture.asset(
           'assets/icons/common/arrow-right.svg',
-          width: 16.w,
-          height: 16.w,
+          width: 16,
+          height: 16,
           colorFilter:
               const ColorFilter.mode(Color(0xFFB2BEC3), BlendMode.srcIn),
         ),

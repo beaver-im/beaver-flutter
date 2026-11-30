@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -31,7 +31,6 @@ import 'package:beaver/features/chat/detail/components/content/message/file.dart
 import 'package:beaver/features/chat/detail/components/content/message/emoji.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'bloc/detail_bloc.dart';
 import 'bloc/detail_event.dart';
 import 'bloc/detail_state.dart';
@@ -86,7 +85,7 @@ class ForwardDetailPage extends StatelessWidget {
     }
 
     return ListView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.w),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       itemCount: state.messages.length,
       itemBuilder: (context, index) {
         final message = state.messages[index];
@@ -97,12 +96,12 @@ class ForwardDetailPage extends StatelessWidget {
 
   Widget _buildMessageRow(MessageModel message) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 20.w),
+      padding: EdgeInsets.only(bottom: 20),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BeaverAvatar(avatar: message.avatar, size: 32),
-          SizedBox(width: 8.w),
+          SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,30 +111,30 @@ class ForwardDetailPage extends StatelessWidget {
                     Text(
                       message.nickname ?? '用户',
                       style: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: 12,
                         color: const Color(0xFF636E72),
                       ),
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: 8),
                     Text(
                       _formatTime(message.createdAt),
                       style: TextStyle(
-                        fontSize: 11.sp,
+                        fontSize: 11,
                         color: const Color(0xFFB2BEC3),
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 4.w),
+                SizedBox(height: 4),
                 Container(
                   padding: message.type == MessageType.emoji
                       ? EdgeInsets.zero
-                      : EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.w),
+                      : EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: message.type == MessageType.emoji
                       ? null
                       : BoxDecoration(
                           color: const Color(0xFFF9FAFB),
-                          borderRadius: BorderRadius.circular(12.w),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                   child: _resolveMessageWidget(message),
                 ),

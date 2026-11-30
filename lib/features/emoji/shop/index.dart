@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -23,7 +23,6 @@ import 'package:beaver/api/emoji.dart';
 import 'package:beaver/types/api/emoji.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:beaver/common/logger/index.dart';
 
@@ -103,7 +102,7 @@ class _EmojiShopScreenState extends State<EmojiShopScreen> {
           '表情商店',
           style: TextStyle(
             color: const Color(0xFF1D2129),
-            fontSize: 18.sp,
+            fontSize: 18,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -111,7 +110,7 @@ class _EmojiShopScreenState extends State<EmojiShopScreen> {
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new, size: 20.w, color: Colors.black),
+          icon: Icon(Icons.arrow_back_ios_new, size: 20, color: Colors.black),
           onPressed: () => context.pop(),
         ),
       ),
@@ -128,11 +127,11 @@ class _EmojiShopScreenState extends State<EmojiShopScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.store_outlined, size: 80.w, color: Colors.grey[300]),
-          SizedBox(height: 16.h),
+          Icon(Icons.store_outlined, size: 80, color: Colors.grey[300]),
+          SizedBox(height: 16),
           Text(
             '没有找到表情包',
-            style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+            style: TextStyle(color: Colors.grey, fontSize: 14),
           ),
         ],
       ),
@@ -141,11 +140,11 @@ class _EmojiShopScreenState extends State<EmojiShopScreen> {
 
   Widget _buildList() {
     return GridView.builder(
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(16),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: 16.w,
-        crossAxisSpacing: 16.w,
+        mainAxisSpacing: 16,
+        crossAxisSpacing: 16,
         childAspectRatio: 0.75,
       ),
       itemCount: _packages.length,
@@ -160,7 +159,7 @@ class _EmojiShopScreenState extends State<EmojiShopScreen> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -188,20 +187,20 @@ class _EmojiShopScreenState extends State<EmojiShopScreen> {
                 ),
                 if (item.type == 'official')
                   Positioned(
-                    top: 8.w,
-                    right: 8.w,
+                    top: 8,
+                    right: 8,
                     child: Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 6.w,
-                        vertical: 2.w,
+                        horizontal: 6,
+                        vertical: 2,
                       ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFFF7D45),
-                        borderRadius: BorderRadius.circular(4.r),
+                        borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         '官方',
-                        style: TextStyle(color: Colors.white, fontSize: 10.sp),
+                        style: TextStyle(color: Colors.white, fontSize: 10),
                       ),
                     ),
                   ),
@@ -209,7 +208,7 @@ class _EmojiShopScreenState extends State<EmojiShopScreen> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.all(10.w),
+            padding: EdgeInsets.all(10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -218,20 +217,20 @@ class _EmojiShopScreenState extends State<EmojiShopScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: const Color(0xFF1D2129),
                   ),
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: 4),
                 Text(
                   '${item.emojiCount}个表情',
-                  style: TextStyle(fontSize: 11.sp, color: Colors.grey),
+                  style: TextStyle(fontSize: 11, color: Colors.grey),
                 ),
-                SizedBox(height: 8.h),
+                SizedBox(height: 8),
                 SizedBox(
                   width: double.infinity,
-                  height: 30.h,
+                  height: 30,
                   child: ElevatedButton(
                     onPressed: () => _handleSubscribe(item),
                     style: ElevatedButton.styleFrom(
@@ -243,14 +242,14 @@ class _EmojiShopScreenState extends State<EmojiShopScreen> {
                           : Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.r),
+                        borderRadius: BorderRadius.circular(15),
                       ),
                       padding: EdgeInsets.zero,
                     ),
                     child: Text(
                       item.isCollected ? '已添加' : '添加',
                       style: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

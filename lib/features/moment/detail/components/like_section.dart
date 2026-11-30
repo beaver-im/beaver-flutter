@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/types/api/moment.dart';
 import 'package:beaver/types/cache.dart';
@@ -36,11 +35,11 @@ class MomentLikeSection extends StatelessWidget {
   Widget build(BuildContext context) {
     if (likes.isEmpty) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: 40.w),
+        padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(
           child: Text(
             '暂无点赞',
-            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF999999)),
+            style: TextStyle(fontSize: 14, color: const Color(0xFF999999)),
           ),
         ),
       );
@@ -49,10 +48,10 @@ class MomentLikeSection extends StatelessWidget {
     final contactStore = context.read<ContactStore>();
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 16.w),
+      padding: EdgeInsets.symmetric(vertical: 16),
       child: Wrap(
-        spacing: 16.w,
-        runSpacing: 16.w,
+        spacing: 16,
+        runSpacing: 16,
         children: likes.map((like) {
           final info = contactStore.getContact(like.userId);
           final name = info?.nickname.isNotEmpty == true
@@ -61,14 +60,14 @@ class MomentLikeSection extends StatelessWidget {
           final avatar = info?.avatar ?? like.avatar;
 
           return SizedBox(
-            width: 60.w,
+            width: 60,
             child: Column(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(25.w),
+                  borderRadius: BorderRadius.circular(25),
                   child: SizedBox(
-                    width: 50.w,
-                    height: 50.w,
+                    width: 50,
+                    height: 50,
                     child: BeaverCachedImage(
                       fileUrl: avatar,
                       type: CacheType.avatar,
@@ -76,14 +75,14 @@ class MomentLikeSection extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 6.w),
+                SizedBox(height: 6),
                 Text(
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 12.sp,
+                    fontSize: 12,
                     color: const Color(0xFF333333),
                   ),
                 ),

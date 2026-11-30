@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -29,7 +29,6 @@ import 'package:beaver/types/business/chat.dart';
 import 'package:beaver/types/business/message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart';
 
@@ -175,17 +174,17 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
 
   Widget _buildSearchBar() {
     return Padding(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(12),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.w),
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: const Color(0xFFF1F2F6),
-          borderRadius: BorderRadius.circular(8.w),
+          borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
           children: [
-            Icon(Icons.search, size: 20.w, color: const Color(0xFF99A3AD)),
-            SizedBox(width: 8.w),
+            Icon(Icons.search, size: 20, color: const Color(0xFF99A3AD)),
+            SizedBox(width: 8),
             Expanded(
               child: TextField(
                 onChanged: (val) => setState(() => _query = val),
@@ -196,7 +195,7 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
                   isDense: true,
                   contentPadding: EdgeInsets.zero,
                 ),
-                style: TextStyle(fontSize: 14.sp),
+                style: TextStyle(fontSize: 14),
               ),
             ),
           ],
@@ -210,7 +209,7 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
       return Center(
         child: Text(
           '暂无会话',
-          style: TextStyle(fontSize: 14.sp, color: const Color(0xFFB2BEC3)),
+          style: TextStyle(fontSize: 14, color: const Color(0xFFB2BEC3)),
         ),
       );
     }
@@ -226,7 +225,7 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
               ? null
               : () => setState(() => _selectedId = item.conversationId),
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
               color: isSelected
                   ? const Color(0xFFFF7D45).withValues(alpha: 0.06)
@@ -234,26 +233,26 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
               border: Border(
                 bottom: BorderSide(
                   color: const Color(0xFFE9EDF2),
-                  width: 1.w,
+                  width: 1,
                 ),
               ),
             ),
             child: Row(
               children: [
                 BeaverAvatar(avatar: item.avatar, size: 40),
-                SizedBox(width: 12.w),
+                SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     item.nickname,
                     style: TextStyle(
-                      fontSize: 16.sp,
+                      fontSize: 16,
                       color: const Color(0xFF2D3436),
                     ),
                   ),
                 ),
                 Container(
-                  width: 22.w,
-                  height: 22.w,
+                  width: 22,
+                  height: 22,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: isSelected
@@ -263,11 +262,11 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
                       color: isSelected
                           ? const Color(0xFFFF7D45)
                           : const Color(0xFFDFE6E9),
-                      width: 1.5.w,
+                      width: 1.5,
                     ),
                   ),
                   child: isSelected
-                      ? Icon(Icons.check, size: 14.w, color: Colors.white)
+                      ? Icon(Icons.check, size: 14, color: Colors.white)
                       : null,
                 ),
               ],
@@ -284,11 +283,11 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
     required VoidCallback onConfirm,
   }) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.w),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: const Color(0xFFF9FAFB),
         border: Border(
-          top: BorderSide(color: const Color(0xFFEBEEF5), width: 1.w),
+          top: BorderSide(color: const Color(0xFFEBEEF5), width: 1),
         ),
       ),
       child: SafeArea(
@@ -303,7 +302,7 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   fontWeight:
                       selected == null ? FontWeight.w400 : FontWeight.w600,
                   color: selected == null
@@ -312,16 +311,16 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
                 ),
               ),
             ),
-            SizedBox(width: 12.w),
+            SizedBox(width: 12),
             GestureDetector(
               onTap: canConfirm ? onConfirm : null,
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.w),
+                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 10),
                 decoration: BoxDecoration(
                   color: canConfirm
                       ? const Color(0xFFFF7D45)
                       : const Color(0xFFFFD1BD),
-                  borderRadius: BorderRadius.circular(6.w),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   _sending
@@ -329,7 +328,7 @@ class _SelectConversationPageState extends State<SelectConversationPage> {
                       : (_isSendMode ? '发送' : '确定'),
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 15.sp,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

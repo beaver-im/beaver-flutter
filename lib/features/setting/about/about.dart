@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/setting/about/bloc/bloc.dart';
 import 'package:beaver/features/setting/about/bloc/event.dart';
 import 'package:beaver/features/setting/about/bloc/state.dart';
@@ -53,7 +52,7 @@ class _AboutPageState extends State<AboutPage>
       duration: const Duration(seconds: 6),
     )..repeat(reverse: true);
 
-    _floatAnimation = Tween<double>(begin: 0, end: -10.w).animate(
+    _floatAnimation = Tween<double>(begin: 0, end: -10).animate(
       CurvedAnimation(parent: _floatController, curve: Curves.easeInOut),
     );
   }
@@ -111,11 +110,11 @@ class _AboutPageState extends State<AboutPage>
                       Expanded(
                         child: SingleChildScrollView(
                           physics: const BouncingScrollPhysics(),
-                          padding: EdgeInsets.symmetric(horizontal: 24.w),
+                          padding: EdgeInsets.symmetric(horizontal: 24),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              SizedBox(height: 10.w),
+                              SizedBox(height: 10),
                               // 应用 Logo (带浮动动画)
                               AnimatedBuilder(
                                 animation: _floatAnimation,
@@ -126,12 +125,12 @@ class _AboutPageState extends State<AboutPage>
                                   );
                                 },
                                 child: Container(
-                                  width: 100.w, // 200rpx
-                                  height: 100.w,
-                                  margin: EdgeInsets.only(bottom: 32.w),
+                                  width: 100, // 200rpx
+                                  height: 100,
+                                  margin: EdgeInsets.only(bottom: 32),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(
-                                      38.w,
+                                      38,
                                     ), // 76rpx
                                     gradient: const LinearGradient(
                                       begin: Alignment.topLeft,
@@ -146,8 +145,8 @@ class _AboutPageState extends State<AboutPage>
                                         color: const Color(
                                           0xFFFF7D45,
                                         ).withOpacity(0.3),
-                                        offset: Offset(0, 12.w), // 24rpx
-                                        blurRadius: 24.w, // 48rpx
+                                        offset: Offset(0, 12), // 24rpx
+                                        blurRadius: 24, // 48rpx
                                       ),
                                     ],
                                   ),
@@ -158,12 +157,12 @@ class _AboutPageState extends State<AboutPage>
                                         top: 0,
                                         left: 0,
                                         right: 0,
-                                        height: 45.w,
+                                        height: 45,
                                         child: Container(
                                           decoration: BoxDecoration(
                                             borderRadius: BorderRadius.only(
-                                              topLeft: Radius.circular(38.w),
-                                              topRight: Radius.circular(38.w),
+                                              topLeft: Radius.circular(38),
+                                              topRight: Radius.circular(38),
                                             ),
                                             gradient: LinearGradient(
                                               begin: Alignment.topCenter,
@@ -179,12 +178,12 @@ class _AboutPageState extends State<AboutPage>
                                       Center(
                                         child: ClipRRect(
                                           borderRadius: BorderRadius.circular(
-                                            38.w,
+                                            38,
                                           ),
                                           child: Image.asset(
                                             'assets/images/logo.png',
-                                            width: 60.w,
-                                            height: 60.w,
+                                            width: 60,
+                                            height: 60,
                                             fit: BoxFit.contain,
                                           ),
                                         ),
@@ -199,15 +198,15 @@ class _AboutPageState extends State<AboutPage>
                                 clipBehavior: Clip.none,
                                 children: [
                                   Positioned(
-                                    bottom: 2.w,
-                                    left: -6.w,
-                                    right: -6.w,
-                                    height: 10.w,
+                                    bottom: 2,
+                                    left: -6,
+                                    right: -6,
+                                    height: 10,
                                     child: Container(
                                       decoration: BoxDecoration(
                                         color: const Color(0xFFFFE6D9),
                                         borderRadius: BorderRadius.circular(
-                                          6.w,
+                                          6,
                                         ),
                                       ),
                                     ),
@@ -215,44 +214,44 @@ class _AboutPageState extends State<AboutPage>
                                   Text(
                                     appInfo.name,
                                     style: TextStyle(
-                                      fontSize: 32.sp, // 64rpx
+                                      fontSize: 32, // 64rpx
                                       fontWeight: FontWeight.w800,
                                       color: const Color(0xFF2D3436),
                                     ),
                                   ),
                                 ],
                               ),
-                              SizedBox(height: 12.w), // 24rpx
+                              SizedBox(height: 12), // 24rpx
                               // 版本号
                               Container(
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: 16.w,
-                                  vertical: 6.w,
+                                  horizontal: 16,
+                                  vertical: 6,
                                 ), // 32rpx, 12rpx
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFFFE6D9),
                                   borderRadius: BorderRadius.circular(
-                                    20.w,
+                                    20,
                                   ), // 40rpx
                                 ),
                                 child: Text(
                                   appInfo.version,
                                   style: TextStyle(
-                                    fontSize: 16.sp, // 32rpx
+                                    fontSize: 16, // 32rpx
                                     color: const Color(0xFFFF7D45),
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 24.w), // 48rpx
+                              SizedBox(height: 24), // 48rpx
                               // 关于文字 (富文本)
                               SizedBox(
-                                width: 300.w, // 600rpx
+                                width: 300, // 600rpx
                                 child: RichText(
                                   textAlign: TextAlign.center,
                                   text: TextSpan(
                                     style: TextStyle(
-                                      fontSize: 17.sp, // 34rpx
+                                      fontSize: 17, // 34rpx
                                       color: const Color(0xFF636E72),
                                       height: 1.8,
                                     ),
@@ -283,35 +282,35 @@ class _AboutPageState extends State<AboutPage>
                                   ),
                                 ),
                               ),
-                              SizedBox(height: 40.w), // 80rpx
+                              SizedBox(height: 40), // 80rpx
                               // 团队信息
                               Column(
                                 children: [
                                   Text(
                                     '由',
                                     style: TextStyle(
-                                      fontSize: 14.sp, // 28rpx
+                                      fontSize: 14, // 28rpx
                                       color: const Color(0xFFB2BEC3),
                                     ),
                                   ),
-                                  SizedBox(height: 8.w), // 16rpx
+                                  SizedBox(height: 8), // 16rpx
                                   Text(
                                     appInfo.developer,
                                     style: TextStyle(
-                                      fontSize: 18.sp, // 36rpx
+                                      fontSize: 18, // 36rpx
                                       fontWeight: FontWeight.w600,
                                       color: const Color(0xFF2D3436),
                                     ),
                                   ),
-                                  SizedBox(height: 24.w), // 48rpx
+                                  SizedBox(height: 24), // 48rpx
                                   Text(
                                     '© 2025 版权所有',
                                     style: TextStyle(
-                                      fontSize: 12.sp, // 24rpx
+                                      fontSize: 12, // 24rpx
                                       color: const Color(0xFFB2BEC3),
                                     ),
                                   ),
-                                  SizedBox(height: 20.w), // 40rpx
+                                  SizedBox(height: 20), // 40rpx
                                 ],
                               ),
                             ],
@@ -335,11 +334,11 @@ class _AboutPageState extends State<AboutPage>
         children: [
           // 渐变背景圆形 1
           Positioned(
-            top: -160.w, // -320rpx
-            right: -100.w, // -200rpx
+            top: -160, // -320rpx
+            right: -100, // -200rpx
             child: Container(
-              width: 300.w, // 600rpx
-              height: 300.w,
+              width: 300, // 600rpx
+              height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
@@ -355,11 +354,11 @@ class _AboutPageState extends State<AboutPage>
           ),
           // 渐变背景圆形 2
           Positioned(
-            bottom: -100.w, // -200rpx
-            left: -100.w, // -200rpx
+            bottom: -100, // -200rpx
+            left: -100, // -200rpx
             child: Container(
-              width: 200.w, // 400rpx
-              height: 200.w,
+              width: 200, // 400rpx
+              height: 200,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
@@ -402,14 +401,15 @@ class _AboutPageState extends State<AboutPage>
     double? bottom,
     double? right,
   }) {
+    final screenSize = MediaQuery.sizeOf(context);
     return Positioned(
-      top: top != null ? ScreenUtil().screenHeight * top : null,
-      left: left != null ? ScreenUtil().screenWidth * left : null,
-      bottom: bottom != null ? ScreenUtil().screenHeight * bottom : null,
-      right: right != null ? ScreenUtil().screenWidth * right : null,
+      top: top != null ? screenSize.height * top : null,
+      left: left != null ? screenSize.width * left : null,
+      bottom: bottom != null ? screenSize.height * bottom : null,
+      right: right != null ? screenSize.width * right : null,
       child: Container(
-        width: 12.w, // 24rpx
-        height: 12.w,
+        width: 12, // 24rpx
+        height: 12,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: const Color(0xFFFFE6D9).withOpacity(opacity),
@@ -420,8 +420,8 @@ class _AboutPageState extends State<AboutPage>
 
   Widget _buildNavbar() {
     return Container(
-      height: 56.w, // 112rpx
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      height: 56, // 112rpx
+      padding: EdgeInsets.symmetric(horizontal: 16),
       width: double.infinity,
       child: Stack(
         alignment: Alignment.center,
@@ -431,24 +431,24 @@ class _AboutPageState extends State<AboutPage>
             child: GestureDetector(
               onTap: _goBack,
               child: Container(
-                width: 40.w, // 80rpx
-                height: 40.w,
+                width: 40, // 80rpx
+                height: 40,
                 decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.9),
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.08),
-                      offset: Offset(0, 4.w), // 8rpx
-                      blurRadius: 12.w, // 24rpx
+                      offset: Offset(0, 4), // 8rpx
+                      blurRadius: 12, // 24rpx
                     ),
                   ],
                 ),
                 alignment: Alignment.center,
                 child: SvgPicture.asset(
                   'assets/images/common/arrow-left.svg',
-                  width: 20.w, // 40rpx
-                  height: 20.w,
+                  width: 20, // 40rpx
+                  height: 20,
                   colorFilter: const ColorFilter.mode(
                     Color(0xFF2D3436),
                     BlendMode.srcIn,
@@ -460,7 +460,7 @@ class _AboutPageState extends State<AboutPage>
           Text(
             '关于我们',
             style: TextStyle(
-              fontSize: 18.sp, // 36rpx
+              fontSize: 18, // 36rpx
               fontWeight: FontWeight.w600,
               color: const Color(0xFF2D3436),
             ),
@@ -478,15 +478,15 @@ class _TiledSvgBackground extends StatelessWidget {
       builder: (context, constraints) {
         return Stack(
           children: [
-            for (double x = 0; x < constraints.maxWidth; x += 60.w)
-              for (double y = 0; y < constraints.maxHeight; y += 60.w)
+            for (double x = 0; x < constraints.maxWidth; x += 60)
+              for (double y = 0; y < constraints.maxHeight; y += 60)
                 Positioned(
                   left: x,
                   top: y,
                   child: SvgPicture.asset(
                     'assets/images/common/pattern.svg',
-                    width: 60.w,
-                    height: 60.w,
+                    width: 60,
+                    height: 60,
                   ),
                 ),
           ],

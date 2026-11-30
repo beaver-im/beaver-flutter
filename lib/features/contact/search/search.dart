@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/contact/search/bloc/bloc.dart';
 import 'package:beaver/features/contact/search/bloc/event.dart';
 import 'package:beaver/features/contact/search/bloc/state.dart';
@@ -82,7 +81,7 @@ class _SearchContactPageState extends State<SearchContactPage> {
           child: Column(
             children: [
               _buildSearchBar(),
-              SizedBox(height: 12.w),
+              SizedBox(height: 12),
               _buildSearchContent(),
             ],
           ),
@@ -94,37 +93,37 @@ class _SearchContactPageState extends State<SearchContactPage> {
   Widget _buildSearchBar() {
     return Container(
       color: Colors.white,
-      padding: EdgeInsets.fromLTRB(16.w, 12.w, 8.w, 12.w),
+      padding: EdgeInsets.fromLTRB(16, 12, 8, 12),
       child: Row(
         children: [
           Expanded(
             child: Container(
-              height: 40.w,
+              height: 40,
               decoration: BoxDecoration(
                 color: const Color(0xFFF1F2F6),
-                borderRadius: BorderRadius.circular(6.w),
+                borderRadius: BorderRadius.circular(6),
               ),
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              padding: EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
                   Icon(
                     Icons.search,
                     color: const Color(0xFFB2BEC3),
-                    size: 20.w,
+                    size: 20,
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: 8),
                   Expanded(
                     child: TextField(
                       controller: _searchController,
                       textInputAction: TextInputAction.search,
                       style: TextStyle(
-                        fontSize: 15.sp,
+                        fontSize: 15,
                         color: const Color(0xFF2D3436),
                       ),
                       decoration: InputDecoration(
                         hintText: '账号 / 手机号 / 邮箱',
                         hintStyle: TextStyle(
-                          fontSize: 15.sp,
+                          fontSize: 15,
                           color: const Color(0xFFB2BEC3),
                         ),
                         border: InputBorder.none,
@@ -149,7 +148,7 @@ class _SearchContactPageState extends State<SearchContactPage> {
                       child: Icon(
                         Icons.cancel,
                         color: const Color(0xFFB2BEC3),
-                        size: 18.w,
+                        size: 18,
                       ),
                     ),
                 ],
@@ -161,7 +160,7 @@ class _SearchContactPageState extends State<SearchContactPage> {
             child: Text(
               '搜索',
               style: TextStyle(
-                fontSize: 15.sp,
+                fontSize: 15,
                 color: const Color(0xFFFF7D45),
                 fontWeight: FontWeight.w600,
               ),
@@ -178,7 +177,7 @@ class _SearchContactPageState extends State<SearchContactPage> {
     }
     return Column(
       children: [
-        SizedBox(height: 32.w),
+        SizedBox(height: 32),
         _buildMyQrcode(),
       ],
     );
@@ -189,7 +188,7 @@ class _SearchContactPageState extends State<SearchContactPage> {
       builder: (context, state) {
         if (state.status == SearchContactStatus.loading) {
           return Container(
-            margin: EdgeInsets.only(top: 40.w),
+            margin: EdgeInsets.only(top: 40),
             child: const Center(
               child: CircularProgressIndicator(color: Color(0xFFFF7D45)),
             ),
@@ -199,16 +198,16 @@ class _SearchContactPageState extends State<SearchContactPage> {
         if (state.status == SearchContactStatus.success && state.user != null) {
           final user = state.user!;
           return Container(
-            margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.w),
-            padding: EdgeInsets.all(16.w),
+            margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12.w),
+              borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(0.04),
-                  blurRadius: 10.w,
-                  offset: Offset(0, 4.w),
+                  blurRadius: 10,
+                  offset: Offset(0, 4),
                 ),
               ],
             ),
@@ -217,11 +216,11 @@ class _SearchContactPageState extends State<SearchContactPage> {
                 BeaverCachedImage(
                   fileUrl: user.avatar,
                   type: CacheType.avatar,
-                  width: 50.w,
-                  height: 50.w,
-                  borderRadius: 8.w,
+                  width: 50,
+                  height: 50,
+                  borderRadius: 8,
                 ),
-                SizedBox(width: 16.w),
+                SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -229,18 +228,18 @@ class _SearchContactPageState extends State<SearchContactPage> {
                       Text(
                         user.nickname,
                         style: TextStyle(
-                          fontSize: 16.sp,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF2D3436),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      SizedBox(height: 4.w),
+                      SizedBox(height: 4),
                       Text(
                         '海狸号: ${user.userId}',
                         style: TextStyle(
-                          fontSize: 13.sp,
+                          fontSize: 13,
                           color: const Color(0xFFB2BEC3),
                         ),
                         maxLines: 1,
@@ -249,25 +248,25 @@ class _SearchContactPageState extends State<SearchContactPage> {
                     ],
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: 12),
                 GestureDetector(
                   onTap: () {
                     _searchBloc.add(AddFriendEvent(user.userId));
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 8.w,
+                      horizontal: 16,
+                      vertical: 8,
                     ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFF7D45),
-                      borderRadius: BorderRadius.circular(16.w),
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
                       '添加',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 13.sp,
+                        fontSize: 13,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -282,19 +281,19 @@ class _SearchContactPageState extends State<SearchContactPage> {
             (state.status == SearchContactStatus.success &&
                 state.user == null)) {
           return Container(
-            margin: EdgeInsets.only(top: 40.w),
+            margin: EdgeInsets.only(top: 40),
             child: Column(
               children: [
                 Icon(
                   Icons.search_off_rounded,
-                  size: 64.w,
+                  size: 64,
                   color: const Color(0xFFDFE6E9),
                 ),
-                SizedBox(height: 16.w),
+                SizedBox(height: 16),
                 Text(
                   state.errorMessage ?? '未查找到该用户',
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     color: const Color(0xFFB2BEC3),
                   ),
                 ),
@@ -315,18 +314,18 @@ class _SearchContactPageState extends State<SearchContactPage> {
         children: [
           Icon(
             Icons.qr_code_2_rounded,
-            size: 20.w,
+            size: 20,
             color: const Color(0xFF636E72),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 8),
           Text(
             '我的扫描二维码快速添加',
-            style: TextStyle(fontSize: 14.sp, color: const Color(0xFF636E72)),
+            style: TextStyle(fontSize: 14, color: const Color(0xFF636E72)),
           ),
-          SizedBox(width: 4.w),
+          SizedBox(width: 4),
           Icon(
             Icons.keyboard_arrow_right,
-            size: 20.w,
+            size: 20,
             color: const Color(0xFFB2BEC3),
           ),
         ],

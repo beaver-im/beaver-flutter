@@ -1,7 +1,7 @@
 # Beaver IM Mobile (Flutter)
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.0.5-blue.svg)](VERSION)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-blue.svg)](https://flutter.dev/)
 [![Dart](https://img.shields.io/badge/Dart-3.x-blue.svg)](https://dart.dev/)
 [![QQ Groups](https://img.shields.io/badge/QQ_Groups-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
@@ -10,7 +10,7 @@ Mobile instant messaging application for Beaver IM built with Flutter and Dart f
 
 Core Closed Loop: `beaver-flutter` paired with [beaver-server](https://github.com/beaver-im/beaver-server) forms a complete IM closed loop. `beaver-server-package/` and `beaver-desktop-package/` are independent, optional value-added services and capability packs—core IM works normally without them.
 
-**Current Version: [3.0.4](VERSION)** (see [`VERSION`](VERSION) at repository root, synced with `pubspec.yaml`)
+**Current Version: [3.0.5](VERSION)** (see [`VERSION`](VERSION) at repository root, synced with `pubspec.yaml`)
 
 [English](README_EN.md) | [中文](README.md)
 
@@ -113,9 +113,9 @@ All repositories live under the GitHub `beaver-im` organization. Core clients an
 
 ## Documentation & Help
 
-- **Detailed Documentation**: [Beaver IM Docs](https://wsrh8888.github.io/beaver-docs/)
+- **Detailed Documentation**: [Beaver IM Docs](https://beaver-im.github.io/beaver-docs/)
 - **Video Tutorial**: [Bilibili Tutorial](https://www.bilibili.com/video/BV1HrrKYeEB4/)
-- **Experience Package Download**: [Beaver IM Android Experience Package](https://github.com/wsrh8888/beaver-docs/releases/download/lastest/latest.apk)
+- **Experience Package Download**: [Beaver IM Android Experience Package](https://github.com/beaver-im/beaver-docs/releases/download/lastest/latest.apk)
 - **QQ Groups**:
   - [1013328597](https://qm.qq.com/q/82rbf7QBzO) - Group 1
   - [1044762885](https://qm.qq.com/q/82rbf7QBzO) - Group 2
@@ -155,7 +155,7 @@ Summary:
 - Do not delete or alter `LICENSE`, whether paid or free
 
 Full disclaimer & attribution: [LEGAL.md](LEGAL.md)<br>
-Commercial product lines & pricing: [Copyright & Commercial Licensing](https://wsrh8888.github.io/beaver-docs/community/license.html)<br>
+Commercial product lines & pricing: [Copyright & Commercial Licensing](https://beaver-im.github.io/beaver-docs/community/license.html)<br>
 Contact: [751135385@qq.com](mailto:751135385@qq.com)
 
 ## Star History

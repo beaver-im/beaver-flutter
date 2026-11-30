@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -27,7 +27,6 @@ import 'package:beaver/types/business/emoji.dart';
 import 'package:beaver/router/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class EmojiPanel extends StatefulWidget {
@@ -80,10 +79,10 @@ class _EmojiPanelState extends State<EmojiPanel> {
 
   Widget _buildTabs(EmojiStoreState state) {
     return Container(
-      height: 48.w,
+      height: 48,
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: const Color(0xFFF1F2F6), width: 1.w)),
+        border: Border(top: BorderSide(color: const Color(0xFFF1F2F6), width: 1)),
       ),
       child: ListView(
         scrollDirection: Axis.horizontal,
@@ -109,12 +108,12 @@ class _EmojiPanelState extends State<EmojiPanel> {
         setState(() => _activeTab = id);
       },
       child: Container(
-        width: 50.w,
+        width: 50,
         alignment: Alignment.center,
         color: isSelected ? const Color(0xFFF1F2F6) : Colors.transparent,
         child: Icon(
           icon,
-          size: 24.w,
+          size: 24,
           color: isSelected ? const Color(0xFFFF7D45) : const Color(0xFF99A3AD),
         ),
       ),
@@ -129,15 +128,15 @@ class _EmojiPanelState extends State<EmojiPanel> {
         context.read<EmojiStore>().loadPackageEmojis(package.packageId);
       },
       child: Container(
-        width: 50.w,
-        padding: EdgeInsets.all(10.w),
+        width: 50,
+        padding: EdgeInsets.all(10),
         alignment: Alignment.center,
         color: isSelected ? const Color(0xFFF1F2F6) : Colors.transparent,
         child: BeaverCachedImage(
           fileUrl: package.coverFile,
-          width: 28.w,
-          height: 28.w,
-          placeholder: Icon(Icons.image, size: 22.w, color: Colors.grey),
+          width: 28,
+          height: 28,
+          placeholder: Icon(Icons.image, size: 22, color: Colors.grey),
         ),
       ),
     );

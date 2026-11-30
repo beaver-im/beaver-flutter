@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -32,7 +32,6 @@ import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/shared/ui/toast/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/store/group/group.dart';
 import 'package:beaver/store/group/group_member.dart';
 import 'package:beaver/store/contact/contact.dart';
@@ -159,13 +158,13 @@ class _GroupSettingView extends StatelessWidget {
   Widget _buildBody(BuildContext context, GroupSettingState state) {
     if (state.status == GroupSettingStatus.loading) {
       return SizedBox(
-        height: 400.w,
+        height: 400,
         child: const Center(child: CircularProgressIndicator()),
       );
     }
     if (state.status == GroupSettingStatus.error) {
       return SizedBox(
-        height: 400.w,
+        height: 400,
         child: Center(child: Text(state.errorMessage ?? '加载失败')),
       );
     }
@@ -174,7 +173,7 @@ class _GroupSettingView extends StatelessWidget {
     }
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(12.w, 8.w, 12.w, 24.w),
+      padding: EdgeInsets.fromLTRB(12, 8, 12, 24),
       child: _buildPanel(context, state),
     );
   }

@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/setting/agreement/bloc/bloc.dart';
 import 'package:beaver/features/setting/agreement/bloc/event.dart';
 import 'package:beaver/features/setting/agreement/bloc/state.dart';
@@ -73,17 +72,17 @@ class _AgreementPageState extends State<AgreementPage> {
             showBackground: false,
             isScrollable: true,
             child: Container(
-              padding: EdgeInsets.all(16.w),
+              padding: EdgeInsets.all(16),
               child: Container(
-                padding: EdgeInsets.all(32.w),
+                padding: EdgeInsets.all(32),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(16.w),
+                  borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.05),
-                      offset: Offset(0, 4.w),
-                      blurRadius: 20.w,
+                      offset: Offset(0, 4),
+                      blurRadius: 20,
                     ),
                   ],
                 ),
@@ -95,35 +94,35 @@ class _AgreementPageState extends State<AgreementPage> {
                       child: Text(
                         'Beaver用户服务协议',
                         style: TextStyle(
-                          fontSize: 24.w,
+                          fontSize: 24,
                           fontWeight: FontWeight.w600,
                           color: const Color(0xFF2D3436),
                         ),
                       ),
                     ),
-                    SizedBox(height: 8.w),
+                    SizedBox(height: 8),
                     // 更新日期
                     Center(
                       child: Text(
                         '更新日期：2025年1月1日',
                         style: TextStyle(
-                          fontSize: 12.w,
+                          fontSize: 12,
                           color: const Color(0xFFB2BEC3),
                         ),
                       ),
                     ),
-                    SizedBox(height: 24.w),
+                    SizedBox(height: 24),
                     // 介绍
                     Text(
                       '欢迎您使用Beaver！本协议是您与Beaver之间关于使用我们提供的产品和服务的法律协议。请您在注册和使用前仔细阅读本协议的全部内容。',
                       style: TextStyle(
-                        fontSize: 14.w,
+                        fontSize: 14,
                         height: 1.6,
                         color: const Color(0xFF636E72),
                       ),
                       textAlign: TextAlign.justify,
                     ),
-                    SizedBox(height: 24.w),
+                    SizedBox(height: 24),
                     // 服务介绍
                     _buildSection(
                       title: '1. 服务介绍',
@@ -212,23 +211,23 @@ class _AgreementPageState extends State<AgreementPage> {
                     ),
                     // 联系方式
                     Container(
-                      margin: EdgeInsets.only(top: 32.w),
+                      margin: EdgeInsets.only(top: 32),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             '如果您对我们的服务条款有任何疑问或建议，请通过以下方式与我们联系：',
                             style: TextStyle(
-                              fontSize: 14.w,
+                              fontSize: 14,
                               height: 1.6,
                               color: const Color(0xFF636E72),
                             ),
                           ),
-                          SizedBox(height: 8.w),
+                          SizedBox(height: 8),
                           Text(
                             'support@beaver.com',
                             style: TextStyle(
-                              fontSize: 14.w,
+                              fontSize: 14,
                               height: 1.6,
                               color: const Color(0xFFFF7D45),
                             ),
@@ -253,23 +252,23 @@ class _AgreementPageState extends State<AgreementPage> {
     String? additionalContent,
   }) {
     return Container(
-      margin: EdgeInsets.only(top: 24.w),
+      margin: EdgeInsets.only(top: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
             style: TextStyle(
-              fontSize: 16.w,
+              fontSize: 16,
               fontWeight: FontWeight.w600,
               color: const Color(0xFF2D3436),
             ),
           ),
-          SizedBox(height: 12.w),
+          SizedBox(height: 12),
           Text(
             content,
             style: TextStyle(
-              fontSize: 14.w,
+              fontSize: 14,
               height: 1.6,
               color: const Color(0xFF636E72),
             ),
@@ -277,7 +276,7 @@ class _AgreementPageState extends State<AgreementPage> {
           ),
           if (listItems != null && listItems.isNotEmpty)
             Container(
-              margin: EdgeInsets.only(top: 12.w, bottom: 16.w),
+              margin: EdgeInsets.only(top: 12, bottom: 16),
               child: Column(
                 children: listItems.map((item) => _buildListItem(item)).toList(),
               ),
@@ -286,7 +285,7 @@ class _AgreementPageState extends State<AgreementPage> {
             Text(
               additionalContent,
               style: TextStyle(
-                fontSize: 14.w,
+                fontSize: 14,
                 height: 1.6,
                 color: const Color(0xFF636E72),
               ),
@@ -299,17 +298,17 @@ class _AgreementPageState extends State<AgreementPage> {
 
   Widget _buildListItem(String text) {
     return Container(
-      margin: EdgeInsets.only(bottom: 8.w),
-      padding: EdgeInsets.only(left: 16.w),
+      margin: EdgeInsets.only(bottom: 8),
+      padding: EdgeInsets.only(left: 16),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 6.w,
-            height: 6.w,
-            margin: EdgeInsets.only(top: 7.w, right: 10.w),
+            width: 6,
+            height: 6,
+            margin: EdgeInsets.only(top: 7, right: 10),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(3.w),
+              borderRadius: BorderRadius.circular(3),
               color: const Color(0xFFFF7D45),
             ),
           ),
@@ -317,7 +316,7 @@ class _AgreementPageState extends State<AgreementPage> {
             child: Text(
               text,
               style: TextStyle(
-                fontSize: 14.w,
+                fontSize: 14,
                 height: 1.6,
                 color: const Color(0xFF636E72),
               ),

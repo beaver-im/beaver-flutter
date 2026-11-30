@@ -79,6 +79,7 @@ fvm flutter run --dart-define=ENV=dev
 | 脚本 | 作用 |
 |------|------|
 | `scripts/run-dev.bat` | 启动到小米/红米 M2006J10C（`454pukytzlrkp7bm`），ENV=dev |
+| `scripts/run-dev-pad.bat` | 启动到雷电模拟器平板（`emulator-5572`），ENV=dev |
 | `scripts/run-test.bat` | 启动，自动选设备，ENV=test |
 | `scripts/run-prod.bat` | 启动，自动选设备，ENV=prod |
 
@@ -86,12 +87,13 @@ fvm flutter run --dart-define=ENV=dev
 
 ```bat
 scripts\run-dev.bat
+scripts\run-dev-pad.bat
 scripts\run-test.bat
 scripts\run-prod.bat
 ```
 
-> `run-dev.bat` 强制指定小米设备 `454pukytzlrkp7bm`（改手机需更新脚本里的 `DEVICE_ID`）；
-> `run-test.bat` / `run-prod.bat` 不带 `-d`，由 Flutter 自动选设备。
+> `run-dev.bat` 强制指定小米设备 `454pukytzlrkp7bm`，`run-dev-pad.bat` 强制指定雷电模拟器 `emulator-5572`（改设备需更新脚本里的 `DEVICE_ID`；雷电端口会随实例编号变化，先 `adb devices -l` 核对）；
+> `run-test.bat` / `run-prod.bat` 不带 `-d`，由 Flutter 自动选设备（当前同时连着手机和模拟器时会报多设备歧义）。
 
 ### 2.4 热重载快捷键（run 会话中）
 

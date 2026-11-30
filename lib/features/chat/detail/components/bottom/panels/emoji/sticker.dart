@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -26,7 +26,6 @@ import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/store/emoji/emoji.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StickerGrid extends StatelessWidget {
   final String conversationId;
@@ -46,11 +45,11 @@ class StickerGrid extends StatelessWidget {
               }
 
               return GridView.builder(
-                padding: EdgeInsets.all(12.w),
+                padding: EdgeInsets.all(12),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 4,
-                  mainAxisSpacing: 12.w,
-                  crossAxisSpacing: 12.w,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
                 ),
                 itemCount: favorites.length,
                 itemBuilder: (context, index) {
@@ -76,9 +75,9 @@ class StickerGrid extends StatelessWidget {
                     child: Container(
                       decoration: BoxDecoration(
                         color: const Color(0xFFF1F2F6),
-                        borderRadius: BorderRadius.circular(8.w),
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      padding: EdgeInsets.all(8.w),
+                      padding: EdgeInsets.all(8),
                       child: BeaverCachedImage(
                         fileUrl: sticker.fileKey,
                         fit: BoxFit.contain,
@@ -101,11 +100,11 @@ class StickerGrid extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.favorite_border, size: 48.w, color: Colors.grey[300]),
-          SizedBox(height: 12.h),
+          Icon(Icons.favorite_border, size: 48, color: Colors.grey[300]),
+          SizedBox(height: 12),
           Text(
             '暂无收藏表情',
-            style: TextStyle(color: Colors.grey[400], fontSize: 13.sp),
+            style: TextStyle(color: Colors.grey[400], fontSize: 13),
           ),
         ],
       ),

@@ -1,7 +1,7 @@
 # Beaver IM Mobile (Flutter)
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.4-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-3.0.5-blue.svg)](VERSION)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-blue.svg)](https://flutter.dev/)
 [![Dart](https://img.shields.io/badge/Dart-3.x-blue.svg)](https://dart.dev/)
 [![QQ群](https://img.shields.io/badge/QQ群-1013328597%2B-blue.svg)](https://qm.qq.com/q/82rbf7QBzO)
@@ -10,7 +10,7 @@
 
 核心闭环独立可用：`beaver-flutter` 与 [beaver-server](https://github.com/beaver-im/beaver-server) 自身即构成完整的即时通讯闭环；`beaver-server-package/` 与 `beaver-desktop-package/` 均为独立可选的增值服务/能力包，不部署也不影响核心 IM 正常使用。
 
-**当前版本：[3.0.4](VERSION)**（以仓库根目录 [`VERSION`](VERSION) 文件为准，与 `pubspec.yaml` 同步）
+**当前版本：[3.0.5](VERSION)**（以仓库根目录 [`VERSION`](VERSION) 文件为准，与 `pubspec.yaml` 同步）
 
 [English](README_EN.md) | [中文](README.md)
 
@@ -113,9 +113,9 @@
 
 ## 文档与帮助
 
-- **详细文档**：[Beaver IM 文档](https://wsrh8888.github.io/beaver-docs/)
+- **详细文档**：[Beaver IM 文档](https://beaver-im.github.io/beaver-docs/)
 - **视频教程**：[B站教程](https://www.bilibili.com/video/BV1HrrKYeEB4/)
-- **体验包下载**：[海狸IM Android体验包](https://github.com/wsrh8888/beaver-docs/releases/download/lastest/latest.apk)
+- **体验包下载**：[海狸IM Android体验包](https://github.com/beaver-im/beaver-docs/releases/download/lastest/latest.apk)
 - **QQ群**：
   - [1013328597](https://qm.qq.com/q/82rbf7QBzO) - 群一
   - [1044762885](https://qm.qq.com/q/82rbf7QBzO) - 群二
@@ -155,7 +155,7 @@
 - 无论是否付费，不得删除或篡改 `LICENSE`
 
 完整免责与署名要求：[LEGAL.md](LEGAL.md)<br>
-商业授权产品线与报价：[版权与商业授权](https://wsrh8888.github.io/beaver-docs/community/license.html)<br>
+商业授权产品线与报价：[版权与商业授权](https://beaver-im.github.io/beaver-docs/community/license.html)<br>
 联系：[751135385@qq.com](mailto:751135385@qq.com)
 
 ## Star 历史

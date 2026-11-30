@@ -2,26 +2,25 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/moment/detail/bloc/bloc.dart';
 import 'package:beaver/features/moment/detail/bloc/event.dart';
 import 'package:beaver/features/moment/detail/bloc/state.dart';
@@ -154,7 +153,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
                       child: Text(
                         state.errorMessage ?? '加载失败',
                         style: TextStyle(
-                          fontSize: 14.sp,
+                          fontSize: 14,
                           color: const Color(0xFF636E72),
                         ),
                       ),
@@ -171,7 +170,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
                             },
                             child: ListView(
                               controller: _scrollController,
-                              padding: EdgeInsets.fromLTRB(12.w, 12.w, 12.w, 12.w),
+                              padding: EdgeInsets.fromLTRB(12, 12, 12, 12),
                               children: [
                                 if (moment != null) ...[
                                   _buildMomentContent(
@@ -194,7 +193,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
                                     MomentLikeSection(likes: moment.likes),
                                   if (state.isLoadingComments)
                                     Padding(
-                                      padding: EdgeInsets.symmetric(vertical: 16.w),
+                                      padding: EdgeInsets.symmetric(vertical: 16),
                                       child: const Center(
                                         child: CircularProgressIndicator(),
                                       ),
@@ -255,14 +254,14 @@ class _MomentDetailViewState extends State<MomentDetailView> {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.w),
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       color: const Color(0xFFFFF4EC),
       child: Row(
         children: [
           Expanded(
             child: Text(
               '正在回复 $name',
-              style: TextStyle(fontSize: 13.sp, color: const Color(0xFFE86835)),
+              style: TextStyle(fontSize: 13, color: const Color(0xFFE86835)),
             ),
           ),
           GestureDetector(
@@ -271,7 +270,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
             },
             child: Text(
               '取消',
-              style: TextStyle(fontSize: 13.sp, color: const Color(0xFF999999)),
+              style: TextStyle(fontSize: 13, color: const Color(0xFF999999)),
             ),
           ),
         ],
@@ -282,10 +281,10 @@ class _MomentDetailViewState extends State<MomentDetailView> {
   Widget _buildTabBar(MomentDetailState state) {
     final moment = state.moment!;
     return Container(
-      margin: EdgeInsets.only(top: 12.w),
+      margin: EdgeInsets.only(top: 12),
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: const Color(0xFFE5E5E5), width: 0.5.w),
+          bottom: BorderSide(color: const Color(0xFFE5E5E5), width: 0.5),
         ),
       ),
       child: Row(
@@ -309,7 +308,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
             onPressed: () => context.read<MomentDetailBloc>().add(
                   const RefreshMomentDetailEvent(),
                 ),
-            icon: Icon(Icons.refresh, size: 18.w, color: const Color(0xFF999999)),
+            icon: Icon(Icons.refresh, size: 18, color: const Color(0xFF999999)),
           ),
         ],
       ),
@@ -324,19 +323,19 @@ class _MomentDetailViewState extends State<MomentDetailView> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 14.w),
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 14),
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(
               color: active ? const Color(0xFFFF7D45) : Colors.transparent,
-              width: 2.w,
+              width: 2,
             ),
           ),
         ),
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 14.sp,
+            fontSize: 14,
             fontWeight: FontWeight.w500,
             color: active ? const Color(0xFFFF7D45) : const Color(0xFF666666),
           ),
@@ -351,11 +350,11 @@ class _MomentDetailViewState extends State<MomentDetailView> {
     String? avatar,
   ) {
     return Container(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(8.w),
-        border: Border.all(color: const Color(0xFFEBEEF5), width: 0.5.w),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFEBEEF5), width: 0.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -363,10 +362,10 @@ class _MomentDetailViewState extends State<MomentDetailView> {
           Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(8.w),
+                borderRadius: BorderRadius.circular(8),
                 child: SizedBox(
-                  width: 40.w,
-                  height: 40.w,
+                  width: 40,
+                  height: 40,
                   child: BeaverCachedImage(
                     fileUrl: avatar,
                     type: CacheType.avatar,
@@ -374,7 +373,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
                   ),
                 ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -382,7 +381,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
                     Text(
                       userName,
                       style: TextStyle(
-                        fontSize: 16.sp,
+                        fontSize: 16,
                         fontWeight: FontWeight.w500,
                         color: const Color(0xFF333333),
                       ),
@@ -390,7 +389,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
                     Text(
                       _formatTime(moment.createdAt),
                       style: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: 12,
                         color: const Color(0xFF999999),
                       ),
                     ),
@@ -400,18 +399,18 @@ class _MomentDetailViewState extends State<MomentDetailView> {
             ],
           ),
           if (moment.content.isNotEmpty) ...[
-            SizedBox(height: 12.w),
+            SizedBox(height: 12),
             Text(
               moment.content,
               style: TextStyle(
-                fontSize: 15.sp,
+                fontSize: 15,
                 height: 1.6,
                 color: const Color(0xFF333333),
               ),
             ),
           ],
           if (moment.files.isNotEmpty) ...[
-            SizedBox(height: 12.w),
+            SizedBox(height: 12),
             _buildImagesGrid(moment.files),
           ],
         ],
@@ -427,7 +426,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
         final crossAxisCount = files.length == 1
             ? 1
             : (files.length == 2 || files.length == 4 ? 2 : 3);
-        final spacing = 2.w;
+        final spacing = 2.0;
         final itemWidth =
             (constraints.maxWidth - spacing * (crossAxisCount - 1)) /
                 crossAxisCount;
@@ -441,7 +440,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
             final isLast = idx == 8 && files.length > 9;
 
             return ClipRRect(
-              borderRadius: BorderRadius.circular(4.w),
+              borderRadius: BorderRadius.circular(4),
               child: Container(
                 width: files.length == 1 ? constraints.maxWidth * 0.7 : itemWidth,
                 height: files.length == 1 ? constraints.maxWidth * 0.7 : itemWidth,
@@ -459,7 +458,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
                       Icon(
                         Icons.insert_drive_file_outlined,
                         color: const Color(0xFFB2BEC3),
-                        size: 24.w,
+                        size: 24,
                       ),
                     if (isLast)
                       Container(
@@ -469,7 +468,7 @@ class _MomentDetailViewState extends State<MomentDetailView> {
                           '+${files.length - 9}',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 14.sp,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                           ),
                         ),

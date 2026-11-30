@@ -2,19 +2,19 @@
  * Copyright (c) 2024-2026 Beaver IM Team
  * SPDX-License-Identifier: MIT
  * Project: beaver-flutter
- * https://github.com/wsrh8888/beaver-flutter
+ * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
  * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
- * 使用与商业授权说明：https://wsrh8888.github.io/beaver-docs/community/license.html
+ * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
- * Usage & commercial licensing: https://wsrh8888.github.io/beaver-docs/community/license.html
+ * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * beaver-flutter-header-v1
  */
@@ -22,7 +22,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:beaver/features/moment/post/bloc/bloc.dart';
 import 'package:beaver/features/moment/post/bloc/event.dart';
 import 'package:beaver/features/moment/post/bloc/state.dart';
@@ -105,17 +104,17 @@ class _PostMomentPageState extends State<PostMomentPage> {
             rightSlot: GestureDetector(
               onTap: state.canPost ? _handlePost : null,
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.w),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   color: state.canPost
                       ? const Color(0xFFFF7D45)
                       : const Color(0xFFE0E0E0),
-                  borderRadius: BorderRadius.circular(16.w),
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 child: Text(
                   '发布',
                   style: TextStyle(
-                    fontSize: 14.sp,
+                    fontSize: 14,
                     color: state.canPost
                         ? Colors.white
                         : const Color(0xFF9E9E9E),
@@ -125,7 +124,7 @@ class _PostMomentPageState extends State<PostMomentPage> {
               ),
             ),
             child: Padding(
-              padding: EdgeInsets.all(24.w),
+              padding: EdgeInsets.all(24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -141,13 +140,13 @@ class _PostMomentPageState extends State<PostMomentPage> {
                       border: InputBorder.none,
                       hintText: '分享此刻的想法...',
                       hintStyle: TextStyle(
-                        fontSize: 16.sp,
+                        fontSize: 16,
                         color: const Color(0xFFB2BEC3),
                       ),
                       counterText: '',
                     ),
                     style: TextStyle(
-                      fontSize: 16.sp,
+                      fontSize: 16,
                       color: const Color(0xFF2D3436),
                       height: 1.5,
                     ),
@@ -157,19 +156,19 @@ class _PostMomentPageState extends State<PostMomentPage> {
                     child: Text(
                       '${state.content.length}/1000',
                       style: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: 12,
                         color: const Color(0xFFB2BEC3),
                       ),
                     ),
                   ),
-                  SizedBox(height: 24.w),
+                  SizedBox(height: 24),
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
-                      crossAxisSpacing: 12.w,
-                      mainAxisSpacing: 12.w,
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
                       childAspectRatio: 1,
                     ),
                     itemCount: state.mediaList.length +
@@ -196,7 +195,7 @@ class _PostMomentPageState extends State<PostMomentPage> {
       children: [
         Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.w),
+            borderRadius: BorderRadius.circular(8),
             image: DecorationImage(
               image: isLocal
                   ? FileImage(File(imageUrl)) as ImageProvider
@@ -206,23 +205,23 @@ class _PostMomentPageState extends State<PostMomentPage> {
           ),
         ),
         Positioned(
-          top: 4.w,
-          right: 4.w,
+          top: 4,
+          right: 4,
           child: GestureDetector(
             onTap: () => _removeImage(index),
             child: Container(
-              width: 24.w,
-              height: 24.w,
+              width: 24,
+              height: 24,
               decoration: BoxDecoration(
                 color: Colors.black.withOpacity(0.6),
-                borderRadius: BorderRadius.circular(12.w),
+                borderRadius: BorderRadius.circular(12),
               ),
               alignment: Alignment.center,
               child: Text(
                 '×',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 16.sp,
+                  fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -239,16 +238,16 @@ class _PostMomentPageState extends State<PostMomentPage> {
       child: Container(
         decoration: BoxDecoration(
           color: const Color(0xFFF0F2F5),
-          borderRadius: BorderRadius.circular(8.w),
+          borderRadius: BorderRadius.circular(8),
           border: Border.all(
             color: const Color(0xFFE0E0E0),
-            width: 1.w,
+            width: 1,
           ),
         ),
         alignment: Alignment.center,
         child: Icon(
           Icons.add,
-          size: 40.w,
+          size: 40,
           color: const Color(0xFFB2BEC3),
         ),
       ),
