@@ -49,7 +49,7 @@
 | `DatabaseManager` / `AppDatabase` | 前者按 `userId` 打开/切换库文件，后者是 Drift 库定义（23 张声明表 + 1 张自定义表） | 库按用户隔离，`init(userId)` 必须先于任何读写；`instance` 未初始化会抛 `StateError` |
 | `schemaVersion` / `MigrationStrategy` | `db.dart` 当前版本 `3`；`onCreate` 建全部表 + `chat_message_medias`，`onUpgrade` 按 `from` 分流 | 改表不改版本不会触发迁移；`chat_message_medias` 是 `customStatement` 建的，不在 `@DriftDatabase(tables:)` 里 |
 | `tables/` / `services/` | `core/database/tables/` 定义表结构，`services/` 封装读写；`database.dart` 要求外部只用 services 层 | 不要在页面直接写 Drift 查询 |
-| 版权头 / `beaver-flutter-header-v1` | `lib/**/*.dart` 顶部中英双语 MIT 声明 + 版本标记；由 `add-copyright-header.mjs` 注入 | 生成文件（`*.g.dart` 等）跳过；标记用于脚本识别，不要手改 |
+| 版权头 | `lib/**/*.dart` 顶部中英双语 MIT 声明；由 `add-copyright-header.mjs` 注入 | 生成文件（`*.g.dart` 等）跳过；`SPDX-License-Identifier: MIT` 用于脚本识别，不要手删 |
 | `VERSION` / `pubspec version` | 前者 `2.1.0` 打包进 assets 供运行时显示，后者 `2.1.0+1` 含构建号 | 两处都要维护；`AppConfig` 优先读打包的 `VERSION`，失败才回退 `PackageInfo` |
 | `updateAppId` | `AppConfig` 里的升级服务应用 ID，与后台种子及 Desktop 端一致 | 是升级服务的标识，不是客户端版本或 `source` |
 
