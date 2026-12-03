@@ -18,7 +18,7 @@
 3. HTTP 只走 `lib/common/request/request.dart` 的全局 `httpClient`；`BaseResponse.isSuccess` 以 `code == 0` 为准；`source/version/timestamp/env/deviceId/platform/token/uuid` 由拦截器统一注入，调用方不要重复拼。
 4. 本地库是 Drift，按 `userId` 分库（`DatabaseManager.init(userId)`）；`schemaVersion` 当前为 `3`，改表必须同步升版本与 `MigrationStrategy`，并让 `build.yaml` 重新生成 `db.g.dart`。禁止跨用户读写库文件。
 5. 日志用 `Logger('module')` 在文件顶部定义实例：`text` 必须是中文短语、结构化变量进 `data`；禁止纯英文 `text`，禁止裸 `print`。见 [8 日志与诊断](docs/08-logging/)。
-6. 所有 `lib/**/*.dart` 保留完整双语版权头（`beaver-flutter-header-v1`）；新增文件用 `node scripts/add-copyright-header.mjs` 补齐，不要手改已有头。
+6. 所有 `lib/**/*.dart` 保留完整双语版权头（`SPDX-License-Identifier: MIT`）；新增文件用 `node scripts/add-copyright-header.mjs` 补齐，不要手改已有头。
 7. 状态用 `flutter_bloc`、路由用 `go_router`、依赖注入用 `get_it`；加页面/状态/服务要挂到对应入口（`lib/router/modules/`、`lib/store/`、`lib/di/`），不要另起平行体系。
 8. WS 连接与业务分发分层：`WsClient` 只管连接与心跳，`MessageManager` 负责“先同步后分发”；新增 `command` 在 `MessageManager._processMessage` 登记路由，不要在连接层处理业务。
 9. 不擅自构建、运行、装依赖、改库、改版本或打包发布；这些操作有写入/环境成本，按任务授权执行。不读取/输出密钥、证书或真实凭据。不暂存、提交、推送、还原他人修改，除非明确授权。

@@ -18,7 +18,6 @@ const repoRoot = path.resolve(__dirname, '..')
 const srcRoot = path.join(repoRoot, 'lib')
 
 const MARKER = 'SPDX-License-Identifier: MIT'
-const HEADER_VERSION = 'beaver-flutter-header-v1'
 
 const DART_HEADER = `/**
  * Copyright (c) 2024-2026 Beaver IM Team
@@ -37,8 +36,6 @@ const DART_HEADER = `/**
  * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
- *
- * ${HEADER_VERSION}
  */
 
 `
@@ -89,8 +86,9 @@ function isOurHeader(content) {
   return head.includes(MARKER) || /Copyright\s*\(c\)\s*20\d{2}.*Beaver/i.test(head)
 }
 
-function hasCurrentVersion(content) {
-  return content.slice(0, 1200).includes(HEADER_VERSION)
+function hasCurrentHeader(content) {
+  const head = content.slice(0, 1200)
+  return head.includes(MARKER) && head.includes(`Project: ${PROJECT}`)
 }
 
 function stripExistingHeader(content) {
@@ -112,7 +110,7 @@ function stripExistingHeader(content) {
 }
 
 function injectHeader(content) {
-  if (hasCurrentVersion(content)) {
+  if (hasCurrentHeader(content)) {
     return null
   }
 
