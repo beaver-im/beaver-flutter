@@ -75,6 +75,10 @@ class HttpClient {
             'yyyy-MM-dd HH:mm:ss.SSS',
           ).format(DateTime.now());
 
+          final hasUploadAuth =
+              options.headers['Authorization'] != null ||
+              options.headers['authorization'] != null;
+
           options.headers.addAll({
             'source': AppConfig.source,
             'version': AppConfig.version,
@@ -82,8 +86,13 @@ class HttpClient {
             'env': AppConfig.env,
             'deviceId': AppConfig.deviceId,
             'platform': Platform.isIOS ? 'ios' : 'android',
-            if (token != null && token.isNotEmpty) 'token': token,
+            if (!hasUploadAuth && token != null && token.isNotEmpty)
+              'token': token,
           });
+
+          if (options.data is FormData) {
+            options.headers.remove('Content-Type');
+          }
 
           // 2. 注入请求唯一 ID
           options.headers['uuid'] = const Uuid().v4();

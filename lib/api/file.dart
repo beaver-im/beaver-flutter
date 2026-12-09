@@ -27,39 +27,89 @@ import 'package:beaver/shared/utils/file/info.dart';
 
 final _logger = Logger('fileApi');
 
+const _tokenSkewMs = 60 * 1000;
+
+String _cachedUploadToken = '';
+int _cachedUploadExpireAt = 0;
+Future<String>? _uploadTokenInflight;
+
+class _UploadTokenResult {
+  final String uploadToken;
+  final int expiresIn;
+
+  _UploadTokenResult({required this.uploadToken, required this.expiresIn});
+
+  factory _UploadTokenResult.fromJson(Map<String, dynamic> json) {
+    return _UploadTokenResult(
+      uploadToken: json['uploadToken']?.toString() ?? '',
+      expiresIn: json['expiresIn'] is int ? json['expiresIn'] as int : 0,
+    );
+  }
+}
+
+Future<String> _ensureUploadToken() async {
+  final now = DateTime.now().millisecondsSinceEpoch;
+  if (_cachedUploadToken.isNotEmpty &&
+      now < _cachedUploadExpireAt - _tokenSkewMs) {
+    return _cachedUploadToken;
+  }
+  if (_uploadTokenInflight != null) {
+    return _uploadTokenInflight!;
+  }
+
+  _uploadTokenInflight = () async {
+    final response = await httpClient.post<_UploadTokenResult>(
+      '$baseUrl/beaver/api/account/asset/v1/upload_token',
+      fromJsonT: (json) =>
+          _UploadTokenResult.fromJson(json as Map<String, dynamic>),
+    );
+    if (!response.isSuccess ||
+        response.result == null ||
+        response.result!.uploadToken.isEmpty) {
+      throw Exception(response.msg.isNotEmpty ? response.msg : '获取上传凭证失败');
+    }
+    final expiresIn = response.result!.expiresIn > 0
+        ? response.result!.expiresIn
+        : 600;
+    _cachedUploadToken = response.result!.uploadToken;
+    _cachedUploadExpireAt = now + expiresIn * 1000;
+    return _cachedUploadToken;
+  }();
+
+  try {
+    return await _uploadTokenInflight!;
+  } finally {
+    _uploadTokenInflight = null;
+  }
+}
+
 /// 上传文件总入口 (对标 PC uploadFileApi)
 Future<BaseResponse<IFileUploadResult>> uploadFileApi(String filePath) async {
-  // 1. 上传到本地 (Dev 推荐使用)
-  return await uploadLocalApi(filePath);
-
-  // 2. 上传到七牛云 (Prod 可开启)
-  // return await uploadQiniuApi(filePath);
+  return uploadLocalApi(filePath);
 }
 
-/// 上传到本地 (对应 PC uploadToLocalApi)
+/// 上传到默认存储（经 account 代领 uploadToken，直传 asset file_public）
 Future<BaseResponse<IFileUploadResult>> uploadLocalApi(String filePath) async {
-  return _uploadFileApiWithTarget(filePath, 'upload_local');
+  return _uploadWithUploadToken(filePath);
 }
 
-/// 上传到七牛 (对应 PC uploadQiniuApi)
+/// @deprecated 与 [uploadLocalApi] 相同，存储后端由服务端 StorageType 决定
 Future<BaseResponse<IFileUploadResult>> uploadQiniuApi(String filePath) async {
-  return _uploadFileApiWithTarget(filePath, 'upload_qiniu');
+  return _uploadWithUploadToken(filePath);
 }
 
-/// 内部通用上传逻辑
-Future<BaseResponse<IFileUploadResult>> _uploadFileApiWithTarget(
+Future<BaseResponse<IFileUploadResult>> _uploadWithUploadToken(
   String filePath,
-  String endpoint,
 ) async {
-  final uploadUrl = '$baseUrl/beaver/api/asset/file/v1/$endpoint';
+  final uploadUrl = '$baseUrl/beaver/api/asset/file_public/v1/upload';
 
   _logger.info({
     'text': '开始上传文件',
-    'data': {'endpoint': endpoint, 'path': filePath, 'url': uploadUrl},
+    'data': {'path': filePath, 'url': uploadUrl},
   });
 
   try {
-    // 自动获取文件详情
+    final uploadToken = await _ensureUploadToken();
     final fileInfo = await getFileInfo(filePath);
 
     final formData = FormData.fromMap({
@@ -70,7 +120,8 @@ Future<BaseResponse<IFileUploadResult>> _uploadFileApiWithTarget(
     final response = await httpClient.post<IFileUploadResult>(
       uploadUrl,
       data: formData,
-      fromJsonT: (json) => IFileUploadResult.fromJson(json),
+      headers: {'Authorization': 'Bearer $uploadToken'},
+      fromJsonT: (json) => IFileUploadResult.fromJson(json as Map<String, dynamic>),
     );
 
     if (response.isSuccess) {
