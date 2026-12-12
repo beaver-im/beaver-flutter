@@ -17,12 +17,12 @@
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
 
-import 'dart:io';
 import 'package:beaver/common/logger/index.dart';
 import 'package:dio/dio.dart';
 import 'package:uuid/uuid.dart';
 import 'package:intl/intl.dart';
 import 'package:beaver/common/config/config.dart';
+import 'package:beaver/common/request/bcip_headers.dart' show buildClientHeaders;
 import 'package:beaver/shared/utils/storage_util.dart';
 
 /// HTTP 响应基础包装类
@@ -80,12 +80,10 @@ class HttpClient {
               options.headers['authorization'] != null;
 
           options.headers.addAll({
-            'source': AppConfig.source,
+            ...buildClientHeaders(),
             'version': AppConfig.version,
             'timestamp': timestamp,
             'env': AppConfig.env,
-            'deviceId': AppConfig.deviceId,
-            'platform': Platform.isIOS ? 'ios' : 'android',
             if (!hasUploadAuth && token != null && token.isNotEmpty)
               'token': token,
           });

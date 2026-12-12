@@ -17,22 +17,19 @@
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
 
-/// 手机登录请求
+/// 手机登录请求（device-id 由 HTTP 拦截器注入）
 class PhoneLoginReq {
   final String phone;
   final String password;
-  final String deviceId;
 
   PhoneLoginReq({
     required this.phone,
     required this.password,
-    required this.deviceId,
   });
 
   Map<String, dynamic> toJson() => {
     'phone': phone,
     'password': password,
-    'deviceId': deviceId,
   };
 }
 
@@ -49,22 +46,19 @@ class PhoneLoginRes {
   );
 }
 
-/// 邮箱密码登录请求
+/// 邮箱密码登录请求（device-id 由 HTTP 拦截器注入）
 class EmailPasswordLoginReq {
   final String email;
   final String password;
-  final String deviceId;
 
   EmailPasswordLoginReq({
     required this.email,
     required this.password,
-    required this.deviceId,
   });
 
   Map<String, dynamic> toJson() => {
     'email': email,
     'password': password,
-    'deviceId': deviceId,
   };
 }
 

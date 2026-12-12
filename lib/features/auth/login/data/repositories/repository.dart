@@ -34,12 +34,10 @@ class LoginRepository {
   ) async {
     try {
 
-    final deviceId = await StorageUtil.getDeviceId();
     final req = EmailPasswordLoginReq(
       email: email,
       // 使用 MD5 加密密码
       password: md5.convert(utf8.encode(password)).toString(),
-      deviceId: deviceId,
     );
     final response = await emailPasswordLoginApi(req);
 

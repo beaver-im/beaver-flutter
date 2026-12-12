@@ -21,6 +21,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:beaver/common/config/config.dart';
+import 'package:beaver/common/request/bcip_headers.dart' show buildClientHeaders;
 import 'package:beaver/common/logger/index.dart';
 import 'package:beaver/di/injection.dart';
 import 'package:beaver/store/app/app.dart';
@@ -103,16 +104,11 @@ class WsClient {
     _isConnecting = true;
     onConnecting?.call();
     try {
-      // 对齐大厂实践：精准识别平台
-      final String platform = Platform.isIOS ? 'ios' : 'android';
-
-      // 构造携带三方校验参数的 URI
       final uri = Uri.parse(wsUrl).replace(
         queryParameters: {
           'token': token,
           'userId': userId,
-          'platform': platform,
-          'deviceId': deviceId,
+          'deviceId': AppConfig.deviceId,
         },
       );
 
@@ -120,7 +116,10 @@ class WsClient {
 
       final customChannel = IOWebSocketChannel.connect(
         uri,
-        headers: {'User-Agent': AppConfig.userAgent},
+        headers: {
+          'User-Agent': AppConfig.userAgent,
+          ...buildClientHeaders(),
+        },
       );
 
       // 等待握手完成。如果服务端返回 401，这里会抛出 Exception
