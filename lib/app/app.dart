@@ -85,10 +85,10 @@ class _BeaverAppState extends State<BeaverApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        // 核心 App 状态，强制触发 initApp (对标 desktop.initApp)
+        // 核心 App 状态，强制实例化以建立同步状态监听（数据加载由冷启动/登录/WS ready 路径触发）
         BlocProvider<AppStore>(
           lazy: false,
-          create: (_) => getIt<AppStore>()..initApp(),
+          create: (_) => getIt<AppStore>(),
         ),
         BlocProvider<WorkspaceNavStore>(
           create: (_) => getIt<WorkspaceNavStore>(),

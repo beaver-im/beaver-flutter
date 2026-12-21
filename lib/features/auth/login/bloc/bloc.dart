@@ -54,9 +54,17 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       });
       if (response.code == 0 && response.result != null) {
         final appStore = getIt<AppStore>();
+        final newUserId = response.result!.userId;
         // 重要：登录成功后，必须立即初始化数据库，以便首页能读取到本地数据
         _logger.info({'text': '登录成功，初始化本地数据库'});
-        await appStore.initUserDatabase(response.result!.userId);
+        await appStore.initUserDatabase(newUserId);
+
+        // 切换账号时，内存里的业务 Store 仍残留上一个用户的数据。
+        // 必须在跳首页前用新库数据覆盖式重载所有 Store，否则首页会读到上一个账号的信息。
+        // 冷启动路径（main.dart）已在读 userId 后立即 initApp，登录路径此前遗漏。
+        Logger.setUserId(newUserId);
+        _logger.info({'text': '登录成功，立即重载业务数据'});
+        await appStore.initApp();
 
         // 1. 先跳转到首页 (通过 emit success 状态)
         emit(state.copyWith(status: LoginStatus.success));

@@ -40,8 +40,10 @@ import 'package:beaver/common/config/env.dart';
 /// ```
 class Logger {
   final String moduleName;
+  static Directory? _logDir;
   static File? _logFile;
-  static const int _maxFileSize = 5242880; // 5MB
+  static String? _logFileDate; // 当前日志文件对应的日期 yyyy-MM-dd
+  static const int _logRetentionDays = 7; // 日志保留天数（对标大厂启动清理）
 
   // ---- 云端上报相关 ----
   // 独立实例：刻意不走 HttpClient 拦截器，避免日志请求再次触发 Logger 造成递归上报
@@ -63,25 +65,20 @@ class Logger {
   }
 
   /// 初始化：本地日志文件 + 云端上报通道
+  ///
+  /// 本地日志对标大厂与 PC 端：应用级 logs/ 目录（不按账号分），
+  /// 一天一个 `yyyy-MM-dd.log` 文件，跨天自动切换，启动时清理过期文件。
   static Future<void> init() async {
     // 1. 本地文件（仅非 Web 平台）
     if (!kIsWeb) {
       try {
         final directory = await getApplicationDocumentsDirectory();
-        final logDir = Directory('${directory.path}/logs');
-        if (!await logDir.exists()) {
-          await logDir.create(recursive: true);
+        _logDir = Directory('${directory.path}/logs');
+        if (!await _logDir!.exists()) {
+          await _logDir!.create(recursive: true);
         }
-        _logFile = File('${logDir.path}/app.log');
-
-        // 检查文件大小并实现简单轮转
-        if (await _logFile!.exists()) {
-          final size = await _logFile!.length();
-          if (size > _maxFileSize) {
-            await _logFile!.rename('${logDir.path}/app_old.log');
-            _logFile = File('${logDir.path}/app.log');
-          }
-        }
+        _switchLogFileIfNeeded();
+        await _cleanExpiredLogs();
       } catch (e) {
         debugPrint('Logger local init failed: $e');
       }
@@ -89,6 +86,48 @@ class Logger {
 
     // 2. 云端上报独立通道（与本地文件解耦，移动端全程可用）
     _initCloud();
+  }
+
+  /// 本地日期字符串 yyyy-MM-dd（与 CachePathConfig 风格一致，不引入额外依赖）
+  static String _todayString([DateTime? now]) {
+    final d = now ?? DateTime.now();
+    final month = d.month.toString().padLeft(2, '0');
+    final day = d.day.toString().padLeft(2, '0');
+    return '${d.year}-$month-$day';
+  }
+
+  /// 跨天切换：日期变化时将写入目标指向当天的日志文件
+  static void _switchLogFileIfNeeded() {
+    if (_logDir == null) return;
+    final today = _todayString();
+    if (_logFileDate == today && _logFile != null) return;
+    _logFileDate = today;
+    _logFile = File('${_logDir!.path}/$today.log');
+  }
+
+  /// 启动清理：删除超过 [_logRetentionDays] 天的日志文件
+  static Future<void> _cleanExpiredLogs() async {
+    final logDir = _logDir;
+    if (logDir == null) return;
+    final cutoff = DateTime.now().subtract(const Duration(days: _logRetentionDays));
+    final pattern = RegExp(r'^(\d{4})-(\d{2})-(\d{2})\.log$');
+    await for (final entity in logDir.list(followLinks: false)) {
+      if (entity is! File) continue;
+      final match = pattern.firstMatch(entity.uri.pathSegments.last);
+      if (match == null) continue;
+      final fileDate = DateTime(
+        int.parse(match.group(1)!),
+        int.parse(match.group(2)!),
+        int.parse(match.group(3)!),
+      );
+      if (fileDate.isBefore(cutoff)) {
+        try {
+          await entity.delete();
+        } catch (_) {
+          // 清理失败不影响启动
+        }
+      }
+    }
   }
 
   /// 初始化云端上报的独占 Dio（不挂任何拦截器）
@@ -198,23 +237,23 @@ class Logger {
     }
   }
 
-  void _writeToLocal(String log) {
-    if (_logFile == null) return;
-    try {
-      // 异步追加，不阻塞 UI
-      _logFile!.writeAsString('$log\n', mode: FileMode.append, flush: false);
-    } catch (e) {
-      // ignore: avoid_print
-      if (kDebugMode) print('Failed to write log to file: $e');
-    }
-  }
+  /// 本地写入串行队列：保证追加顺序，避免并发写导致丢行/乱序
+  static Future<void> _writeChain = Future.value();
 
-  /// 释放资源：取消定时上报并做最后一次兜底上报
-  static Future<void> stop() async {
-    _flushTimer?.cancel();
-    _flushTimer = null;
-    await _flushCloud();
-    _cloudEnabled = false;
+  void _writeToLocal(String log) {
+    if (_logDir == null) return;
+    _writeChain = _writeChain.catchError((_) {}).then((_) async {
+      // 写入前再检查跨天，确保零点跨天后的日志落到新文件
+      _switchLogFileIfNeeded();
+      final file = _logFile;
+      if (file == null) return;
+      try {
+        // flush: true 保证落盘，进程被杀/崩溃时不丢最后几行
+        await file.writeAsString('$log\n', mode: FileMode.append, flush: true);
+      } catch (_) {
+        // 本地日志失败不影响业务
+      }
+    });
   }
 }
 
