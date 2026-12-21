@@ -54,7 +54,7 @@ class _PageResult {
 
 class NotificationInboxBloc
     extends Bloc<NotificationInboxEvent, NotificationInboxState> {
-  int _offset = 0;
+  int _cursor = 0;
   bool _fetching = false;
 
   NotificationInboxBloc() : super(const NotificationInboxState()) {
@@ -67,7 +67,7 @@ class NotificationInboxBloc
     LoadNotificationInboxEvent event,
     Emitter<NotificationInboxState> emit,
   ) async {
-    _offset = 0;
+    _cursor = 0;
     emit(
       state.copyWith(
         status: NotificationInboxStatus.loading,
@@ -127,7 +127,7 @@ class NotificationInboxBloc
         IGetInboxListReq(
           categories: _inboxCategories,
           limit: _pageSize,
-          offset: _offset,
+          beforeId: _cursor == 0 ? null : _cursor,
         ),
       );
       if (res.code != 0) {
@@ -136,7 +136,7 @@ class NotificationInboxBloc
 
       final result = res.result;
       final rows = result?.items ?? const <INotificationListItem>[];
-      _offset += rows.length;
+      _cursor = result?.nextCursor ?? _cursor;
 
       // 申请人往往还不是好友，联系人缓存里没有他；先按 userId 补齐再组装，
       // 否则会出现只有文案、没有昵称头像的空行。

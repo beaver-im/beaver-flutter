@@ -140,19 +140,20 @@ class IGetNotificationInboxByIdsRes {
 class IGetInboxListReq {
   final List<String>? categories;
   final int? limit;
-  final int? offset;
+  final int? beforeId;
 
-  IGetInboxListReq({this.categories, this.limit, this.offset});
+  IGetInboxListReq({this.categories, this.limit, this.beforeId});
 
   Map<String, dynamic> toJson() => {
     if (categories != null) 'categories': categories,
     if (limit != null) 'limit': limit,
-    if (offset != null) 'offset': offset,
+    if (beforeId != null) 'beforeId': beforeId,
   };
 }
 
 /// 服务端权威的通知列表行：收件箱状态 + 事件明细合并
 class INotificationListItem {
+  final int id;
   final String eventId;
   final String eventType;
   final String category;
@@ -170,6 +171,7 @@ class INotificationListItem {
   final int updatedAt;
 
   INotificationListItem({
+    required this.id,
     required this.eventId,
     required this.eventType,
     required this.category,
@@ -189,6 +191,7 @@ class INotificationListItem {
 
   factory INotificationListItem.fromJson(Map<String, dynamic> json) =>
       INotificationListItem(
+        id: (json['id'] as num?)?.toInt() ?? 0,
         eventId: json['eventId'] ?? '',
         eventType: json['eventType'] ?? '',
         category: json['category'] ?? '',
@@ -210,8 +213,13 @@ class INotificationListItem {
 class IGetInboxListRes {
   final List<INotificationListItem> items;
   final bool hasMore;
+  final int nextCursor;
 
-  IGetInboxListRes({required this.items, required this.hasMore});
+  IGetInboxListRes({
+    required this.items,
+    required this.hasMore,
+    required this.nextCursor,
+  });
 
   factory IGetInboxListRes.fromJson(Map<String, dynamic> json) =>
       IGetInboxListRes(
@@ -222,6 +230,7 @@ class IGetInboxListRes {
                 .toList() ??
             [],
         hasMore: json['hasMore'] == true,
+        nextCursor: (json['nextCursor'] as num?)?.toInt() ?? 0,
       );
 }
 
