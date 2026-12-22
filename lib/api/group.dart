@@ -79,6 +79,30 @@ Future<BaseResponse<IGroupInfoRes>> getGroupInfoApi(IGroupInfoReq data) {
   );
 }
 
+/// 获取入群申请列表
+Future<BaseResponse<IGroupJoinRequestListRes>> getGroupJoinRequestListApi(
+  IGroupJoinRequestListReq data,
+) {
+  final url = '$baseUrl/beaver/api/relation/group/v1/join_request_list';
+  return httpClient.post<IGroupJoinRequestListRes>(
+    url,
+    data: data.toJson(),
+    fromJsonT: (json) => IGroupJoinRequestListRes.fromJson(json),
+  );
+}
+
+/// 处理入群申请
+Future<BaseResponse<IGroupJoinRequestHandleRes>> handleGroupJoinRequestApi(
+  IGroupJoinRequestHandleReq data,
+) {
+  final url = '$baseUrl/beaver/api/relation/group/v1/join_request_handle';
+  return httpClient.post<IGroupJoinRequestHandleRes>(
+    url,
+    data: data.toJson(),
+    fromJsonT: (json) => IGroupJoinRequestHandleRes.fromJson(json),
+  );
+}
+
 /// 申请加入群组
 Future<BaseResponse<IGroupJoinRes>> joinGroupApi(IGroupJoinReq data) {
   final url = '$baseUrl/beaver/api/relation/group/v1/join';

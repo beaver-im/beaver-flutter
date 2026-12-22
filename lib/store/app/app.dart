@@ -26,7 +26,9 @@ import 'package:beaver/store/user/user.dart';
 import 'package:beaver/store/contact/contact.dart';
 import 'package:beaver/store/chat/chat.dart';
 import 'package:beaver/store/friend/friend.dart';
+import 'package:beaver/store/friend/friend_verify.dart';
 import 'package:beaver/store/group/group.dart';
+import 'package:beaver/store/group/group_join_request.dart';
 import 'package:beaver/store/circle/circle.dart';
 import 'package:beaver/store/notification/notification.dart';
 import 'package:beaver/store/message/message.dart';
@@ -157,7 +159,9 @@ class AppStore extends Cubit<AppStoreState> {
       final contactStore = getIt<ContactStore>();
       final chatStore = getIt<ChatStore>();
       final friendStore = getIt<FriendStore>();
+      final friendVerifyStore = getIt<FriendVerifyStore>();
       final groupStore = getIt<GroupStore>();
+      final groupJoinRequestStore = getIt<GroupJoinRequestStore>();
       final circleStore = getIt<CircleStore>();
       final notificationStore = getIt<NotificationStore>();
       final messageStore = getIt<MessageStore>();
@@ -179,7 +183,9 @@ class AppStore extends Cubit<AppStoreState> {
       await Future.wait([
         chatStore.init(),
         friendStore.init(),
+        friendVerifyStore.init(),
         groupStore.init(),
+        groupJoinRequestStore.init(),
         circleStore.init(),
         notificationStore.init(),
         messageStore.init(),

@@ -35,9 +35,17 @@ class GroupJoinRequestBusiness {
   final _joinRequestService = getIt<GroupJoinRequestService>();
   final _groupService = getIt<GroupService>();
   final _userBusiness = getIt<UserBusiness>();
+  final _updateController = StreamController<void>.broadcast();
+
+  Stream<void> get joinRequestUpdateStream => _updateController.stream;
+
+  void notifyJoinRequestUpdate() {
+    _updateController.add(null);
+  }
 
   Future<void> handleTableUpdates(String userId, String groupId, int version) async {
     await syncGroupJoinRequestsByVersion(groupId, version);
+    notifyJoinRequestUpdate();
   }
 
   Future<void> syncGroupJoinRequestsByVersion(String groupId, int version) async {
@@ -107,7 +115,13 @@ class GroupJoinRequestBusiness {
   }
 
   Future<bool> updateGroupRequestStatus(int id, int status) async {
-    return true;
+    final response = await handleGroupJoinRequestApi(
+      IGroupJoinRequestHandleReq(requestId: id, status: status),
+    );
+    if (response.code == 0) {
+      notifyJoinRequestUpdate();
+    }
+    return response.code == 0;
   }
 
   Future<int> getUnreadGroupNotificationCount() async {

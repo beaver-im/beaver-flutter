@@ -28,7 +28,8 @@ import 'package:beaver/types/cache.dart';
 import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/router/routes.dart';
 import 'package:beaver/router/adaptive_nav.dart';
-import 'package:beaver/store/notification/notification.dart';
+import 'package:beaver/store/friend/friend_verify.dart';
+import 'package:beaver/store/group/group_join_request.dart';
 
 class ContactListPage extends StatelessWidget {
   const ContactListPage({super.key});
@@ -89,9 +90,15 @@ class _ContactListViewState extends State<ContactListView> {
               Column(
                 children: [
                   // 快捷入口：横排四宫格，钉在顶部不参与滚动
-                  BlocBuilder<NotificationStore, NotificationStoreState>(
-                    builder: (context, notificationState) =>
-                        _buildQuickEntries(context, notificationState),
+                  BlocBuilder<FriendVerifyStore, FriendVerifyStoreState>(
+                    builder: (context, verifyState) {
+                      return BlocBuilder<GroupJoinRequestStore, GroupJoinRequestStoreState>(
+                        builder: (context, joinState) => _buildQuickEntries(
+                          context,
+                          verifyState.unreadCount + joinState.unreadCount,
+                        ),
+                      );
+                    },
                   ),
                   // 联系人列表
                   Expanded(
@@ -132,12 +139,8 @@ class _ContactListViewState extends State<ContactListView> {
 
   Widget _buildQuickEntries(
     BuildContext context,
-    NotificationStoreState notificationState,
+    int notificationUnread,
   ) {
-    // 与桌面一致：通知角标是 social + group 两类未读之和，点开通知页即清零。
-    final notificationUnread =
-        notificationState.categoryUnread('social') +
-        notificationState.categoryUnread('group');
 
     return Material(
       color: Colors.white,

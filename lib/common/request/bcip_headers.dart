@@ -21,11 +21,11 @@ import 'dart:io';
 
 import 'package:beaver/common/config/config.dart';
 
-/// 北向公参：device-id + deviceMode + deviceOs
+/// 北向公参：deviceId + deviceMode + deviceOs
 Map<String, String> buildClientHeaders() {
   final os = Platform.isIOS ? 'ios' : 'android';
   return {
-    'device-id': AppConfig.deviceId,
+    'deviceId': AppConfig.deviceId,
     'deviceMode': 'app',
     'deviceOs': os,
   };

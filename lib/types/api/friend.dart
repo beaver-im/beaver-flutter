@@ -293,6 +293,69 @@ class INoticeUpdateRes {
       INoticeUpdateRes();
 }
 
+/// 好友验证列表请求
+class IValidListReq {
+  final int page;
+  final int limit;
+
+  IValidListReq({this.page = 1, this.limit = 1000});
+
+  Map<String, dynamic> toJson() => {'page': page, 'limit': limit};
+}
+
+/// 好友验证记录
+class IFriendValidInfo {
+  final String userId;
+  final String nickName;
+  final String avatar;
+  final String message;
+  final String source;
+  final String verifyId;
+  final String flag;
+  final int status;
+  final int createdAt;
+
+  IFriendValidInfo({
+    required this.userId,
+    required this.nickName,
+    required this.avatar,
+    required this.message,
+    required this.source,
+    required this.verifyId,
+    required this.flag,
+    required this.status,
+    required this.createdAt,
+  });
+
+  factory IFriendValidInfo.fromJson(Map<String, dynamic> json) => IFriendValidInfo(
+        userId: json['userId'] ?? '',
+        nickName: json['nickName'] ?? '',
+        avatar: json['avatar'] ?? '',
+        message: json['message'] ?? '',
+        source: json['source'] ?? '',
+        verifyId: json['verifyId'] ?? '',
+        flag: json['flag'] ?? '',
+        status: json['status'] ?? 0,
+        createdAt: json['createdAt'] ?? 0,
+      );
+}
+
+/// 好友验证列表响应
+class IValidListRes {
+  final List<IFriendValidInfo> list;
+  final int count;
+
+  IValidListRes({required this.list, required this.count});
+
+  factory IValidListRes.fromJson(Map<String, dynamic> json) => IValidListRes(
+        list: (json['list'] as List?)
+                ?.map((e) => IFriendValidInfo.fromJson(Map<String, dynamic>.from(e as Map)))
+                .toList() ??
+            [],
+        count: json['count'] ?? 0,
+      );
+}
+
 /// 验证好友申请请求
 class IValiFriendReq {
   final String verifyId;

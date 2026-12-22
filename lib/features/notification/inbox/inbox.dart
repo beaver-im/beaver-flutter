@@ -21,7 +21,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:beaver/di/injection.dart';
 import 'package:beaver/features/notification/inbox/bloc/bloc.dart';
 import 'package:beaver/features/notification/inbox/bloc/event.dart';
 import 'package:beaver/features/notification/inbox/bloc/state.dart';
@@ -29,11 +28,9 @@ import 'package:beaver/router/routes.dart';
 import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/shared/ui/layout/layout.dart';
 import 'package:beaver/shared/ui/toast/index.dart';
-import 'package:beaver/store/notification/notification.dart';
 import 'package:beaver/types/cache.dart';
 
-/// 统一通知收件箱：好友申请、入群申请、退群通知都在同一条流里，
-/// 不再按来源分段。数据以服务端 get_inbox_list 为权威。
+/// 通讯录「通知」：好友申请与入群申请来自 relation 业务列表。
 class NotificationInboxPage extends StatelessWidget {
   const NotificationInboxPage({super.key});
 
@@ -61,13 +58,6 @@ class _NotificationInboxViewState extends State<NotificationInboxView> {
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
-    // 打开通知页即视为已读，和桌面端点通知入口的行为一致。
-    // 顺序执行，避免两个分类同时写 store 时互相覆盖。
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final store = getIt<NotificationStore>();
-      await store.markCategoryAsViewed('social', force: true);
-      await store.markCategoryAsViewed('group', force: true);
-    });
   }
 
   @override

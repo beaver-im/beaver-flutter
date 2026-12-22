@@ -70,10 +70,21 @@ class GroupJoinRequestStoreState extends Equatable {
 
 class GroupJoinRequestStore extends Cubit<GroupJoinRequestStoreState> {
   final GroupJoinRequestBusiness _groupJoinRequestBusiness;
+  StreamSubscription? _subscription;
 
   GroupJoinRequestStore({GroupJoinRequestBusiness? groupJoinRequestBusiness})
     : _groupJoinRequestBusiness = groupJoinRequestBusiness ?? getIt<GroupJoinRequestBusiness>(),
-      super(const GroupJoinRequestStoreState());
+      super(const GroupJoinRequestStoreState()) {
+    _subscription = _groupJoinRequestBusiness.joinRequestUpdateStream.listen((_) {
+      refresh();
+    });
+  }
+
+  @override
+  Future<void> close() {
+    _subscription?.cancel();
+    return super.close();
+  }
 
   Future<void> init({int page = 1, int limit = 20}) async {
     try {

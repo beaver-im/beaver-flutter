@@ -17,46 +17,24 @@
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
 
-import 'dart:convert';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:beaver/api/friend.dart';
-import 'package:beaver/api/notification.dart';
+import 'package:beaver/api/group.dart';
 import 'package:beaver/common/logger/index.dart';
 import 'package:beaver/core/business/group/group.dart';
+import 'package:beaver/core/database/db.dart';
 import 'package:beaver/di/injection.dart';
 import 'package:beaver/features/notification/inbox/bloc/event.dart';
 import 'package:beaver/features/notification/inbox/bloc/state.dart';
-import 'package:beaver/store/contact/contact.dart';
 import 'package:beaver/types/api/friend.dart';
-import 'package:beaver/types/api/notification.dart';
+import 'package:beaver/types/api/group.dart';
 
 final _logger = Logger('notification-inbox');
 
-/// 通讯录「通知」页只收社交与群申请；朋友圈互动有自己的入口。
-const _inboxCategories = ['social', 'group'];
-const _pageSize = 20;
-
-class _Presentation {
-  final String title;
-  final NotificationActionKind? action;
-  final String actionRef;
-
-  const _Presentation(this.title, {this.action, this.actionRef = ''});
-}
-
-class _PageResult {
-  final List<NotificationEntry> entries;
-  final bool hasMore;
-
-  const _PageResult(this.entries, this.hasMore);
-}
+const _applyListLimit = 1000;
 
 class NotificationInboxBloc
     extends Bloc<NotificationInboxEvent, NotificationInboxState> {
-  int _cursor = 0;
-  bool _fetching = false;
-
   NotificationInboxBloc() : super(const NotificationInboxState()) {
     on<LoadNotificationInboxEvent>(_onLoad);
     on<LoadMoreNotificationInboxEvent>(_onLoadMore);
@@ -67,23 +45,22 @@ class NotificationInboxBloc
     LoadNotificationInboxEvent event,
     Emitter<NotificationInboxState> emit,
   ) async {
-    _cursor = 0;
     emit(
       state.copyWith(
         status: NotificationInboxStatus.loading,
         entries: const [],
-        hasMore: true,
+        hasMore: false,
         clearError: true,
       ),
     );
 
     try {
-      final page = await _fetchPage();
+      final entries = await _fetchEntries();
       emit(
         state.copyWith(
           status: NotificationInboxStatus.success,
-          entries: page.entries,
-          hasMore: page.hasMore,
+          entries: entries,
+          hasMore: false,
         ),
       );
     } catch (e) {
@@ -100,135 +77,101 @@ class NotificationInboxBloc
   Future<void> _onLoadMore(
     LoadMoreNotificationInboxEvent event,
     Emitter<NotificationInboxState> emit,
-  ) async {
-    if (_fetching || !state.hasMore || state.loadingMore) return;
+  ) async {}
 
-    emit(state.copyWith(loadingMore: true));
-    try {
-      final page = await _fetchPage();
-      emit(
-        state.copyWith(
-          entries: [...state.entries, ...page.entries],
-          loadingMore: false,
-          hasMore: page.hasMore,
-        ),
-      );
-    } catch (e) {
-      _logger.warn({'text': '加载更多通知失败', 'data': {'error': e.toString()}});
-      emit(state.copyWith(loadingMore: false));
+  Future<List<NotificationEntry>> _fetchEntries() async {
+    final friendRes = await getValidListApi(IValidListReq(limit: _applyListLimit));
+    if (friendRes.code != 0) {
+      throw Exception(friendRes.msg.isEmpty ? '加载好友申请失败' : friendRes.msg);
     }
+    final groupRes = await getGroupJoinRequestListApi(
+      IGroupJoinRequestListReq(limit: _applyListLimit),
+    );
+    if (groupRes.code != 0) {
+      throw Exception(groupRes.msg.isEmpty ? '加载入群申请失败' : groupRes.msg);
+    }
+
+    final currentUserId = DatabaseManager.currentUserId ?? '';
+    final entries = <NotificationEntry>[
+      ...(friendRes.result?.list ?? const <IFriendValidInfo>[]).map(_fromFriend),
+      ...(groupRes.result?.list ?? const <IGroupJoinRequestItem>[])
+          .map((row) => _fromGroup(row, currentUserId)),
+    ];
+    entries.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    return entries;
   }
 
-  Future<_PageResult> _fetchPage() async {
-    if (_fetching) return const _PageResult([], false);
-    _fetching = true;
-    try {
-      final res = await getInboxListApi(
-        IGetInboxListReq(
-          categories: _inboxCategories,
-          limit: _pageSize,
-          beforeId: _cursor == 0 ? null : _cursor,
-        ),
-      );
-      if (res.code != 0) {
-        throw Exception(res.msg.isEmpty ? '加载通知失败' : res.msg);
+  NotificationEntry _fromFriend(IFriendValidInfo row) {
+    final pendingReceive = row.flag == 'receive' && row.status == 0;
+    var title = '请求加你为好友';
+    if (row.flag == 'send') {
+      if (row.status == 1) {
+        title = '对方通过了你的好友申请';
+      } else if (row.status == 2) {
+        title = '对方拒绝了你的好友申请';
+      } else {
+        title = '等待对方验证';
       }
-
-      final result = res.result;
-      final rows = result?.items ?? const <INotificationListItem>[];
-      _cursor = result?.nextCursor ?? _cursor;
-
-      // 申请人往往还不是好友，联系人缓存里没有他；先按 userId 补齐再组装，
-      // 否则会出现只有文案、没有昵称头像的空行。
-      final contactStore = getIt<ContactStore>();
-      final unknownUserIds = rows
-          .map((row) => row.fromUserId)
-          .whereType<String>()
-          .where((id) => id.isNotEmpty && contactStore.getContact(id) == null)
-          .toSet()
-          .toList();
-      if (unknownUserIds.isNotEmpty) {
-        await contactStore.updateContactsByIds(unknownUserIds);
-      }
-
-      return _PageResult(
-        rows.map(_toEntry).toList(),
-        result?.hasMore ?? false,
-      );
-    } finally {
-      _fetching = false;
+    } else if (row.status == 1) {
+      title = '你已同意该好友申请';
+    } else if (row.status == 2) {
+      title = '你已拒绝该好友申请';
     }
-  }
-
-  NotificationEntry _toEntry(INotificationListItem row) {
-    final payload = _parsePayload(row.payload);
-    final presentation = _present(row.eventType, row.targetId, payload);
-    final fromUserId = row.fromUserId ?? '';
-    final contact = fromUserId.isEmpty
-        ? null
-        : getIt<ContactStore>().getContact(fromUserId);
-    final groupId = row.targetType == 'group'
-        ? (row.targetId ?? '')
-        : (payload['groupId']?.toString() ?? '');
 
     return NotificationEntry(
-      eventId: row.eventId,
-      eventType: row.eventType,
-      category: row.category,
-      title: presentation.title,
-      desc: payload['message']?.toString() ?? '',
-      name: contact?.nickname ?? '',
-      avatar: contact?.avatar ?? '',
-      groupId: groupId,
-      createdAt: row.createdAt,
-      isRead: row.isRead,
-      action: presentation.action,
-      actionRef: presentation.actionRef,
+      eventId: 'friend:${row.verifyId}',
+      eventType: 'friend_verify',
+      category: 'social',
+      title: title,
+      desc: row.message,
+      name: row.nickName,
+      avatar: row.avatar,
+      groupId: '',
+      createdAt: _toMs(row.createdAt),
+      isRead: true,
+      action: pendingReceive ? NotificationActionKind.friendVerify : null,
+      actionRef: pendingReceive ? row.verifyId : '',
     );
   }
 
-  Map<String, dynamic> _parsePayload(String raw) {
-    if (raw.isEmpty) return const {};
-    try {
-      final decoded = jsonDecode(raw);
-      return decoded is Map
-          ? Map<String, dynamic>.from(decoded)
-          : const <String, dynamic>{};
-    } catch (_) {
-      return const <String, dynamic>{};
+  NotificationEntry _fromGroup(IGroupJoinRequestItem row, String currentUserId) {
+    final isApplicant = row.applicantId == currentUserId;
+    final pendingHandle = !isApplicant && row.status == 0;
+    final groupName = row.groupName;
+    var title = groupName.isNotEmpty ? '申请加入群聊「$groupName」' : '申请加入你管理的群聊';
+    if (isApplicant) {
+      if (row.status == 1) {
+        title = groupName.isNotEmpty ? '入群申请已通过（$groupName）' : '入群申请已通过';
+      } else if (row.status == 2) {
+        title = groupName.isNotEmpty ? '入群申请已拒绝（$groupName）' : '入群申请已拒绝';
+      } else {
+        title = groupName.isNotEmpty ? '等待「$groupName」审核' : '等待群管理员审核';
+      }
+    } else if (row.status == 1) {
+      title = groupName.isNotEmpty ? '已同意加入「$groupName」' : '已同意该入群申请';
+    } else if (row.status == 2) {
+      title = groupName.isNotEmpty ? '已拒绝加入「$groupName」' : '已拒绝该入群申请';
     }
+
+    return NotificationEntry(
+      eventId: 'group:${row.requestId}',
+      eventType: 'group_join_request',
+      category: 'group',
+      title: title,
+      desc: row.message,
+      name: isApplicant ? (groupName.isEmpty ? '群聊' : groupName) : row.applicantName,
+      avatar: isApplicant ? '' : row.applicantAvatar,
+      groupId: row.groupId,
+      createdAt: _toMs(row.createdAt),
+      isRead: true,
+      action: pendingHandle ? NotificationActionKind.groupJoin : null,
+      actionRef: pendingHandle ? '${row.requestId}' : '',
+    );
   }
 
-  _Presentation _present(
-    String eventType,
-    String? targetId,
-    Map<String, dynamic> payload,
-  ) {
-    switch (eventType) {
-      case 'friend_request':
-        final verifyId = (targetId ?? '').isNotEmpty
-            ? targetId!
-            : (payload['verifyId']?.toString() ?? '');
-        return _Presentation(
-          '请求加你为好友',
-          action: NotificationActionKind.friendVerify,
-          actionRef: verifyId,
-        );
-      case 'friend_request_accept':
-        return const _Presentation('通过了你的好友申请');
-      case 'friend_request_reject':
-        return const _Presentation('拒绝了你的好友申请');
-      case 'group_join_request':
-        return _Presentation(
-          '申请加入你管理的群聊',
-          action: NotificationActionKind.groupJoin,
-          actionRef: payload['requestId']?.toString() ?? '',
-        );
-      case 'group_left':
-        return const _Presentation('退出了群聊');
-      default:
-        return const _Presentation('你有一条新通知');
-    }
+  int _toMs(int timestamp) {
+    if (timestamp <= 0) return 0;
+    return timestamp < 1000000000000 ? timestamp * 1000 : timestamp;
   }
 
   Future<void> _onAction(
@@ -281,26 +224,22 @@ class NotificationInboxBloc
       return;
     }
 
-    // 处理成功：本地收敛这一行，并按事件标记已读。
-    await markReadByEventApi(IMarkReadByEventReq(eventId: entry.eventId));
-    final updated = state.entries
-        .map(
-          (item) => item.eventId == entry.eventId
-              ? item.copyWith(
-                  title: event.approve ? '你已同意该申请' : '你已拒绝该申请',
-                  isRead: true,
-                  clearAction: true,
-                )
-              : item,
-        )
-        .toList();
-
-    emit(
-      state.copyWith(
-        entries: updated,
-        clearProcessing: true,
-        clearError: true,
-      ),
-    );
+    try {
+      final entries = await _fetchEntries();
+      emit(
+        state.copyWith(
+          entries: entries,
+          clearProcessing: true,
+          clearError: true,
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          clearProcessing: true,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
   }
 }

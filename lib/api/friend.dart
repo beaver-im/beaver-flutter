@@ -62,6 +62,16 @@ Future<BaseResponse<void>> applyAddFriendApi(IAddFriendReq data) {
   return httpClient.post<void>(url, data: data.toJson());
 }
 
+/// 获取好友验证列表
+Future<BaseResponse<IValidListRes>> getValidListApi(IValidListReq data) {
+  final url = '$baseUrl/beaver/api/relation/friend/v1/valid_list';
+  return httpClient.post<IValidListRes>(
+    url,
+    data: data.toJson(),
+    fromJsonT: (json) => IValidListRes.fromJson(json),
+  );
+}
+
 /// 验证好友申请 (对标 Desktop valiFrienddAPi)
 Future<BaseResponse<void>> valiFriendApi(IValiFriendReq data) {
   final url = '$baseUrl/beaver/api/relation/friend/v1/valid';

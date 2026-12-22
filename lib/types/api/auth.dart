@@ -17,7 +17,7 @@
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
 
-/// 手机登录请求（device-id 由 HTTP 拦截器注入）
+/// 手机登录请求（deviceId 由 HTTP 拦截器注入）
 class PhoneLoginReq {
   final String phone;
   final String password;
@@ -46,7 +46,7 @@ class PhoneLoginRes {
   );
 }
 
-/// 邮箱密码登录请求（device-id 由 HTTP 拦截器注入）
+/// 邮箱密码登录请求（deviceId 由 HTTP 拦截器注入）
 class EmailPasswordLoginReq {
   final String email;
   final String password;
