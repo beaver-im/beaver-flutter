@@ -1,6 +1,6 @@
 # Beaver IM Mobile (Flutter)
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-3.0.5-blue.svg)](VERSION)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-blue.svg)](https://flutter.dev/)
 [![Dart](https://img.shields.io/badge/Dart-3.x-blue.svg)](https://dart.dev/)
@@ -146,7 +146,7 @@ If this project helps you, consider buying the author a coffee:
 
 ## License & Legal Disclaimer
 
-This project is licensed under the [MIT License](LICENSE) — see [LICENSE](LICENSE).
+This project is licensed under the [Apache-2.0 License](LICENSE) — see [LICENSE](LICENSE).
 
 Summary:
 
