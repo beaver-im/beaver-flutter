@@ -1,18 +1,18 @@
 /**
  * Copyright (c) 2024-2026 Beaver IM Team
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: Apache-2.0
  * Project: beaver-flutter
  * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
- * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
+ * 版权所有 © 2024-2026 Beaver IM Team，基于 Apache-2.0 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
  * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
- * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
+ * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the Apache License, Version 2.0.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
@@ -338,6 +338,94 @@ class IGroupInfoRes {
         version: json['version'] ?? 0,
         inviteUrl: json['inviteUrl'] ?? '',
       );
+}
+
+/// 入群申请列表请求
+class IGroupJoinRequestListReq {
+  final int page;
+  final int limit;
+
+  IGroupJoinRequestListReq({this.page = 1, this.limit = 1000});
+
+  Map<String, dynamic> toJson() => {'page': page, 'limit': limit};
+}
+
+/// 入群申请列表项
+class IGroupJoinRequestItem {
+  final int requestId;
+  final String groupId;
+  final String groupName;
+  final String applicantId;
+  final String applicantName;
+  final String applicantAvatar;
+  final String message;
+  final int status;
+  final int createdAt;
+  final int version;
+
+  IGroupJoinRequestItem({
+    required this.requestId,
+    required this.groupId,
+    required this.groupName,
+    required this.applicantId,
+    required this.applicantName,
+    required this.applicantAvatar,
+    required this.message,
+    required this.status,
+    required this.createdAt,
+    required this.version,
+  });
+
+  factory IGroupJoinRequestItem.fromJson(Map<String, dynamic> json) =>
+      IGroupJoinRequestItem(
+        requestId: json['requestId'] ?? 0,
+        groupId: json['groupId'] ?? '',
+        groupName: json['groupName'] ?? '',
+        applicantId: json['applicantId'] ?? '',
+        applicantName: json['applicantName'] ?? '',
+        applicantAvatar: json['applicantAvatar'] ?? '',
+        message: json['message'] ?? '',
+        status: json['status'] ?? 0,
+        createdAt: json['createdAt'] ?? 0,
+        version: json['version'] ?? 0,
+      );
+}
+
+/// 入群申请列表响应
+class IGroupJoinRequestListRes {
+  final List<IGroupJoinRequestItem> list;
+  final int count;
+
+  IGroupJoinRequestListRes({required this.list, required this.count});
+
+  factory IGroupJoinRequestListRes.fromJson(Map<String, dynamic> json) =>
+      IGroupJoinRequestListRes(
+        list: (json['list'] as List?)
+                ?.map((e) => IGroupJoinRequestItem.fromJson(Map<String, dynamic>.from(e as Map)))
+                .toList() ??
+            [],
+        count: json['count'] ?? 0,
+      );
+}
+
+/// 处理入群申请请求
+class IGroupJoinRequestHandleReq {
+  final int requestId;
+  final int status;
+
+  IGroupJoinRequestHandleReq({required this.requestId, required this.status});
+
+  Map<String, dynamic> toJson() => {'requestId': requestId, 'status': status};
+}
+
+/// 处理入群申请响应
+class IGroupJoinRequestHandleRes {
+  final int version;
+
+  IGroupJoinRequestHandleRes({required this.version});
+
+  factory IGroupJoinRequestHandleRes.fromJson(Map<String, dynamic> json) =>
+      IGroupJoinRequestHandleRes(version: json['version'] ?? 0);
 }
 
 /// 申请加入群组请求

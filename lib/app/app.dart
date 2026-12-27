@@ -1,18 +1,18 @@
 /**
  * Copyright (c) 2024-2026 Beaver IM Team
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: Apache-2.0
  * Project: beaver-flutter
  * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
- * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
+ * 版权所有 © 2024-2026 Beaver IM Team，基于 Apache-2.0 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
  * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
- * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
+ * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the Apache License, Version 2.0.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
@@ -85,10 +85,10 @@ class _BeaverAppState extends State<BeaverApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        // 核心 App 状态，强制触发 initApp (对标 desktop.initApp)
+        // 核心 App 状态，强制实例化以建立同步状态监听（数据加载由冷启动/登录/WS ready 路径触发）
         BlocProvider<AppStore>(
           lazy: false,
-          create: (_) => getIt<AppStore>()..initApp(),
+          create: (_) => getIt<AppStore>(),
         ),
         BlocProvider<WorkspaceNavStore>(
           create: (_) => getIt<WorkspaceNavStore>(),

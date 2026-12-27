@@ -1,23 +1,22 @@
 /**
  * Copyright (c) 2024-2026 Beaver IM Team
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: Apache-2.0
  * Project: beaver-flutter
  * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
- * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
+ * 版权所有 © 2024-2026 Beaver IM Team，基于 Apache-2.0 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
  * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
- * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
+ * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the Apache License, Version 2.0.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
 
-import 'package:beaver/api/file.dart';
 import 'package:beaver/core/business/circle/circle.dart';
 import 'package:beaver/core/datasync/circle/circle_sync.dart';
 import 'package:beaver/di/injection.dart';
@@ -108,30 +107,16 @@ class CircleListBloc extends Bloc<CircleListEvent, CircleListState> {
       errorMessage: null,
     ));
 
+    final avatarUrl =
+        event.avatar != null && event.avatar!.isNotEmpty ? event.avatar : null;
+
     _logger.info({
       'text': '创建圈子',
       'data': {
         'name': event.name,
-        'hasAvatar': event.avatarPath != null && event.avatarPath!.isNotEmpty,
+        'hasAvatar': avatarUrl != null,
       },
     });
-
-    String? avatarUrl;
-    if (event.avatarPath != null && event.avatarPath!.isNotEmpty) {
-      final uploadRes = await uploadFileApi(event.avatarPath!);
-      if (uploadRes.code != 0 || uploadRes.result == null) {
-        _logger.warn({
-          'text': '圈子头像上传失败',
-          'data': {'code': uploadRes.code, 'msg': uploadRes.msg},
-        });
-        emit(state.copyWith(
-          status: CircleListStatus.error,
-          errorMessage: uploadRes.msg.isNotEmpty ? uploadRes.msg : '头像上传失败',
-        ));
-        return;
-      }
-      avatarUrl = uploadRes.result!.fileUrl;
-    }
 
     final res = await _repository.createCircle(
       name: event.name,

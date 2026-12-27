@@ -1,18 +1,18 @@
 /**
  * Copyright (c) 2024-2026 Beaver IM Team
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: Apache-2.0
  * Project: beaver-flutter
  * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
- * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
+ * 版权所有 © 2024-2026 Beaver IM Team，基于 Apache-2.0 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
  * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
- * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
+ * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the Apache License, Version 2.0.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
@@ -21,6 +21,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:beaver/common/config/config.dart';
+import 'package:beaver/common/request/bcip_headers.dart' show buildClientHeaders;
 import 'package:beaver/common/logger/index.dart';
 import 'package:beaver/di/injection.dart';
 import 'package:beaver/store/app/app.dart';
@@ -103,16 +104,11 @@ class WsClient {
     _isConnecting = true;
     onConnecting?.call();
     try {
-      // 对齐大厂实践：精准识别平台
-      final String platform = Platform.isIOS ? 'ios' : 'android';
-
-      // 构造携带三方校验参数的 URI
       final uri = Uri.parse(wsUrl).replace(
         queryParameters: {
           'token': token,
           'userId': userId,
-          'platform': platform,
-          'deviceId': deviceId,
+          'deviceId': AppConfig.deviceId,
         },
       );
 
@@ -120,7 +116,10 @@ class WsClient {
 
       final customChannel = IOWebSocketChannel.connect(
         uri,
-        headers: {'User-Agent': AppConfig.userAgent},
+        headers: {
+          'User-Agent': AppConfig.userAgent,
+          ...buildClientHeaders(),
+        },
       );
 
       // 等待握手完成。如果服务端返回 401，这里会抛出 Exception

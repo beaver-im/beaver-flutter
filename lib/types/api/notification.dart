@@ -1,18 +1,18 @@
 /**
  * Copyright (c) 2024-2026 Beaver IM Team
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: Apache-2.0
  * Project: beaver-flutter
  * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
- * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
+ * 版权所有 © 2024-2026 Beaver IM Team，基于 Apache-2.0 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
  * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
- * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
+ * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the Apache License, Version 2.0.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
@@ -140,19 +140,20 @@ class IGetNotificationInboxByIdsRes {
 class IGetInboxListReq {
   final List<String>? categories;
   final int? limit;
-  final int? offset;
+  final int? beforeId;
 
-  IGetInboxListReq({this.categories, this.limit, this.offset});
+  IGetInboxListReq({this.categories, this.limit, this.beforeId});
 
   Map<String, dynamic> toJson() => {
     if (categories != null) 'categories': categories,
     if (limit != null) 'limit': limit,
-    if (offset != null) 'offset': offset,
+    if (beforeId != null) 'beforeId': beforeId,
   };
 }
 
 /// 服务端权威的通知列表行：收件箱状态 + 事件明细合并
 class INotificationListItem {
+  final int id;
   final String eventId;
   final String eventType;
   final String category;
@@ -170,6 +171,7 @@ class INotificationListItem {
   final int updatedAt;
 
   INotificationListItem({
+    required this.id,
     required this.eventId,
     required this.eventType,
     required this.category,
@@ -189,6 +191,7 @@ class INotificationListItem {
 
   factory INotificationListItem.fromJson(Map<String, dynamic> json) =>
       INotificationListItem(
+        id: (json['id'] as num?)?.toInt() ?? 0,
         eventId: json['eventId'] ?? '',
         eventType: json['eventType'] ?? '',
         category: json['category'] ?? '',
@@ -210,8 +213,13 @@ class INotificationListItem {
 class IGetInboxListRes {
   final List<INotificationListItem> items;
   final bool hasMore;
+  final int nextCursor;
 
-  IGetInboxListRes({required this.items, required this.hasMore});
+  IGetInboxListRes({
+    required this.items,
+    required this.hasMore,
+    required this.nextCursor,
+  });
 
   factory IGetInboxListRes.fromJson(Map<String, dynamic> json) =>
       IGetInboxListRes(
@@ -222,6 +230,7 @@ class IGetInboxListRes {
                 .toList() ??
             [],
         hasMore: json['hasMore'] == true,
+        nextCursor: (json['nextCursor'] as num?)?.toInt() ?? 0,
       );
 }
 

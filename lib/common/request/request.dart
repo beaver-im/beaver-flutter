@@ -1,28 +1,28 @@
 /**
  * Copyright (c) 2024-2026 Beaver IM Team
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: Apache-2.0
  * Project: beaver-flutter
  * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
- * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
+ * 版权所有 © 2024-2026 Beaver IM Team，基于 Apache-2.0 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
  * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
- * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
+ * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the Apache License, Version 2.0.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
 
-import 'dart:io';
 import 'package:beaver/common/logger/index.dart';
 import 'package:dio/dio.dart';
 import 'package:uuid/uuid.dart';
 import 'package:intl/intl.dart';
 import 'package:beaver/common/config/config.dart';
+import 'package:beaver/common/request/bcip_headers.dart' show buildClientHeaders;
 import 'package:beaver/shared/utils/storage_util.dart';
 
 /// HTTP 响应基础包装类
@@ -75,15 +75,22 @@ class HttpClient {
             'yyyy-MM-dd HH:mm:ss.SSS',
           ).format(DateTime.now());
 
+          final hasUploadAuth =
+              options.headers['Authorization'] != null ||
+              options.headers['authorization'] != null;
+
           options.headers.addAll({
-            'source': AppConfig.source,
+            ...buildClientHeaders(),
             'version': AppConfig.version,
             'timestamp': timestamp,
             'env': AppConfig.env,
-            'deviceId': AppConfig.deviceId,
-            'platform': Platform.isIOS ? 'ios' : 'android',
-            if (token != null && token.isNotEmpty) 'token': token,
+            if (!hasUploadAuth && token != null && token.isNotEmpty)
+              'token': token,
           });
+
+          if (options.data is FormData) {
+            options.headers.remove('Content-Type');
+          }
 
           // 2. 注入请求唯一 ID
           options.headers['uuid'] = const Uuid().v4();

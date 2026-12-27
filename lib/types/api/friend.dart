@@ -1,18 +1,18 @@
 /**
  * Copyright (c) 2024-2026 Beaver IM Team
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: Apache-2.0
  * Project: beaver-flutter
  * https://github.com/beaver-im/beaver-flutter
  *
  * 中文：
  * 本文件为海狸 IM（Beaver IM）开源项目源代码。
- * 版权所有 © 2024-2026 Beaver IM Team，基于 MIT 协议授权。
+ * 版权所有 © 2024-2026 Beaver IM Team，基于 Apache-2.0 协议授权。
  * 禁止删除、篡改或替换本文件头部版权与许可声明。
  * 使用与商业授权说明：https://beaver-im.github.io/beaver-docs/community/license.html
  *
  * English:
  * This file is part of the Beaver IM open-source project.
- * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the MIT License.
+ * Copyright (c) 2024-2026 Beaver IM Team. Licensed under the Apache License, Version 2.0.
  * Do not remove, alter, or replace this copyright and license header.
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
@@ -291,6 +291,69 @@ class INoticeUpdateRes {
 
   factory INoticeUpdateRes.fromJson(Map<String, dynamic> json) =>
       INoticeUpdateRes();
+}
+
+/// 好友验证列表请求
+class IValidListReq {
+  final int page;
+  final int limit;
+
+  IValidListReq({this.page = 1, this.limit = 1000});
+
+  Map<String, dynamic> toJson() => {'page': page, 'limit': limit};
+}
+
+/// 好友验证记录
+class IFriendValidInfo {
+  final String userId;
+  final String nickName;
+  final String avatar;
+  final String message;
+  final String source;
+  final String verifyId;
+  final String flag;
+  final int status;
+  final int createdAt;
+
+  IFriendValidInfo({
+    required this.userId,
+    required this.nickName,
+    required this.avatar,
+    required this.message,
+    required this.source,
+    required this.verifyId,
+    required this.flag,
+    required this.status,
+    required this.createdAt,
+  });
+
+  factory IFriendValidInfo.fromJson(Map<String, dynamic> json) => IFriendValidInfo(
+        userId: json['userId'] ?? '',
+        nickName: json['nickName'] ?? '',
+        avatar: json['avatar'] ?? '',
+        message: json['message'] ?? '',
+        source: json['source'] ?? '',
+        verifyId: json['verifyId'] ?? '',
+        flag: json['flag'] ?? '',
+        status: json['status'] ?? 0,
+        createdAt: json['createdAt'] ?? 0,
+      );
+}
+
+/// 好友验证列表响应
+class IValidListRes {
+  final List<IFriendValidInfo> list;
+  final int count;
+
+  IValidListRes({required this.list, required this.count});
+
+  factory IValidListRes.fromJson(Map<String, dynamic> json) => IValidListRes(
+        list: (json['list'] as List?)
+                ?.map((e) => IFriendValidInfo.fromJson(Map<String, dynamic>.from(e as Map)))
+                .toList() ??
+            [],
+        count: json['count'] ?? 0,
+      );
 }
 
 /// 验证好友申请请求
