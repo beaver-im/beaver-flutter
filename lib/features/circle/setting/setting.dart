@@ -150,7 +150,7 @@ class _CircleSettingPageState extends State<CircleSettingPage> {
     final disabled = _members.map((m) => m.userId).toList();
     final selected = await openSelectFriend(
       context,
-      title: '添加圈成员',
+      title: '添加圈子成员',
       disabledUserIds: disabled,
     );
     if (selected == null || selected.isEmpty || !mounted) return;
