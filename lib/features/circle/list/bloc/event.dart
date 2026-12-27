@@ -32,10 +32,10 @@ class LoadCircleListEvent extends CircleListEvent {
 
 class CreateCircleEvent extends CircleListEvent {
   final String name;
-  final String? avatarPath;
+  final String? avatar;
 
-  const CreateCircleEvent({required this.name, this.avatarPath});
+  const CreateCircleEvent({required this.name, this.avatar});
 
   @override
-  List<Object?> get props => [name, avatarPath];
+  List<Object?> get props => [name, avatar];
 }

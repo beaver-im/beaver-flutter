@@ -66,9 +66,9 @@ class _CircleListPageState extends State<CircleListPage> {
     setState(() => _showCreateDialog = false);
   }
 
-  Future<void> _handleCreate(String name, String? avatarPath) async {
+  Future<void> _handleCreate(String name, String? avatarUrl) async {
     setState(() => _creating = true);
-    _bloc.add(CreateCircleEvent(name: name, avatarPath: avatarPath));
+    _bloc.add(CreateCircleEvent(name: name, avatar: avatarUrl));
 
     await _bloc.stream.firstWhere(
       (s) => s.status != CircleListStatus.creating,

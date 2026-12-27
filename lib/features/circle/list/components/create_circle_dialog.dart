@@ -17,16 +17,18 @@
  * Usage & commercial licensing: https://beaver-im.github.io/beaver-docs/community/license.html
  */
 
-import 'dart:io';
-
+import 'package:beaver/api/file.dart';
+import 'package:beaver/shared/ui/cache/image.dart';
 import 'package:beaver/shared/ui/dialog/index.dart';
+import 'package:beaver/shared/ui/toast/index.dart';
+import 'package:beaver/types/cache.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 
 class CreateCircleDialog extends StatefulWidget {
   final bool submitting;
-  final void Function(String name, String? avatarPath) onConfirm;
+  final void Function(String name, String? avatarUrl) onConfirm;
   final VoidCallback onCancel;
 
   const CreateCircleDialog({
@@ -42,7 +44,8 @@ class CreateCircleDialog extends StatefulWidget {
 
 class _CreateCircleDialogState extends State<CreateCircleDialog> {
   late final TextEditingController _nameController;
-  String? _avatarPath;
+  String? _avatarUrl;
+  bool _uploading = false;
 
   @override
   void initState() {
@@ -57,7 +60,7 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
   }
 
   Future<void> _pickAvatar() async {
-    if (widget.submitting) return;
+    if (widget.submitting || _uploading) return;
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(
       source: ImageSource.gallery,
@@ -65,21 +68,36 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
       maxHeight: 1024,
       imageQuality: 85,
     );
-    if (pickedFile != null) {
-      setState(() => _avatarPath = pickedFile.path);
+    if (pickedFile == null) return;
+    setState(() => _uploading = true);
+    try {
+      final res = await uploadFileApi(pickedFile.path);
+      if (!mounted) return;
+      if (res.code != 0 || res.result == null || res.result!.fileUrl.isEmpty) {
+        BeaverToast.show(context, res.msg.isNotEmpty ? res.msg : '头像上传失败');
+        return;
+      }
+      setState(() => _avatarUrl = res.result!.fileUrl);
+    } catch (_) {
+      if (!mounted) return;
+      BeaverToast.show(context, '头像上传失败');
+    } finally {
+      if (mounted) setState(() => _uploading = false);
     }
   }
 
   void _submit() {
-    if (widget.submitting) return;
+    if (widget.submitting || _uploading) return;
     final name = _nameController.text.trim();
     if (name.isEmpty) return;
-    widget.onConfirm(name, _avatarPath);
+    widget.onConfirm(name, _avatarUrl);
   }
 
   @override
   Widget build(BuildContext context) {
-    final canSubmit = _nameController.text.trim().isNotEmpty && !widget.submitting;
+    final canSubmit = _nameController.text.trim().isNotEmpty &&
+        !widget.submitting &&
+        !_uploading;
 
     return BeaverDialog(
       title: '创建圈子',
@@ -114,35 +132,45 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
                 ),
               ),
               clipBehavior: Clip.antiAlias,
-              child: _avatarPath != null
-                  ? Image.file(
-                      File(_avatarPath!),
-                      width: 72,
-                      height: 72,
-                      fit: BoxFit.cover,
+              child: _uploading
+                  ? const Center(
+                      child: SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
                     )
-                  : Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          'assets/icons/common/add.svg',
-                          width: 16,
-                          height: 16,
-                          colorFilter: const ColorFilter.mode(
-                            Color(0xFF636E72),
-                            BlendMode.srcIn,
-                          ),
+                  : _avatarUrl != null
+                      ? BeaverCachedImage(
+                          fileUrl: _avatarUrl,
+                          type: CacheType.avatar,
+                          width: 72,
+                          height: 72,
+                          borderRadius: 12,
+                          fit: BoxFit.cover,
+                        )
+                      : Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(
+                              'assets/icons/common/add.svg',
+                              width: 16,
+                              height: 16,
+                              colorFilter: const ColorFilter.mode(
+                                Color(0xFF636E72),
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            Text(
+                              '上传头像',
+                              style: TextStyle(
+                                fontSize: 11,
+                                color: const Color(0xFF636E72),
+                              ),
+                            ),
+                          ],
                         ),
-                        SizedBox(height: 4),
-                        Text(
-                          '上传头像',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: const Color(0xFF636E72),
-                          ),
-                        ),
-                      ],
-                    ),
             ),
           ),
           SizedBox(height: 16),
@@ -181,7 +209,7 @@ class _CreateCircleDialogState extends State<CreateCircleDialog> {
               onChanged: (_) => setState(() {}),
             ),
           ),
-          if (_avatarPath == null)
+          if (_avatarUrl == null)
             Padding(
               padding: EdgeInsets.only(top: 8),
               child: Text(
